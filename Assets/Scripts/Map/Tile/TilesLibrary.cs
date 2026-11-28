@@ -62,7 +62,7 @@ public class TilesLibrary : MonoBehaviour
 
     static public TileServerDefender createTile(GameObject gameObject, bool canBeCross, TileType id)
     {
-        TileServerDefender newTile = (TileServerDefender) ScriptableObject.CreateInstance<Tile>();
+        TileServerDefender newTile = ScriptableObject.CreateInstance<TileServerDefender>();
         newTile.gameObject = gameObject;
         newTile.id = id;
         newTile.canBeCross = canBeCross;
