@@ -188,6 +188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91ac0f7d7d48cae4b8d470e8e47af5b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueprintGraph
+  saveId: 
 --- !u!114 &214750721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202,8 +203,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GraphEditorUI
   cam: {fileID: 1859593654}
   autoAddGraph: 1
+  autoLoadOnStart: 1
+  autoSaveOnQuit: 1
+  autoSaveOnClose: 1
   side: 0
-  width: 0.5
+  basePosition: {x: 100, y: 100}
+  width: 300
+  height: 200
   opacity: 0.7
   fontAsset: {fileID: 0}
   font: {fileID: 0}

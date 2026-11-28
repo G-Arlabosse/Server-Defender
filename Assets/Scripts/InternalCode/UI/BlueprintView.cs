@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
 
 public enum PinKind { ExecIn, ExecOut, DataIn, DataOut }
@@ -184,10 +186,7 @@ public class NodeView : VisualElement
         UIUtil.Border(this, 1, new Color(0.35f, 0.35f, 0.40f), 6);
 
         // --- title bar (drag handle) ---
-        Color headerColor =
-            node is StartEventNode ? new Color(0.65f, 0.15f, 0.15f) :
-            node is ValueNode      ? new Color(0.15f, 0.45f, 0.20f) :
-                                     new Color(0.15f, 0.30f, 0.60f);
+        Color headerColor = node.HeaderColor;
         var title = new Label(node.Title);
         title.style.backgroundColor = headerColor;
         title.style.color = Color.white;
@@ -537,9 +536,11 @@ public class BlueprintView : VisualElement
             case Mode.DragNode:
             {
                 Vector2 p = content.WorldToLocal(e.position) - grabOffset;
-                dragNode.node.position = p;
-                dragNode.style.left = p.x;
-                dragNode.style.top = p.y;
+                float px = Mathf.Round(p.x / 20f) * 20f;
+                float py = Mathf.Round(p.y / 20f) * 20f;
+                dragNode.node.position = new Vector2(px, py);
+                dragNode.style.left = px;
+                dragNode.style.top = py;
                 break;
             }
             case Mode.DragWire:

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Context
@@ -38,6 +39,7 @@ public abstract class Node
     // ---- What the UI needs to know to draw this node ----
     public virtual string Title =>
         Regex.Replace(GetType().Name.Replace("Node", ""), "(?<!^)([A-Z])", " $1");
+    public virtual Color HeaderColor => Color.gray;
 
     // Which folder this node appears under in the "add node" menu
     public virtual string Category => "Misc";

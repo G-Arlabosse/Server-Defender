@@ -1,21 +1,24 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
+using static UnityEditor.PlayerSettings.SplashScreen;
 
 // Click an object in the scene -> a side panel opens with that object's blueprint.
 [RequireComponent(typeof(UIDocument))]
 public class GraphEditorUI : MonoBehaviour
 {
     public enum Side { Right, Left }
+    public enum Mode { None, Dragging, Resizing }
 
     [Header("Selection")]
     [Tooltip("Camera used to pick objects. Empty = Camera.main")]
     public Camera cam;
     [Tooltip("Clicking an object without a BlueprintGraph gives it one. Off = only objects that already have the component are clickable.")]
-    public bool autoAddGraph = true;
+    public bool autoAddGraph = false;
 
     [Header("Saving")]
     [Tooltip("Load blueprints.json when the game starts")]
@@ -27,8 +30,14 @@ public class GraphEditorUI : MonoBehaviour
 
     [Header("Panel")]
     public Side side = Side.Right;
-    [Range(0.25f, 0.9f)] public float width = 0.5f;        // fraction of the screen
-    [Range(0.2f, 1f)]    public float opacity = 0.7f;
+    //[Range(0.25f, 0.9f)] public float width = 0.4f;
+    //[Range(0.25f, 0.9f)] public float height = 0.75f;
+    public Vector2 basePosition = Vector2.zero;
+    private const float minWidth = 200f;
+    private const float minHeight = 150f;
+    [Range(minWidth, 1000f)]    public float width = 400f;
+    [Range(minHeight, 1000f)]   public float height = 300f;
+    [Range(0.2f, 1f)]           public float opacity = 0.7f;
 
     [Header("Text (optional)")]
     [Tooltip("Best option: an SDF Font Asset (Assets > Create > Text > Font Asset).")]
@@ -41,6 +50,16 @@ public class GraphEditorUI : MonoBehaviour
     bool isOpen;
     BlueprintGraph current;
     readonly Dictionary<BlueprintGraph, BlueprintView> views = new();
+
+    // Panel movements
+    private Mode currentMode = Mode.None;
+    // Moving the panel around
+    private Vector3 grabOffset;
+
+    // Resizing the panel
+    private Vector3 resizeStartPos;
+    private Vector2 resizeStartSize;
+
 
     void OnEnable()
     {
@@ -75,23 +94,28 @@ public class GraphEditorUI : MonoBehaviour
         bar.Add(hint);
         root.Add(bar);
 
-        // 3) The side panel (above the catcher, so clicks inside it never reach the world)
+        // 3) The code window (above the catcher, so clicks inside it never reach the world)
         panel = new VisualElement();
         panel.style.position = Position.Absolute;
-        panel.style.top = 0;
-        panel.style.bottom = 0;
-        if (side == Side.Right) panel.style.right = 0; else panel.style.left = 0;
-        panel.style.width = Length.Percent(width * 100f);
+        panel.style.top = basePosition.y;
+        panel.style.left = basePosition.x;
+        panel.style.width = width;
+        panel.style.height = height;
+
+
         panel.style.backgroundColor = new Color(0.05f, 0.05f, 0.07f, opacity);
-        UIUtil.Border(panel, 1, new Color(0.35f, 0.35f, 0.40f, 0.8f));
+        UIUtil.Border(panel, 3, new Color(0.0f, 0.0f, 0.0f, 0.8f));
         panel.style.display = DisplayStyle.None;
 
+        // The top bar of the code window
         var header = new VisualElement();
         header.style.flexDirection = FlexDirection.Row;
         header.style.justifyContent = Justify.SpaceBetween;
         header.style.alignItems = Align.Center;
         header.style.backgroundColor = new Color(0f, 0f, 0f, 0.35f);
         UIUtil.Pad(header, 10, 6);
+        // Callback for dragging the panel
+        header.RegisterCallback<PointerDownEvent>(e => OnPointerDown(e, Mode.Dragging));
 
         title = new Label();
         title.style.color = Color.white;
@@ -103,9 +127,24 @@ public class GraphEditorUI : MonoBehaviour
         viewHost.style.flexGrow = 1;
         viewHost.style.minHeight = 0;
 
+        var resizeGrab = new VisualElement();
+        resizeGrab.style.bottom = 0;
+        resizeGrab.style.right = 0;
+        resizeGrab.style.width = 16;
+        resizeGrab.style.height = 16;
+        resizeGrab.style.position = Position.Absolute;
+        resizeGrab.style.backgroundColor = new Color(1f, 1f, 1f, 0.15f);
+        resizeGrab.RegisterCallback<PointerDownEvent>(e => OnPointerDown(e, Mode.Resizing));
+
+
         panel.Add(header);
         panel.Add(viewHost);
+        panel.Add(resizeGrab);
         root.Add(panel);
+
+        // Callbacks for dragging the panel
+        root.RegisterCallback<PointerMoveEvent>(OnPointerMove);
+        root.RegisterCallback<PointerUpEvent>(OnPointerUp);
     }
 
     void Start()
@@ -231,5 +270,42 @@ public class GraphEditorUI : MonoBehaviour
 
         return FontAsset.CreateFontAsset(source, 64, 8, GlyphRenderMode.SDFAA,
                                          1024, 1024, AtlasPopulationMode.Dynamic, true);
+    }
+
+    public void OnPointerDown(PointerDownEvent e, Mode newMode)
+    {
+        print("Down");
+        if (e.button == 0)
+        {
+            grabOffset = panel.WorldToLocal(e.position);
+            currentMode = newMode;
+            if (currentMode == Mode.Resizing)
+            {
+                resizeStartPos = e.position;
+                resizeStartSize = new Vector2(panel.resolvedStyle.width, panel.resolvedStyle.height);
+            }
+        }
+    }
+
+    void OnPointerMove(PointerMoveEvent e)
+    {
+        print("Move");
+        if (currentMode == Mode.Dragging)
+        {
+            Vector3 newPos = e.position - grabOffset;
+            panel.style.left = newPos.x;
+            panel.style.top = newPos.y;
+        }
+        if (currentMode == Mode.Resizing)
+        {
+            panel.style.width = Mathf.Max(resizeStartSize.x + (e.position.x - resizeStartPos.x), minWidth);
+            panel.style.height = Mathf.Max(resizeStartSize.y + (e.position.y - resizeStartPos.y), minHeight);
+        }
+    }
+
+    void OnPointerUp(PointerUpEvent e)
+    {
+        print("Up");
+        currentMode = Mode.None;
     }
 }

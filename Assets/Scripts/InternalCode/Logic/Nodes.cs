@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 // Entry point: no exec input, the runner starts from its .next
@@ -7,6 +8,8 @@ public class StartEventNode : Node
 {
     public override bool HasExecIn => false;
     public override string Title => "On Start";
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
     public override string Category => "Events";
 }
 
@@ -15,6 +18,8 @@ public abstract class ValueNode : Node
 {
     public override string Category => "Math";
     public override bool HasExecIn => false;
+
+    public override Color HeaderColor => new Color(0.15f, 0.45f, 0.20f);
     public override string[] ExecOutputs => Array.Empty<string>();
 }
 
@@ -23,6 +28,8 @@ public abstract class ValueNode : Node
 public class MoveNode : Node
 {
     public override string Category => "Actions";
+
+    public override Color HeaderColor => new Color(0.15f, 0.30f, 0.60f);
     public MoveNode() { In("direction", Vector3.forward); In("duration", 1f); }
 
     public override IEnumerator Execute(Context c)
@@ -40,6 +47,7 @@ public class MoveNode : Node
 public class WaitNode : Node
 {
     public override string Category => "Flow";
+    public override Color HeaderColor => new Color(0.15f, 0.30f, 0.60f);
     public WaitNode() { In("seconds", 1f); }
     public override IEnumerator Execute(Context c)
     {
@@ -50,6 +58,7 @@ public class WaitNode : Node
 public class LogNode : Node
 {
     public override string Category => "Debug";
+    public override Color HeaderColor => new Color(0.15f, 0.30f, 0.60f);
     public LogNode() { In("message", "Hello"); }
     public override IEnumerator Execute(Context c)
     {
@@ -61,6 +70,7 @@ public class LogNode : Node
 public class SetColorNode : Node
 {
     public override string Category => "Actions";
+    public override Color HeaderColor => new Color(0.15f, 0.30f, 0.60f);
     public SetColorNode() { In("color", Color.white); }
     public override IEnumerator Execute(Context c)
     {
@@ -72,6 +82,7 @@ public class SetColorNode : Node
 public class BranchNode : Node
 {
     public override string Category => "Flow";
+    public override Color HeaderColor => new Color(0.15f, 0.30f, 0.60f);
     public Node nextTrue, nextFalse;
     public BranchNode() { In("condition", false); }
 
@@ -92,6 +103,7 @@ public class BranchNode : Node
 public class RepeatNode : Node
 {
     public override string Category => "Flow";
+    public override Color HeaderColor => new Color(0.15f, 0.30f, 0.60f);
     public Node body;
     public RepeatNode() { In("count", 3); }
 
