@@ -414,6 +414,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2827944516738576180, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: prefab
+      value: 
+      objectReference: {fileID: 6429855745320989474, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
+    - target: {fileID: 5100947239835049223, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: debugJas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5100947239835049223, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: baseLocation.x
       value: 1

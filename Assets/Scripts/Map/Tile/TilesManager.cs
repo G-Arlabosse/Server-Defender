@@ -90,18 +90,10 @@ public class TilesManager : MonoBehaviour
     /// <param name="position"></param>
     public void SetTile(TilesLibrary.TileType id, Vector3Int position)
     {
-        tileMap.SetTile(position, TilesLibrary.GetTile(id).tile);
+        tileMap.SetTile(position, TilesLibrary.GetTile(id));
     }
 
-    /// <summary>
-    /// Sets a tile at the specified grid position using the provided tile GameObject.
-    /// </summary>
-    /// <param name="tileObject"></param>
-    /// <param name="position"></param>
-    public void SetTile(GameObject tileObject, Vector3Int position)
-    {
-        tileMap.SetTile(position, TilesLibrary.createTile(tileObject, false).tile);
-    }
+
 
     /// <summary>
     /// Sets multiple tiles in a rectangular area using the provided tile id.
@@ -111,11 +103,11 @@ public class TilesManager : MonoBehaviour
     /// <param name="end"></param>
     public void setTiles(TilesLibrary.TileType id, Vector2Int begin, Vector2Int end)
     {
-        TilesLibrary.TileInfo tile = TilesLibrary.GetTile(id);
+        TilesLibrary.TileServerDefender tile = TilesLibrary.GetTile(id);
 
         for (int x = Mathf.Min(begin.x, end.x); x < Mathf.Max(begin.x, end.x); x++)
             for (int y = Mathf.Min(begin.y, end.y); y < Mathf.Max(begin.y, end.y); y++)
-                tileMap.SetTile(new Vector3Int(x, y, 0), tile.tile);
+                tileMap.SetTile(new Vector3Int(x, y, 0), tile);
         
     }
 
@@ -147,7 +139,7 @@ public class TilesManager : MonoBehaviour
     /// <returns></returns>
     public GameObject getGameObject(TilesLibrary.TileType id)
     {
-        return TilesLibrary.GetTile(id).tile.gameObject;
+        return TilesLibrary.GetTile(id).gameObject;
     }
 
     /// <summary>
@@ -214,7 +206,7 @@ public class TilesManager : MonoBehaviour
 
         if (debugJas)
         {
-            defaultTileName = TilesLibrary.GetTile(TilesLibrary.TileType.BLANK).tile.gameObject.name;
+            defaultTileName = TilesLibrary.GetTile(TilesLibrary.TileType.BLANK).gameObject.name;
 
             int x = baseLocation.x;
             int y = baseLocation.y;
@@ -256,7 +248,7 @@ public class TilesManager : MonoBehaviour
             return false; // Can't place tower on non-blank tiles
         }
 
-        tileMap.SetTile(position, TilesLibrary.GetTile(TilesLibrary.TileType.TOWER).tile);
+        tileMap.SetTile(position, TilesLibrary.GetTile(TilesLibrary.TileType.TOWER));
         return true; // Can place tower on blank tiles
     }
 

@@ -24,7 +24,7 @@ public class FlowManager : MonoBehaviour
     public int rangedTileRange = 1;
     void Start()
     {
-        //Au cas où
+        //Au cas oï¿½
         newDist = 1;
         currentDist = 1;
         stepCost = 1;
@@ -37,6 +37,10 @@ public class FlowManager : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Pose une cible sur le TileMap flow
+    /// </summary>
+    /// <param name="worldPos"></param>
     public void AddTarget(Vector3 worldPos)
     {
         Vector3Int cellPos = gridTilemap.WorldToCell(worldPos);
@@ -48,6 +52,10 @@ public class FlowManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Pose un mur sur la TileMap flow
+    /// </summary>
+    /// <param name="worldPos"></param>
     public void AddWall(Vector3 worldPos)
     {
         Vector3Int cellPos = gridTilemap.WorldToCell(worldPos);
@@ -77,7 +85,7 @@ public class FlowManager : MonoBehaviour
         int radius = (type == EnemyType.Ranged) ? rangedTileRange - 1 : 0;
         foreach (var target in targets)
         {
-        //Gérer le ranged case
+        //Gï¿½rer le ranged case
             for (int dx = -radius; dx <= radius; dx++)
                 for (int dy = -radius; dy <= radius; dy++)
                 {
@@ -133,6 +141,12 @@ public class FlowManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="worldPos"></param>
+    /// <param name="type"></param>
+    /// <returns></returns>
     public Vector3 GetMoveDirection(Vector3 worldPos, EnemyType type)
     {
         Vector3Int cellPos = gridTilemap.WorldToCell(worldPos);
