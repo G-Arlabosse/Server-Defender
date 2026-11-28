@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
-public class EnemyCorp : MonoBehaviour, IFactoryObject
+public class EnemyCore : MonoBehaviour, IFactoryObject
 {
 
-    private int hp = 5;
+    public int hp = 5;
 
     [SerializeField] 
     private MovementManager movementManager;
@@ -18,6 +18,11 @@ public class EnemyCorp : MonoBehaviour, IFactoryObject
 
     [HideInInspector]
     public bool alive = false;
+
+    public float DistanceToBase()
+    {
+        return baseLocation == null ? 0 : Vector3.Distance(transform.position, baseLocation);
+    }
 
     private void Start()
     {

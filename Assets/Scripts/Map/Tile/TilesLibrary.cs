@@ -46,27 +46,25 @@ public class TilesLibrary : MonoBehaviour
         public GameObject gameObject;
         public bool canBeCross;
     }
-    public class TileInfo
-    {
-        public Tile tile;
 
+    public class TileServerDefender : Tile
+    {
         public bool canBeCross;
+        public TileType id;
     }
 
-    
+
 
     [SerializeField] private List<TileUnitInput> tiles = new List<TileUnitInput>();
-    static private Dictionary<TileType, TileInfo> TileDictionary = new Dictionary<TileType, TileInfo>();
+    static private Dictionary<TileType, TileServerDefender> TileDictionary = new Dictionary<TileType, TileServerDefender>();
 
     private int lastNum = 0;
 
-    static public TileInfo createTile(GameObject gameObject, bool canBeCross)
+    static public TileServerDefender createTile(GameObject gameObject, bool canBeCross, TileType id)
     {
-        TileInfo newTile = new TileInfo();
-
-        newTile.tile = ScriptableObject.CreateInstance<Tile>();
-        newTile.tile.gameObject = gameObject;
-
+        TileServerDefender newTile = (TileServerDefender) ScriptableObject.CreateInstance<Tile>();
+        newTile.gameObject = gameObject;
+        newTile.id = id;
         newTile.canBeCross = canBeCross;
 
         return newTile;
@@ -93,25 +91,25 @@ public class TilesLibrary : MonoBehaviour
             GameObject tileGameObject = tiles[nmbTile - 1].gameObject;
             bool newCanBeCross = tiles[nmbTile - 1].canBeCross;
 
-            TileDictionary[newType] = createTile(tileGameObject, newCanBeCross);
+            TileDictionary[newType] = createTile(tileGameObject, newCanBeCross, newType);
 
         }
         else
         {
-            TileDictionary = new Dictionary<TileType, TileInfo>();
+            TileDictionary = new Dictionary<TileType, TileServerDefender>();
             foreach (TileUnitInput tileUnit in tiles)
             {
                 if (tileUnit.id == TileType.NONE)
                     tileUnit.gameObject = null;
 
-                TileDictionary[tileUnit.id] = createTile(tileUnit.gameObject, tileUnit.canBeCross);
+                TileDictionary[tileUnit.id] = createTile(tileUnit.gameObject, tileUnit.canBeCross, tileUnit.id);
             }
         }
 
         lastNum = nmbTile;
     }   
 
-    static public TileInfo GetTile(TileType id)
+    static public TileServerDefender GetTile(TileType id)
     {
         Assert.IsTrue(TileDictionary.ContainsKey(id));
 
