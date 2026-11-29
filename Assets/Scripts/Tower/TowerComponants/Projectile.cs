@@ -37,7 +37,7 @@ public class Projectile : MonoBehaviour, IFactoryObject
             {
                 print("hit enemy");
                 if (target != null)
-                    target.getHit(1);
+                    target.getHit(3);
                 Deactivate();
             }
     }

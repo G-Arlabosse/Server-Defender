@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -14,30 +15,32 @@ public class TowerCore : MonoBehaviour, IFactoryObject
     /// </summary>
     [HideInInspector]
     public List<EnemyCore> targets = new List<EnemyCore>();
+    public void RemoveCloseTargets()
+    {
+        targets.RemoveAll(x => distanceWithEnemy(x) > range);
+    }
+
 
     private const float GROUND_HEIGHT = 2;
     private const float FLY_HEIGHT = 8;
 
+    private float _range;
     public float range
     {
-        get { return range; }
-        set
-        {
-            range = value;
-            detectionCollider.radius = range;
-        }
+        get {return _range;} 
+        set {
+            _range = value;
+            detectionCollider.radius = value;}
     }
+    private bool _flied;
 
     public bool flied
     {
-        get { return flied; }
+        get {return flied;} 
         set
         {
-            flied = value;
-            if (flied)
-                detectionCollider.height = FLY_HEIGHT;
-            else
-                detectionCollider.height = GROUND_HEIGHT;
+            _flied = value;
+            detectionCollider.height = value ? FLY_HEIGHT : GROUND_HEIGHT;
         }
     }
 
@@ -54,7 +57,9 @@ public class TowerCore : MonoBehaviour, IFactoryObject
     public void Activate(Vector3 position)
     {
         transform.position = position;
+        position2D = new Vector2(position.x, position.z);
         gameObject.SetActive(true);
+        range = 8;
     }
 
     public void Deactivate()
@@ -62,12 +67,34 @@ public class TowerCore : MonoBehaviour, IFactoryObject
         gameObject.SetActive(false);
     }
 
+    private float distanceWithEnemy(EnemyCore target)
+    {
+        Vector2 position2DTarget = new Vector2(target.transform.position.x, target.transform.position.z);
+        return Vector2.Distance(position2D, position2DTarget);
+    }
+
+    Vector2 position2D = Vector2.zero;
+    public int GetNmbTarget()
+    {
+        if (targets.Count == 0)
+            return 0;
+
+        RemoveCloseTargets();
+        return targets.Count;
+    }
     public EnemyCore GetOneTarget()
     {
+        RemoveCloseTargets();
+
         if (targets.Count > 0)
+        {
+            SortTargets();
             return targets[0];
+        }
         else
+        {
             return null;
+        }
     }
 
     public void AddTarget(EnemyCore target)
