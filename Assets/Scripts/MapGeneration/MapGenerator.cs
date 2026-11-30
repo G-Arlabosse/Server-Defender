@@ -218,6 +218,7 @@ public class MapGenerator : MonoBehaviour
         ApplyCoverMap();
         SetTileMap(currentMapArray);
         AddEnemySpawn();
+        AddEnemySpawn();
     }
 
     /// <summary>
