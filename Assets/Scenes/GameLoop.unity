@@ -287,6 +287,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5741bcca9b1511e48b50ff8c3cadec5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapCommunicant
+--- !u!1 &1148753421 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4706457545471856867, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+  m_PrefabInstance: {fileID: 1587139952}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1839735485 &1178947616 stripped
+Tilemap:
+  m_CorrespondingSourceObject: {fileID: 239335035911514323, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+  m_PrefabInstance: {fileID: 73118454}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1237457458
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,12 +490,27 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 882516787341468835, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
   m_PrefabInstance: {fileID: 1587139952}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1148753421}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aba76d5edfaebc542bb1a6144edc4c19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemiesCommunicant
+--- !u!114 &1322430813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148753421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bf8a58339cf0648a4934b830c072ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlowManager
+  tilesManager: {fileID: 73118455}
+  gridTilemap: {fileID: 1178947616}
+  rangedTileRange: 1
 --- !u!1001 &1587139952
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -543,13 +568,20 @@ PrefabInstance:
       value: EnemyManager
       objectReference: {fileID: 0}
     - target: {fileID: 6315722214657099748, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: flowManager
+      value: 
+      objectReference: {fileID: 1322430813}
+    - target: {fileID: 6315722214657099748, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
       propertyPath: tilesManager
       value: 
       objectReference: {fileID: 73118455}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4706457545471856867, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1322430813}
   m_SourcePrefab: {fileID: 100100000, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
 --- !u!114 &1672787282 stripped
 MonoBehaviour:
