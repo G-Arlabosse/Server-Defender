@@ -8,8 +8,8 @@ public delegate void EventHandle(int data);
 public class EnemyCore : MonoBehaviour, IFactoryObject
 {
     [SerializeField] 
-    private int hpMax = 5;
-    public int hp = 5;
+    private float hpMax = 5;
+    public float hp = 5;
     private int money = 1;
 
 
@@ -88,9 +88,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
             attackManager.FixedAttack();
     }
 
-    
-    public EventHandle OnDeath;
-    public void getHit(int dmg)
+    public void TakeDamage(float dmg)
     {
         
         hp -= dmg;

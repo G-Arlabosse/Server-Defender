@@ -21,11 +21,11 @@ public class ShooterManager : MonoBehaviour
 
 
     /// <summary>
-    /// The time between two shoot
+    /// The time between two shot
     /// </summary>
     private float fireRate = 1;
     /// <summary>
-    /// Decrease until next shoot
+    /// Decrease until next shot
     /// </summary>
     private float reloadTime = 0;
 
@@ -53,7 +53,7 @@ public class ShooterManager : MonoBehaviour
     /// <summary>
     /// Call when need to shoot the next bullet
     /// </summary>
-    private void shoot(EnemyCore target)
+    private void Shoot(EnemyCore target)
     {
         reloadTime = fireRate;
         Projectile new_proj = projectileFactory.GetOne();
@@ -66,7 +66,7 @@ public class ShooterManager : MonoBehaviour
         
         if (target != null && reloadTime == 0)
         {
-            shoot(target);
+            Shoot(target);
         }
         else if (reloadTime != 0)
         {

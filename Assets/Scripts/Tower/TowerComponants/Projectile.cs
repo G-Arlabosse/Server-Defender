@@ -3,6 +3,8 @@ using UnityEngine;
 public class Projectile : MonoBehaviour, IFactoryObject
 {
     private float speed = 24;
+    private float damage = 1;
+    private bool isCrit = false;
 
     [HideInInspector]
     public EnemyCore target;
@@ -37,7 +39,7 @@ public class Projectile : MonoBehaviour, IFactoryObject
             {
                 print("hit enemy");
                 if (target != null)
-                    target.getHit(1);
+                    target.TakeDamage(damage);
                 Deactivate();
             }
     }
@@ -57,4 +59,9 @@ public class Projectile : MonoBehaviour, IFactoryObject
         gameObject.SetActive(false);
     }
 
+    public void Init(float damage, bool isCrit)
+    {
+        this.damage = damage;
+        this.isCrit = isCrit;
+    }
 }

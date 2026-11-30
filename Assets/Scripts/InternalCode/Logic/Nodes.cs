@@ -1,13 +1,37 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 // Entry point: no exec input, the runner starts from its .next
-public class StartEventNode : Node
+public abstract class EventNode : Node
+{
+    public override bool HasExecIn => false;
+    public abstract string EventName { get; }
+    public override string Title => "On Start";
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
+    public override string Category => "Events";
+}
+
+public class StartEventNode : EventNode
 {
     public override bool HasExecIn => false;
     public override string Title => "On Start";
+
+    public override string EventName => "On Start";
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
+    public override string Category => "Events";
+}
+
+public class TickEventNode : EventNode
+{
+    public override bool HasExecIn => false;
+    public override string Title => "On Tick";
+
+    public override string EventName => "On Tick";
 
     public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
     public override string Category => "Events";
@@ -22,6 +46,127 @@ public abstract class ValueNode : Node
     public override Color HeaderColor => new Color(0.15f, 0.45f, 0.20f);
     public override string[] ExecOutputs => Array.Empty<string>();
 }
+
+public class StatModNode : ValueNode
+{
+    public override string Category => "Stats";
+
+    public override Color HeaderColor => new Color(0.15f, 0.60f, 0.60f);
+
+    public override (string name, Type type)[] DataOutputs => new[] { ("", typeof(string)) };
+}
+
+public class BigShot_StatModNode : StatModNode
+{
+    public BigShot_StatModNode() { In("stat", ""); In("value", 0f); }
+    public override object Evaluate(string output, Context c)
+    {
+        return "damage_Mult_5|attackSpeed_Mult_0.3";
+    }
+}
+
+public class StatsNode : Node
+{
+    private bool statsToUpdate = false;
+
+    public override string Category => "Object";
+    public override bool HasExecIn => true;
+    public override string[] ExecOutputs => Array.Empty<string>();
+    public override Color HeaderColor => new Color(0.15f, 0.60f, 0.30f);
+    public StatsNode() { 
+        In("modifier1", null);
+        In("modifier2", null);
+        In("modifier3", null);
+    }
+
+    public override IEnumerator Execute(Context c) 
+    {
+        if (statsToUpdate)
+        {
+            UpdateStats(c);
+            statsToUpdate = false;
+        }
+        yield break; 
+    }
+
+    private static StatsManager GetStatsManager(Context c)
+    {
+        Debug.Log("Getting StatsManager");
+        if (c.stats != null) return c.stats;
+        Debug.Log("Getting StatsManager from " + c.target.name);
+        var sm = c.target.GetComponent<StatsManager>();
+        if (sm == null)
+        {
+            sm = c.target.AddComponent<StatsManager>();
+            Debug.Log("Added StatsManager to " + c.target.name);
+        }
+        c.stats = sm;
+        return sm;
+    }
+
+    private static void ParseStatModString(string statMod, StatsManager sm)
+    {
+        var mods = statMod.Split('|');
+        foreach (var mod in mods)
+        {
+            Debug.Log("Parsing stat mod: " + mod);
+            var parts = mod.Split('_');
+            if (parts.Length != 3) continue;
+            var statName = parts[0];
+            var operation = parts[1];
+            if (!float.TryParse(parts[2], NumberStyles.Any, CultureInfo.InvariantCulture, out float value)) continue;
+            Debug.Log($"Applying stat mod: {statName} {operation} {value}");
+            switch (statName)
+            {
+                case "maxHealth":
+                    if (operation == "Add") sm.SetMaxHealth(sm.maxHealth + value);
+                    else if (operation == "Mult") sm.SetMaxHealth(sm.maxHealth * value);
+                    break;
+                case "damage":
+                    if (operation == "Add") sm.damage += value;
+                    else if (operation == "Mult") sm.damage *= value;
+                    break;
+                case "speed":
+                    if (operation == "Add") sm.speed += value;
+                    else if (operation == "Mult") sm.speed *= value;
+                    break;
+                case "attackSpeed":
+                    if (operation == "Add") sm.SetAttackSpeed(sm.attackSpeed + value);
+                    else if (operation == "Mult") sm.SetAttackSpeed(sm.attackSpeed * value);
+                    break;
+                case "critChance":
+                    if (operation == "Add") sm.critChance += value;
+                    else if (operation == "Mult") sm.critChance *= value;
+                    break;
+                case "critMult":
+                    if (operation == "Add") sm.critMult += value;
+                    else if (operation == "Mult") sm.critMult *= value;
+                    break;
+            }
+        }
+    }
+
+    public void UpdateStats(Context c)
+    {
+        Debug.Log("Updating stats for " + c.target.name);
+        StatsManager sm = GetStatsManager(c);
+        if (sm == null)
+        {
+            Debug.LogError("StatsManager component is missing on " + c.target.name);
+            return;
+        }
+        ParseStatModString(inputs["modifier1"].Get<string>(c), sm);
+        Debug.Log("New attackSpeed "+ sm.attackSpeed);
+        sm.changeStats.Invoke();
+    }
+
+    public override void PinChanged(string pinName)
+    {
+        Debug.Log($"Pin '{pinName}' changed on StatsNode. Marking stats to update.");
+        statsToUpdate = true;
+    }
+}
+
 
 // ---------- ACTION NODES ----------
 
