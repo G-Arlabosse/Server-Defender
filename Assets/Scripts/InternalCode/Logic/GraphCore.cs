@@ -75,7 +75,7 @@ public abstract class Node
 
     // This is called by the UI when a pin's value or connection changes.
     // Override in subclasses to react to changes.
-    public virtual void PinChanged(string pinName) { return; }
+    public virtual void PinChanged() { return; }
 }
 
 public static class NodeExt
