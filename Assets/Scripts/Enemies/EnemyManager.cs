@@ -58,7 +58,12 @@ public class EnemyManager : MonoBehaviour
         baseGoal = tilesManager.getPositionBase();
         EnemyCore newEnemy = enemyFactory.GetOne();
         newEnemy.Activate(tilesManager.getPositionSpawner(spawnerInd));
-        newEnemy.GoTo(baseGoal);
+        //newEnemy.GoTo(baseGoal);
+
+        newEnemy.baseLocation = baseGoal;
+        //newEnemy.type = EnemyType.Flying;
+        activeEnemies.Add(newEnemy);
+
         newEnemy.OnDeath += enemiesCommunicant.getPlayerMoneyAdding();
         newEnemy.baseLocation = baseGoal;
 
@@ -68,12 +73,7 @@ public class EnemyManager : MonoBehaviour
             nmbSpawner = tilesManager.getNmbSpawner();
             spawnerInd %= nmbSpawner;
         }
-        newEnemy.Activate(tilesManager.getPositionSpawner(0));
-        //newEnemy.Activate(new Vector3(20, 1, 20));
-        //newEnemy.GoTo(baseGoal);
-        newEnemy.baseLocation = baseGoal;
-        newEnemy.type = EnemyType.Flying;
-        activeEnemies.Add(newEnemy);
+
     }
 
 
