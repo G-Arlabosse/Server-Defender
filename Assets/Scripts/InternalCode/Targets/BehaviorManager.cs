@@ -18,7 +18,6 @@ public abstract class BehaviorManager : MonoBehaviour
 
     protected void OnUpdateStats()
     {
-        Debug.Log("Stats updated for " + gameObject.name);
         maxHealth = statsManager.maxHealth;
         health = maxHealth;
         damage = statsManager.damage;
@@ -26,6 +25,7 @@ public abstract class BehaviorManager : MonoBehaviour
         attackSpeed = statsManager.attackSpeed;
         critChance = statsManager.critChance;
         critMult = statsManager.critMult;
+        Debug.Log($"Stats updated: MaxHealth={maxHealth}, Damage={damage}, Speed={speed}, AttackSpeed={attackSpeed}, CritChance={critChance}, CritMult={critMult}");
     }
 
     protected abstract void Attack(EnemyCore target);
