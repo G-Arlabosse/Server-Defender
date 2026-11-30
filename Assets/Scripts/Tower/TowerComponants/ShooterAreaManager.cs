@@ -35,8 +35,7 @@ public class ShooterAreaManager : MonoBehaviour
     void Update()
     {
 
-
-        if (towerCore.targets.Count != 0 && reloadTime == 0)
+        if (towerCore.GetNmbTarget() != 0 && reloadTime == 0)
         {
             foreach(EnemyCore target in towerCore.targets)
             {

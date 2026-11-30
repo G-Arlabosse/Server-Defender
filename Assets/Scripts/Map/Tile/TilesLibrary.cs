@@ -39,6 +39,9 @@ public class TilesLibrary : MonoBehaviour
     /// </summary>
     private const int MAX_TILE_TYPE = 6;
 
+    /// <summary>
+    /// Input to create tiles
+    /// </summary>
     [Serializable]
     private class TileUnitInput
     {
@@ -54,12 +57,24 @@ public class TilesLibrary : MonoBehaviour
     }
 
 
-
+    /// <summary>
+    /// List of the tiles used in the TilesManager
+    /// </summary>
+    /// <param name="TileDictionary"></param>
+    /// <typeparam name="TileUnitInput"></typeparam>
+    /// <returns></returns>
     [SerializeField] private List<TileUnitInput> tiles = new List<TileUnitInput>();
     static private Dictionary<TileType, TileServerDefender> TileDictionary = new Dictionary<TileType, TileServerDefender>();
 
     private int lastNum = 0;
 
+    /// <summary>
+    /// Create a new TileServerDefender with the parameter
+    /// </summary>
+    /// <param name="gameObject"></param>
+    /// <param name="canBeCross"></param>
+    /// <param name="id"></param>
+    /// <returns></returns>
     static public TileServerDefender createTile(GameObject gameObject, bool canBeCross, TileType id)
     {
         TileServerDefender newTile = ScriptableObject.CreateInstance<TileServerDefender>();
@@ -70,6 +85,9 @@ public class TilesLibrary : MonoBehaviour
         return newTile;
     }
 
+    /// <summary>
+    /// Code executing when a change is made on the editor
+    /// </summary>
     private void OnValidate()
     {  
 
@@ -109,10 +127,17 @@ public class TilesLibrary : MonoBehaviour
         lastNum = nmbTile;
     }   
 
+    /// <summary>
+    /// Return the tile object having the id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     static public TileServerDefender GetTile(TileType id)
     {
         Assert.IsTrue(TileDictionary.ContainsKey(id));
 
         return TileDictionary[id];
     }
+
+    
 }

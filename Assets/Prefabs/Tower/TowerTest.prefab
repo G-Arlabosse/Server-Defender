@@ -161,8 +161,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0877b950ddd1cbe4faefdbb078b25704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerCorp
-  detectionCollider: {fileID: 0}
-  detectionManager: {fileID: 0}
+  detectionCollider: {fileID: 6534620160889557407}
+  detectionManager: {fileID: 3206858840549242780}
   targets: []
 --- !u!114 &3206858840549242780
 MonoBehaviour:
@@ -176,7 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c7c2e7f8043edf4ab1010abaf58c381, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  towerCore: {fileID: 0}
+  towerCore: {fileID: 5118262807168986945}
 --- !u!136 &6534620160889557407
 CapsuleCollider:
   m_ObjectHideFlags: 0

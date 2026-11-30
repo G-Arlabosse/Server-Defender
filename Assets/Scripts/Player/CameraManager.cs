@@ -108,7 +108,7 @@ public class CameraManager : MonoBehaviour
             if (mouseWorldPos == Vector3.zero) 
                 tileHighlight.transform.position = new Vector3(0, -1f, 0);
             else
-                tileHighlight.transform.position = TilesManager.getCenterPosition(mouseWorldPos) + new Vector3(0, 0.1f, 0); 
+                tileHighlight.transform.position = TilesManager.getCenterPosition(mouseWorldPos) + new Vector3(0, 0.6f, 0); 
         }
 
     }
