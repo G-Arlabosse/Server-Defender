@@ -6,7 +6,7 @@ using UnityEngine;
 public class EnemyCore : MonoBehaviour, IFactoryObject
 {
 
-    public int hp = 5;
+    public float hp = 5;
 
 
     [SerializeField] 
@@ -71,7 +71,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
             attackManager.FixedAttack();
     }
 
-    public void getHit(int dmg)
+    public void TakeDamage(float dmg)
     {
         
         hp -= dmg;

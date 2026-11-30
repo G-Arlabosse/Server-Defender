@@ -133,7 +133,7 @@ MonoBehaviour:
   maxHealth: 10
   damage: 3
   speed: 1
-  attackSpeed: 5
+  attackSpeed: 2
   critChance: 10
   critMult: 2
   changeStats:

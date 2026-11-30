@@ -18,6 +18,7 @@ public abstract class BehaviorManager : MonoBehaviour
 
     protected void OnUpdateStats()
     {
+        Debug.Log("Stats updated for " + gameObject.name);
         maxHealth = statsManager.maxHealth;
         health = maxHealth;
         damage = statsManager.damage;

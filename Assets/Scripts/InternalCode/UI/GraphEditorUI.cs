@@ -88,21 +88,21 @@ public class GraphEditorUI : MonoBehaviour
         root.Add(catcher);
 
         // 2) Small top bar
-        var bar = new VisualElement();
-        bar.style.position = Position.Absolute;
-        bar.style.top = 8;
-        if (side == Side.Right) bar.style.left = 8; else bar.style.right = 8;
-        bar.style.flexDirection = FlexDirection.Row;
-        bar.style.alignItems = Align.Center;
-        bar.Add(new Button(RunAll) { text = "Run All" });
-        bar.Add(new Button(StopAll) { text = "Stop All" });
-        bar.Add(new Button(SaveNow) { text = "Save" });
-        bar.Add(new Button(LoadNow) { text = "Load" });
-        var hint = new Label("Click an object to edit its blueprint");
-        hint.style.color = new Color(1, 1, 1, 0.7f);
-        hint.style.marginLeft = 8;
-        bar.Add(hint);
-        root.Add(bar);
+        //var bar = new VisualElement();
+        //bar.style.position = Position.Absolute;
+        //bar.style.top = 8;
+        //if (side == Side.Right) bar.style.left = 8; else bar.style.right = 8;
+        //bar.style.flexDirection = FlexDirection.Row;
+        //bar.style.alignItems = Align.Center;
+        //bar.Add(new Button(RunAll) { text = "Run All" });
+        //bar.Add(new Button(StopAll) { text = "Stop All" });
+        //bar.Add(new Button(SaveNow) { text = "Save" });
+        //bar.Add(new Button(LoadNow) { text = "Load" });
+        //var hint = new Label("Click an object to edit its blueprint");
+        //hint.style.color = new Color(1, 1, 1, 0.7f);
+        //hint.style.marginLeft = 8;
+        //bar.Add(hint);
+        //root.Add(bar);
 
         // 3) The code window (above the catcher, so clicks inside it never reach the world)
         panel = new VisualElement();

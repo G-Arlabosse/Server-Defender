@@ -39,7 +39,7 @@ public class ShooterAreaManager : MonoBehaviour
         {
             foreach(EnemyCore target in towerCore.targets)
             {
-                target.getHit(2);
+                target.TakeDamage(2);
             }
             reloadTime = fireRate;
         }

@@ -50,6 +50,8 @@ public class TowerBehaviorManager : BehaviorManager
         reloadTime += 1f/attackSpeed;
         Projectile new_proj = projectileFactory.GetOne();
         new_proj.Activate(target, shootFrom);
+        bool isCrit = Random.Range(0f, 1f) < critChance;
+        new_proj.Init(damage, isCrit);
     }
 
     void Update()
