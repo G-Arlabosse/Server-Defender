@@ -8,6 +8,8 @@ using UnityEngine;
 public class Context
 {
     public GameObject target;   // the object this graph controls
+    public StatsManager stats;   // the stats manager for this object
+    public BehaviorManager behaviorManager; // the behavior manager for this object
 }
 
 public class Pin

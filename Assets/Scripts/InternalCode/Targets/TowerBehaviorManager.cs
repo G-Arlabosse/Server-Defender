@@ -1,0 +1,68 @@
+using UnityEngine;
+using UnityEngine.Assertions;
+
+public class TowerBehaviorManager : BehaviorManager
+{
+    [SerializeField] private TowerCore towerCore;
+
+    /// <summary>
+    /// Can't be null !
+    /// </summary>
+    [SerializeField] private GameObject projectile;
+    /// <summary>
+    /// Can be null. If it's null, the tower shoots from the center of it gameObject.
+    /// </summary>
+    [SerializeField] private GameObject head;
+    private Vector3 shootFrom;
+
+    private Factory<Projectile> projectileFactory;
+
+    protected override void Start()
+    {
+        statsManager = GetComponent<StatsManager>();
+        if (statsManager == null)
+        {
+            Debug.LogError("StatsManager component is missing on " + gameObject.name);
+        }
+
+        statsManager.changeStats.AddListener(OnUpdateStats);
+        statsManager.changeStats.Invoke(); // Initialize stats on start
+
+        if (towerCore == null)
+        {
+            towerCore = GetComponent<TowerCore>();
+
+            Assert.IsNotNull(towerCore);
+        }
+
+        Assert.IsNotNull(projectile);
+        projectileFactory = Factory<Projectile>.instance;
+
+        if (head == null)
+            shootFrom = transform.position;
+        else
+            shootFrom = head.transform.position;
+
+    }
+
+    protected override void Attack(EnemyCore target)
+    {
+        reloadTime += 1f/attackSpeed;
+        Projectile new_proj = projectileFactory.GetOne();
+        new_proj.Activate(target, shootFrom);
+    }
+
+    void Update()
+    {
+        EnemyCore target = towerCore.GetOneTarget();
+
+        if (target != null && reloadTime <= 0)
+        {
+            Attack(target);
+        }
+        else if (reloadTime > 0)
+        {
+            reloadTime -= Time.deltaTime;
+        }
+    }
+}
