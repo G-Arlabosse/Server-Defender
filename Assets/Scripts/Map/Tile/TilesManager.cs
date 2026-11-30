@@ -185,15 +185,21 @@ public class TilesManager : MonoBehaviour
     /// <returns></returns>
     public Vector3 getPositionSpawner(int n)
     {
-        if (!(n < enemySpawnerLocation.Count))
+        List<Vector2Int> spawnerPositions = mapGenerator.GetEnemySpawns();
+        int nmbSpawner = spawnerPositions.Count;
+
+        if (!(n < nmbSpawner))
         {
             return Vector3.zero;
         }
 
-        Vector2Int positionInTiles = enemySpawnerLocation[n];
+        Vector2Int positionInTiles = spawnerPositions[n];
         
         return new Vector3(positionInTiles.x + 0.5f, 1, positionInTiles.y + 0.5f);
     }
+
+    public int getNmbSpawner()
+    { return mapGenerator.GetEnemySpawns().Count; }
 
     /// <summary>
     /// Returns the world position of the base in the game.

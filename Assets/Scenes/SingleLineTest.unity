@@ -165,7 +165,7 @@ PrefabInstance:
       objectReference: {fileID: 1766654935}
     - target: {fileID: 5100947239835049223, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: defaultMapGeneration
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: tiles.Array.size

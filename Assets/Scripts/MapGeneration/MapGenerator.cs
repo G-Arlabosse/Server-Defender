@@ -103,6 +103,12 @@ public class MapGenerator : MonoBehaviour
         return startPosition;
     }
 
+
+    public List<Vector2Int> GetEnemySpawns()
+    {
+        return enemySpawns;
+    }
+
     private bool SetStartPosition()
     {
         if (mapArray == null)
