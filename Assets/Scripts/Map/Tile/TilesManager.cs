@@ -226,6 +226,11 @@ public class TilesManager : MonoBehaviour
         tileMap.ClearAllTiles();
     }
 
+    public void ClearTile(Vector3Int pos)
+    {
+        tileMap.SetTile(pos, null);
+    }
+
     /// <summary>
     /// Checks if a tower can be placed at the specified grid position based on the tile type.
     /// A tower can only be placed on blank tiles.

@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using System;
 
 
 public class MapGenerator : MonoBehaviour
@@ -56,8 +58,33 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] private int startRadius = 10;
 
     [SerializeField] private int minimumStartSpace = 3;
+
+    [SerializeField] private int startWidth = 20;
+    [SerializeField] private int startHeigth = 20;
+    [SerializeField] private int marginIncreaseFull = 15;
+    [SerializeField] private int marginIncreaseSmall = 5;
+    [SerializeField] private int minimumUncoverTreshold = 20;
+
+    private Dictionary<Vector2Int, int> directionsDiscovered = new Dictionary<Vector2Int, int>()
+    {
+        {Vector2Int.down, 0 },
+        {Vector2Int.up, 0 },
+        {Vector2Int.left, 0 },
+        {Vector2Int.right, 0 },
+        {new Vector2Int(1,1), 0 },
+        {new Vector2Int(1,-1), 0 },
+        {new Vector2Int(-1,1), 0 },
+        {new Vector2Int(-1,-1), 0 },
+    };
     private float[,] mapArray;
-    private Vector2Int startPosition = Vector2Int.zero; 
+    private float[,] currentMapArray;
+    private float[,] coverMapArray;
+    private Vector2Int startPosition = Vector2Int.zero;
+
+    private List<Vector2Int> playerBases = new List<Vector2Int>();
+    private List<Vector2Int> ennemySpawns = new List<Vector2Int>();
+
+    private bool isMapFullyRevealed = false;
 
 
     private void Start()
@@ -108,7 +135,6 @@ public class MapGenerator : MonoBehaviour
             }
         }
 
-        //Debug.LogAssertion("No valid start position found in start radius");
         return false;
 
 
@@ -169,30 +195,12 @@ public class MapGenerator : MonoBehaviour
 
         while (!SetStartPosition())
         {
-            Debug.Log("regenerating array");
             GenerateMapArray();
         }
         //print(startPosition);
-        Vector3Int pos = Vector3Int.zero;
-        for (int i = 0; i < mapArray.GetLength(0); i++)
-        {
-            for(int j = 0; j < mapArray.GetLength(1); j++)
-            {
-                pos.x = i;
-                pos.y = j;
-                if (startPosition != null && (i == startPosition.x && j == startPosition.y))
-                {
-                    tilesManager.SetTile(TilesLibrary.TileType.BASE, pos);
-                } 
-                else if (mapArray[i, j] == 0f)
-                {
-                    tilesManager.SetTile(TilesLibrary.TileType.WALL, pos);
-                } else if (mapArray[i, j] == 1f)
-                {
-                    tilesManager.SetTile(TilesLibrary.TileType.BLANK, pos);
-                }
-            }
-        }
+        SetInitilialMap();
+        ApplyCoverMap();
+        SetTileMap(currentMapArray);
 
     }
 
@@ -210,5 +218,216 @@ public class MapGenerator : MonoBehaviour
 
         return spawnPoints;
     }
+
+
+    /// <summary>
+    /// Returns the nb of blank tiles in a rectangle of the map array
+    /// </summary>
+    /// <param name="x"></param>
+    /// <param name="y"></param>
+    /// <param name="width"></param>
+    /// <param name="height"></param>
+    /// <returns></returns>
+    private int GetSurfacesOfBlankTile(int x, int y, int width, int height)
+    {
+        int sum = 0;
+        for (int i = x; i < x + width; i++)
+        {
+            for (int j = y; j< y + height; j++)
+            {
+                if (i >= 0 && j >= 0 && i < mapArray.GetLength(0) && j < mapArray.GetLength(1))
+                {
+                    sum += (int)mapArray[i, j];
+                }
+
+            }
+        }
+        return sum;
+    }
+
+    /// <summary>
+    /// Set the initial size of the map around start position
+    /// </summary>
+    private void SetInitilialMap()
+    {
+        if (mapArray != null && startPosition != Vector2Int.zero)
+        {
+            currentMapArray = new float[width, height];
+            coverMapArray = new float[width, height];
+
+            int x = startPosition.x - startWidth / 2;
+            int y = startPosition.y - startHeigth / 2;
+            for (int i = x; i < x + startWidth; i++)
+            {
+                for (int j = y; j < y + startHeigth; j++)
+                {
+                    coverMapArray[i, j] = 1f;
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Set the tiles according to the map array in argument and start postion
+    /// </summary>
+    /// <param name="mapArray"></param>
+    private void SetTileMap(float[,] mapArray)
+    {
+        Vector3Int pos = Vector3Int.zero;
+        for (int i = 0; i < mapArray.GetLength(0); i++)
+        {
+            for (int j = 0; j < mapArray.GetLength(1); j++)
+            {
+                pos.x = i;
+                pos.y = j;
+                if (startPosition != null && (i == startPosition.x && j == startPosition.y))
+                {
+                    tilesManager.SetTile(TilesLibrary.TileType.BASE, pos);
+                }
+                else if (mapArray[i, j] == 0f)
+                {
+                    tilesManager.SetTile(TilesLibrary.TileType.WALL, pos);
+                }
+                else if (mapArray[i, j] == 1f)
+                {
+                    tilesManager.SetTile(TilesLibrary.TileType.BLANK, pos);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Copy the values of mapArray onto currentMapArray where coverMapArray = 1
+    /// </summary>
+    private void ApplyCoverMap()
+    {
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j< height; j++)
+            {
+                if (coverMapArray[i,j] == 2f || coverMapArray[i,j] == 1f)
+                {
+                    currentMapArray[i, j] = mapArray[i, j];
+                }
+            }
+        }
+    }
+
+    private void IncreaseCoverMapMargins()
+    {
+        for (int i = 0; i< width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                int i1 = i + marginIncreaseSmall;
+                int i2 = i - marginIncreaseSmall;
+                int j1 = j + marginIncreaseSmall;
+                int j2 = j - marginIncreaseSmall;
+                if (IsValidPosition(i1,j) && coverMapArray[i1, j] == 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+                }
+                if (IsValidPosition(i2, j) && coverMapArray[i2,j] == 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+                }
+                if (IsValidPosition(i, j1) && coverMapArray[i, j1] == 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+                }
+                if (IsValidPosition(i, j2) && coverMapArray[i, j2]== 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+                }
+                if (IsValidPosition(i1,j1) && coverMapArray[i1, j1] == 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+
+                }
+                if (IsValidPosition(i1, j2) && coverMapArray[i1, j2] == 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+
+                }
+                if (IsValidPosition(i2, j1) && coverMapArray[i2, j1] == 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+
+                }
+                if (IsValidPosition(i2, j2) && coverMapArray[i2, j2] == 1f)
+                {
+                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+
+                }
+
+            }
+        }
+
+    }
+    private bool IsValidPosition(int i, int j)
+    {
+        return (i < width && i >= 0 && j < height && j >= 0);
+    }
+
+    private void IncreaseCoverMap(Vector2Int direction)
+    {
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                int i1 = i + direction.x * marginIncreaseFull;
+                int j2 = j + direction.y * marginIncreaseFull;
+                i1 = Mathf.Clamp(i1, 0, width -1);
+                j2 = Mathf.Clamp(j2, 0, height - 1);
+                if (coverMapArray[i1,j2] == 1f)
+                {
+                    coverMapArray[i,j] = coverMapArray[i, j] != 1f ? 2f : 1f;
+                }
+            }
+        }
+    }
+
+    private Vector2Int ChooseExpensionDirection()
+    {
+        var minExploredDirection = directionsDiscovered.Aggregate((l, r) => l.Value < r.Value ? l : r).Key;
+        directionsDiscovered[minExploredDirection]++;
+        return minExploredDirection;
+
+    }
+
+    
+
+    public void IncreaseMap()
+    {
+        //IncreaseCoverMapMargins();
+        //ApplyCoverMap();
+        //UpdateTileMap(currentMapArray);
+
+
+        IncreaseCoverMap(ChooseExpensionDirection());
+        ApplyCoverMap();
+        UpdateTileMap(currentMapArray);
+    }
+
+    private void UpdateTileMap(float[,] mapArray)
+    {
+        Vector3Int pos = Vector3Int.zero;
+        for (int i = 0; i < mapArray.GetLength(0); i++)
+        {
+            for (int j = 0; j < mapArray.GetLength(1); j++)
+            {
+                pos.x = i;
+                pos.y = j;
+      
+                if (coverMapArray[i,j] == 2f && mapArray[i, j] == 1f)
+                {
+                    tilesManager.ClearTile(pos);
+                    tilesManager.SetTile(TilesLibrary.TileType.BLANK, pos);
+                    coverMapArray[i, j] = 1f;
+                }
+            }
+        }
+    }
+
 
 }
