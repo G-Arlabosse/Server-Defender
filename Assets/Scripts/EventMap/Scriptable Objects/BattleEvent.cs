@@ -5,6 +5,7 @@ public class BattleEvent : Event
 {
     public Wave level;
     public DifficultyType difficultyType;
+    public int nbSpawner;
     public float TotalDuration()
     {
         float duration = 0f;

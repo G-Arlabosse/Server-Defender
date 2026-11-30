@@ -1,16 +1,28 @@
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 public class LevelManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static LevelManager Instance
     {
-        
+        get
+        {
+            return instance;
+        }
+    }
+    private static LevelManager instance = null;
+    void Awake()
+    {
+        if (instance)
+        {
+            DestroyImmediate(gameObject);
+            return;
+        }
+
+        instance = this;
+
+        DontDestroyOnLoad(gameObject);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public int currentLevelID { get; private set; } = 0;
 }

@@ -17,6 +17,8 @@ public class EventMap : MonoBehaviour
     [SerializeField] private int floorsToGenerate = 3; //nb of floors on the map
     [SerializeField] private int nbLevelsPerFloor = 5;
     [SerializeField] private int minimumStartLevel = 2;
+
+    
     
     private Dictionary<int, List<EventNode>> eventMap = new Dictionary<int, List<EventNode>>();
     
@@ -26,6 +28,7 @@ public class EventMap : MonoBehaviour
         ConnectNodes();
         RemoveParentlessNodes();
         AttributeEvent();
+        CreateEvent();
     }
 
     private void GenerateEmptyFloors()
@@ -100,9 +103,23 @@ public class EventMap : MonoBehaviour
         {
             foreach(var ev in value)
             {
-                ev.eventType = MapEventType.BATTLE;
+                ev.eventType = key == 0 ? MapEventType.BATTLE : (MapEventType)Random.Range(0, 1);
             }
         }
     }
+
+    private void CreateEvent()
+    {
+        foreach(var(key, value) in eventMap.ToList())
+        {
+            int lv = LevelManager.Instance.currentLevelID + key;
+            foreach(var ev in value)
+            {
+                ev.nodeEvent = EventGenerator.GenerateEvent(ev.eventType, lv);
+            }
+        }
+    }
+
+
 
 }

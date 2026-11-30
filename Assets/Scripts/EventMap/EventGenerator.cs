@@ -1,16 +1,63 @@
 using UnityEngine;
 
-public class EventGenerator : MonoBehaviour
+public static class EventGenerator 
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static Event GenerateEvent(MapEventType eventType, int levelId)
     {
-        
+        switch (eventType)
+        {
+            case MapEventType.BATTLE:
+                return GenerateBattleEvent(DifficultyType.NORMAL, levelId);
+            case MapEventType.HARD_BATTLE:
+                return GenerateBattleEvent(DifficultyType.HARD, levelId);
+            case MapEventType.BOSS:
+                return GenerateBattleEvent(DifficultyType.BOSS, levelId);
+            default:
+                return new Event();
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private static BattleEvent GenerateBattleEvent(DifficultyType difficultyType, int levelId)
     {
-        
+        BattleEvent battleEvent = new BattleEvent();
+        battleEvent.difficultyType = difficultyType;
+        battleEvent.level = new Wave();
+        int nbWaves = 1;
+        switch (difficultyType)
+        {
+            case DifficultyType.NORMAL:
+                nbWaves = 1;
+                battleEvent.nbSpawner = 1;
+                break;
+            case DifficultyType.HARD:
+                battleEvent.nbSpawner = 3;
+                nbWaves = 3;
+                break;
+                
+        }
+
+        for (int i=0; i< nbWaves; i++) 
+        {
+            battleEvent.level.waves.Add(WaveGeneration());
+            battleEvent.level.waves.Add(CreateEmptyWave());
+        }
+        return battleEvent;
+    }
+
+    private static Wave WaveGeneration()
+    {
+        Wave wave = new Wave();
+        wave.duration = Random.Range(60f, 120f);
+        wave.enemyType = EnemyType.Melee;
+        wave.nbEnemies = Random.Range(20, 60);
+        return wave;
+    }
+
+    private static Wave CreateEmptyWave()
+    {
+        Wave wave = new Wave();
+        wave.duration = Random.Range(1f, 10f);
+        wave.nbEnemies = 0;
+        return wave;
     }
 }
