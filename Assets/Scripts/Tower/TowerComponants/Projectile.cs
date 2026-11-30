@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour, IFactoryObject
 {
-    private float speed = 8;
+    private float speed = 24;
 
     [HideInInspector]
     public EnemyCore target;
@@ -13,7 +13,7 @@ public class Projectile : MonoBehaviour, IFactoryObject
     /// </summary>
     private void Update()
     {
-        if (target != null)
+        if (target.gameObject.activeSelf)
         {
             transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);
         }
@@ -37,7 +37,7 @@ public class Projectile : MonoBehaviour, IFactoryObject
             {
                 print("hit enemy");
                 if (target != null)
-                    target.getHit(3);
+                    target.getHit(1);
                 Deactivate();
             }
     }
@@ -53,7 +53,7 @@ public class Projectile : MonoBehaviour, IFactoryObject
     public void Deactivate()
     {
         target = null;
-        transform.position = new Vector3(-100, -100, -100);
+        transform.position = new Vector3(-100, -200, -100);
         gameObject.SetActive(false);
     }
 

@@ -35,6 +35,7 @@ public class EnemyManager : MonoBehaviour
 
     public void SpawnEnemy()
     {
+        baseGoal = tilesManager.getPositionBase();
         EnemyCore newEnemy = enemyFactory.GetOne();
         newEnemy.Activate(tilesManager.getPositionSpawner(0));
         newEnemy.GoTo(baseGoal);
@@ -47,7 +48,7 @@ public class EnemyManager : MonoBehaviour
 
         while(true)
         {
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(0.5f);
             SpawnEnemy();
         }
         

@@ -18,6 +18,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject
     public void RemoveCloseTargets()
     {
         targets.RemoveAll(x => distanceWithEnemy(x) > range);
+
     }
 
 
@@ -30,7 +31,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject
         get {return _range;} 
         set {
             _range = value;
-            detectionCollider.radius = value;}
+            detectionCollider.radius = value - 1;}
     }
     private bool _flied;
 
@@ -85,6 +86,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject
     public EnemyCore GetOneTarget()
     {
         RemoveCloseTargets();
+        
 
         if (targets.Count > 0)
         {

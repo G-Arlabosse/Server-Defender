@@ -65,6 +65,11 @@ public class MapGenerator : MonoBehaviour
         GenerateMap();
     }
 
+    public Vector2 GetStartPosition()
+    {
+        return startPosition;
+    }
+
     private bool SetStartPosition()
     {
         if (mapArray == null)
@@ -172,7 +177,6 @@ public class MapGenerator : MonoBehaviour
             Debug.Log("regenerating array");
             GenerateMapArray();
         }
-        //print(startPosition);
         Vector3Int pos = Vector3Int.zero;
         for (int i = 0; i < mapArray.GetLength(0); i++)
         {

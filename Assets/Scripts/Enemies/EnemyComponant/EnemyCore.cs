@@ -46,6 +46,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     public void Deactivate()
     {
         alive = false;
+        transform.position = new Vector3(-100,-100,-100);
         movementManager.Clear();
         gameObject.SetActive(false);
     }
