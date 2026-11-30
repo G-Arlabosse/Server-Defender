@@ -24,6 +24,7 @@ public class MapManager : MonoBehaviour
             towerManager = GetComponent<TowerManager>();
             Debug.Assert(towerManager != null, "TowerManager component is missing from the GameObject.");
         }
+
     }
 
     public bool CreateTower(Vector3 position)
