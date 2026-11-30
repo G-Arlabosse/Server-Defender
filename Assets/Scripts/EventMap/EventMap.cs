@@ -1,19 +1,108 @@
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 public class EventNode
 {
-    public Event eventType;
-    public int parent;
-    public int child;
-
+    public Event nodeEvent;
+    public MapEventType eventType;
+    public List<int> parents = new List<int>();
+    public List<int> childs = new List<int>();
+  
 }
 
 public class EventMap : MonoBehaviour
 {
-    [SerializeField] private int levelsToGenerate = 3;
-    [SerializeField] private Event startEvent;
-
+    [SerializeField] private int floorsToGenerate = 3; //nb of floors on the map
+    [SerializeField] private int nbLevelsPerFloor = 5;
+    [SerializeField] private int minimumStartLevel = 2;
+    
     private Dictionary<int, List<EventNode>> eventMap = new Dictionary<int, List<EventNode>>();
+    
+    public void GenerateEventMap()
+    {
+        GenerateEmptyFloors();
+        ConnectNodes();
+        RemoveParentlessNodes();
+        AttributeEvent();
+    }
+
+    private void GenerateEmptyFloors()
+    {
+        for (int i = 0; i < floorsToGenerate; i++)
+        {
+            List<EventNode> events = new List<EventNode>();
+            for (int j = 0; j < nbLevelsPerFloor; j++)
+            {
+                events.Add(new EventNode());
+            }
+            eventMap.Add(i, events);
+        }
+    }
+
+    private void ConnectNodes()
+    {
+        //each start will lead a path
+        int nbPaths = UnityEngine.Random.Range(minimumStartLevel, nbLevelsPerFloor - 1);
+        List<EventNode> starts = new List<EventNode>();
+        while (starts.Count < nbPaths)
+        {
+            var start = eventMap[0].ElementAt(UnityEngine.Random.Range(0, eventMap[0].Count));
+            if (!starts.Contains(start))
+            {
+                starts.Add(start);
+            }
+        }
+        starts = starts.OrderBy(p => eventMap[0].IndexOf(p)).ToList();
+
+        //path creation
+        foreach(var start in starts)
+        {
+            start.parents.Add(0);
+            EventNode currentNode = start;
+            for (int i = 1; i < floorsToGenerate; i++ )
+            {
+                int child = 0;
+                int j = eventMap[i - 1].IndexOf(currentNode);
+                if ((eventMap[i].ElementAt(j).parents.Count != 0 && j + 1 < nbLevelsPerFloor) || j == 0)
+                {
+                    child = Random.Range(0, 1);
+                } else if (j + 1 < nbLevelsPerFloor)
+                {
+                    child = Random.Range(-1, 1);
+                }
+                currentNode.childs.Add(j + child);
+                eventMap[i].ElementAt(j + child).parents.Add(j);
+            }
+        }
+    }
+
+    private void RemoveParentlessNodes()
+    {
+        foreach(var (key, value) in eventMap.ToList())
+        {
+            foreach(var ev in value)
+            {
+                if (ev.parents.Count == 0)
+                {
+                    value.Remove(ev);
+                }
+            }
+            Debug.Log(eventMap[key].Count);
+        }
+    }
+
+    private void AttributeEvent()
+    {
+        //pour l'instant ne met que des battles
+        foreach(var (key, value) in eventMap.ToList())
+        {
+            foreach(var ev in value)
+            {
+                ev.eventType = MapEventType.BATTLE;
+            }
+        }
+    }
 
 }
