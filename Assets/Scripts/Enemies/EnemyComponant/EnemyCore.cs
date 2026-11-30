@@ -7,6 +7,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 {
 
     public int hp = 5;
+    private int money = 1;
 
 
     [SerializeField] 
@@ -71,6 +72,8 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
             attackManager.FixedAttack();
     }
 
+    public delegate void EventHandle(int data);
+    public EventHandle OnDeath;
     public void getHit(int dmg)
     {
         
@@ -78,6 +81,9 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
         print(hp);
 
         if (hp <= 0)
+        {
+            OnDeath?.Invoke(money);
             Deactivate();
+        }
     }
 }
