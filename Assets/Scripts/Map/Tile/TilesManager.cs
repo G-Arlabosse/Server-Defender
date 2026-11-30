@@ -14,22 +14,7 @@ public class TilesManager : MonoBehaviour
     [SerializeField] private Tilemap tileMap;
     [SerializeField] private MapGenerator mapGenerator;
 
-    /// <summary>
-    /// The base location in the game, represented as a Vector2Int. 
-    /// This is the position of the base tile in the grid.
-    /// </summary>
-    /// <typeparam name="Vector2Int"></typeparam>
-    /// <returns></returns>
-    [SerializeField] private Vector2 baseLocation = Vector2Int.zero;
 
-    
-    /// <summary>
-    /// A list of enemy spawner locations in the game, represented as a list of Vector2Int.
-    /// Each Vector2Int in the list corresponds to the position of an enemy spawner tile
-    /// </summary>
-    /// <typeparam name="Vector2Int"></typeparam>
-    /// <returns></returns>
-    [SerializeField] public List<Vector2Int> enemySpawnerLocation = new List<Vector2Int>();
 
     static public TilesManager Instance { get; private set; }
 
@@ -143,42 +128,6 @@ public class TilesManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Create a rectangle with (0,0) as top left corner and length as bottom right corner
-    /// </summary>
-    /// <param name="length"> </param>
-    private void CreateRectangle(Vector2Int length)
-    {
-        Vector3Int pos = Vector3Int.zero;
-        for (int i=0; i<length.x + 1; i++)
-        for (int j=0; j<length.y + 1; j++)
-            {
-                pos.x = i; pos.y = j;
-
-                if (pos.x == baseLocation.x && pos.y == baseLocation.y)
-                    SetTile(TilesLibrary.TileType.BASE, pos);
-
-                else if (enemySpawnerLocation.Contains(new Vector2Int(pos.x,pos.y)))
-                    SetTile(TilesLibrary.TileType.ENEMY_SPAWN, pos);
-
-                else
-                    SetTile(TilesLibrary.TileType.BLANK, pos);
-            }
-    }
-
-    /// <summary>
-    /// Creates a rectangle with the specified dimensions.
-    /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    private void CreateRectangle(int x, int y) { CreateRectangle(new Vector2Int(x, y)); }
-    /// <summary>
-    /// Creates a rectangle with the specified dimensions.
-    /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    private void CreateRectangle(float x, float y) { CreateRectangle(new Vector2Int((int) x, (int) y)); }
-
-    /// <summary>
     /// Returns the world position of the specified enemy spawner based on its index in the list.
     /// </summary>
     /// <param name="n"></param>
@@ -201,6 +150,8 @@ public class TilesManager : MonoBehaviour
     public int getNmbSpawner()
     { return mapGenerator.GetEnemySpawns().Count; }
 
+    Vector2 baseLocation;
+
     /// <summary>
     /// Returns the world position of the base in the game.
     /// </summary>
@@ -219,30 +170,9 @@ public class TilesManager : MonoBehaviour
     {
         Instance = this;
 
-
-        if (defaultMapGeneration)
-        {
-
-            float x = baseLocation.x;
-            float y = baseLocation.y;
-
-            foreach (Vector2Int position in enemySpawnerLocation)
-            {
-                x = Mathf.Max(position.x, x);
-                y = Mathf.Max(position.y, y);
-            }
-
-            CreateRectangle(x,y);
-
-            print(CanWalkOn(1,1));
-            print(CanWalkOn(2,2));
-            print(CanWalkOn(1,10));
-        }
-        else
-        {
-            Assert.IsNotNull(mapGenerator, "Map generator is null");
-            baseLocation = mapGenerator.GetStartPosition();
-        }
+        Assert.IsNotNull(mapGenerator, "Map generator is null");
+        baseLocation = mapGenerator.GetStartPosition();
+        
     }
 
     public void ResetTileMap()
