@@ -57,8 +57,10 @@ public class MapGenerator : MonoBehaviour
 
     [SerializeField] private int minimumStartSpace = 3;
     private float[,] mapArray;
-    private Vector2Int startPosition = Vector2Int.zero; 
-
+    private Vector2Int startPosition = Vector2Int.zero;
+    //Mounir addition :3 l'event
+    public delegate void BasePlaced(Vector3Int position);
+    public static event BasePlaced OnBasePlaced;
 
     private void Start()
     {
@@ -187,6 +189,9 @@ public class MapGenerator : MonoBehaviour
                 if (startPosition != null && (i == startPosition.x && j == startPosition.y))
                 {
                     tilesManager.SetTile(TilesLibrary.TileType.BASE, pos);
+                    //Mounir addition :3 sera remplacé par un event
+                    OnBasePlaced?.Invoke(pos); //Passe la position de la base pour FlowManager
+
                 } 
                 else if (mapArray[i, j] == 0f)
                 {

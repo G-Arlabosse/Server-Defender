@@ -23,6 +23,17 @@ public class FlowManager : MonoBehaviour
     //I'm tired boss
     public int rangedTileRange = 1;
 
+    //Events subscriptions
+    void OnEnable()
+    {
+        MapGenerator.OnBasePlaced += AddTarget;
+    }
+    void OnDisable()
+    {
+        MapGenerator.OnBasePlaced -= AddTarget;
+    }
+
+
     void Start()
     {
         //Au cas ou ???
@@ -72,6 +83,12 @@ public class FlowManager : MonoBehaviour
         }
     }
     */
+
+    public void AddTarget(Vector3Int cellPos)
+    {
+        targets.Add(cellPos);
+        CalculateAllFlows();
+    }
 
     /// <summary>
     /// Rapid function to allow to see more clearly how my runBFS proceed
