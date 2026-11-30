@@ -1,7 +1,8 @@
-using UnityEngine;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System;
+using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 
 public class MapGenerator : MonoBehaviour
@@ -220,6 +221,9 @@ public class MapGenerator : MonoBehaviour
         ApplyCoverMap();
         SetTileMap(currentMapArray);
         AddEnemySpawn();
+        //Mounir addition :3 sera remplacé par un event
+        OnBasePlaced?.Invoke((new Vector3Int(startPosition.x, startPosition.y, 0))); 
+        //Passe la position de la base pour FlowManager
     }
 
 
@@ -286,9 +290,6 @@ public class MapGenerator : MonoBehaviour
                 if (startPosition != null && (i == startPosition.x && j == startPosition.y))
                 {
                     tilesManager.SetTile(TilesLibrary.TileType.BASE, pos);
-                    //Mounir addition :3 sera remplacé par un event
-                    OnBasePlaced?.Invoke(pos); //Passe la position de la base pour FlowManager
-
                 }
 
                 else if (mapArray[i, j] == 0f)

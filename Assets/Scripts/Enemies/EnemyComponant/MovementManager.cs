@@ -132,4 +132,23 @@ public class MovementManager : MonoBehaviour
         }
 
     }
+    /*
+    //Mounir movement code
+    public void Move(Vector3 direction)
+    {
+        Vector3 velocity = Vector3.zero;
+        //TODO : A changer pour faire un truc plus clean avec maxForce
+        float maxForce = 10f;
+        float speed = 4f;
+        if (direction != Vector3.zero)
+        {
+            Vector3 desiredVelocity = direction * speed;
+            Vector3 steering = desiredVelocity;
+            steering = Vector3.ClampMagnitude(steering, maxForce);
+            velocity += steering * Time.deltaTime;
+            velocity = Vector3.ClampMagnitude(velocity, speed);
+            transform.position += velocity * Time.deltaTime;
+        }
+    }
+    */
 }

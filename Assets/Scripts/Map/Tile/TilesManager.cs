@@ -335,7 +335,8 @@ public class TilesManager : MonoBehaviour
         {
             return false; // Can't place tower on non-existent tiles
         }
-        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN)
+        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN
+            || tile.id == TilesLibrary.TileType.BASE)
             return true;
 
         return false;
@@ -349,7 +350,7 @@ public class TilesManager : MonoBehaviour
             return false; // Can't place tower on non-existent tiles
         }
         if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN 
-            || tile.id == TilesLibrary.TileType.WALL)
+            || tile.id == TilesLibrary.TileType.WALL || tile.id == TilesLibrary.TileType.BASE)
             return true;
 
         return false;

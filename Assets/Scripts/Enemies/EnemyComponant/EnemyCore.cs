@@ -3,14 +3,18 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
+public enum EnemyType { Melee, Flying, Ranged }
 public class EnemyCore : MonoBehaviour, IFactoryObject
 {
 
     public int hp = 5;
 
+    public EnemyType type = EnemyType.Flying;
 
-    [SerializeField] 
-    private MovementManager movementManager;
+    private Vector3 velocity;
+
+
+    //[SerializeField] private MovementManager movementManager;
     [SerializeField] 
     private AttackManager attackManager;
 
@@ -27,12 +31,14 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 
     private void Start()
     {
+        /*
         if (movementManager == null)
         {
             movementManager = GetComponent<MovementManager>();
 
             Assert.IsNotNull(movementManager);
         }
+        */
 
         if (attackManager == null)
         {
@@ -47,7 +53,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     {
         alive = false;
         transform.position = new Vector3(-100,-100,-100);
-        movementManager.Clear();
+        //movementManager.Clear();
         gameObject.SetActive(false);
     }
 
@@ -60,15 +66,18 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 
     }
 
-    public void GoTo(Vector3 destination) {movementManager.GoTo(destination); }
+    //public void GoTo(Vector3 destination) {movementManager.GoTo(destination); }
 
 
     private void FixedUpdate()
     {
+        /*
         if (TilesManager.distanceInInt(transform.position, baseLocation) > 1)
             movementManager.FixedMovement();
         else
             attackManager.FixedAttack();
+        */
+        attackManager.FixedAttack();
     }
 
     public void getHit(int dmg)
@@ -79,5 +88,18 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 
         if (hp <= 0)
             Deactivate();
+    }
+
+    //Silly Silly Mounir. A RETIRER APRES QUE CA MARCHE !!!
+    public void Move(Vector3 direction)
+    {
+        Vector3 velocity = Vector3.zero;
+        //TODO : A changer pour faire un truc plus clean avec maxForce
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.0001f) return;
+
+        float moveSpeed = 5f; // world units per second
+        Vector3 desiredVelocity = direction.normalized * moveSpeed;
+        transform.position += desiredVelocity * Time.fixedDeltaTime;
     }
 }
