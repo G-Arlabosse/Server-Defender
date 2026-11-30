@@ -5,7 +5,8 @@ using UnityEngine;
 
 public class EnemyCore : MonoBehaviour, IFactoryObject
 {
-
+    [SerializeField] 
+    private int hpMax = 5;
     public int hp = 5;
 
 
@@ -13,6 +14,8 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     private MovementManager movementManager;
     [SerializeField] 
     private AttackManager attackManager;
+    [SerializeField]
+    private EnemyVisualManager visualManager;
 
     [HideInInspector]
     public Vector3 baseLocation;
@@ -41,6 +44,13 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
             Assert.IsNotNull(attackManager);
         }
 
+        if (visualManager == null)
+        {
+            visualManager = GetComponent<EnemyVisualManager>();
+        }
+
+        if (visualManager != null)
+            visualManager.UpdateColor(hp,hpMax);
     }
 
     public void Deactivate()
@@ -55,8 +65,11 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     {
         gameObject.SetActive(true);
         alive = true;
-        hp = 5;
+        hp = hpMax;
         transform.position = position;
+
+        if (visualManager != null)
+            visualManager.UpdateColor(hp,hpMax);
 
     }
 
@@ -75,7 +88,8 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     {
         
         hp -= dmg;
-        print(hp);
+        if (visualManager != null)
+            visualManager.UpdateColor(hp,hpMax);
 
         if (hp <= 0)
             Deactivate();
