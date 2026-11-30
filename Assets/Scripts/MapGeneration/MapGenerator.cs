@@ -65,6 +65,8 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] private int marginIncreaseSmall = 5;
     [SerializeField] private int minimumUncoverTreshold = 20;
 
+    [SerializeField] private int distanceBetweenSpawn = 6;
+
     private Dictionary<Vector2Int, int> directionsDiscovered = new Dictionary<Vector2Int, int>()
     {
         {Vector2Int.down, 0 },
@@ -76,13 +78,15 @@ public class MapGenerator : MonoBehaviour
         {new Vector2Int(-1,1), 0 },
         {new Vector2Int(-1,-1), 0 },
     };
+
+    private int lvOfExpension = 0;
     private float[,] mapArray;
     private float[,] currentMapArray;
     private float[,] coverMapArray;
     private Vector2Int startPosition = Vector2Int.zero;
 
     private List<Vector2Int> playerBases = new List<Vector2Int>();
-    private List<Vector2Int> ennemySpawns = new List<Vector2Int>();
+    private List<Vector2Int> enemySpawns = new List<Vector2Int>();
 
     private bool isMapFullyRevealed = false;
 
@@ -121,7 +125,7 @@ public class MapGenerator : MonoBehaviour
                     {
                         var testX = middle.x + x * i;
                         var testY = middle.y + y * j;
-                        if (CheckNeighboors(new Vector2Int(testX, testY), minimumStartSpace))
+                        if (CheckNeighboors(new Vector2Int(testX, testY), minimumStartSpace, mapArray))
                         {
                             startPosition = new Vector2Int(testX, testY);
                             return true;
@@ -147,7 +151,7 @@ public class MapGenerator : MonoBehaviour
     /// <param name="pos"></param>
     /// <param name="radius"></param>
     /// <returns></returns>
-    private bool CheckNeighboors(Vector2Int pos, int radius)
+    private bool CheckNeighboors(Vector2Int pos, int radius, float[,] mapArray)
     {
         for (int i = 0; i < radius; i++)
         {
@@ -191,6 +195,11 @@ public class MapGenerator : MonoBehaviour
     public void GenerateMap()
     {
         isMapFullyRevealed = false;
+        lvOfExpension = 0;
+        //foreach(var key in directionsDiscovered.Keys)
+        //{
+        //    directionsDiscovered[key] = 0;
+        //}
         tilesManager.ResetTileMap();
         GenerateMapArray();
 
@@ -202,22 +211,7 @@ public class MapGenerator : MonoBehaviour
         SetInitilialMap();
         ApplyCoverMap();
         SetTileMap(currentMapArray);
-
-    }
-
-
-    /// <summary>
-    /// Return a list of a nbSpawn points for ennemies for a part of the map
-    /// </summary>
-    /// <param name="nbSpawn"></param>
-    /// <param name="currentWidth"></param>
-    /// <param name="currentHeight"></param>
-    /// <returns></returns>
-    public List<Vector2Int> GetEnemySpawnPoints(int nbSpawn, int currentWidth, int currentHeight)
-    {
-        List<Vector2Int> spawnPoints = new List<Vector2Int>();
-
-        return spawnPoints;
+        AddEnemySpawn();
     }
 
 
@@ -314,10 +308,13 @@ public class MapGenerator : MonoBehaviour
                 }
             }
         }
-        Debug.Log(tilesUncovered);
         return tilesUncovered;
     }
 
+
+    /// <summary>
+    /// Increase the cover map of marginIncreaseSmall in every direction
+    /// </summary>
     private void IncreaseCoverMapMargins()
     {
         for (int i = 0; i< width; i++)
@@ -369,11 +366,23 @@ public class MapGenerator : MonoBehaviour
         }
 
     }
+
+
+    /// <summary>
+    /// Test if i,j is a valid index of an array of size width x heigth
+    /// </summary>
+    /// <param name="i"></param>
+    /// <param name="j"></param>
+    /// <returns></returns>
     private bool IsValidPosition(int i, int j)
     {
         return (i < width && i >= 0 && j < height && j >= 0);
     }
 
+    /// <summary>
+    /// Increase cover map of marginIncreaseFull in the direction in argument 
+    /// </summary>
+    /// <param name="direction"></param>
     private void IncreaseCoverMap(Vector2Int direction)
     {
         for (int i = 0; i < width; i++)
@@ -392,6 +401,11 @@ public class MapGenerator : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// Return the least used direction
+    /// </summary>
+    /// <returns></returns>
     private Vector2Int ChooseExpensionDirection()
     {
         var minExploredDirection = directionsDiscovered.Aggregate((l, r) => l.Value < r.Value ? l : r).Key;
@@ -399,9 +413,10 @@ public class MapGenerator : MonoBehaviour
         return minExploredDirection;
 
     }
-
     
-
+    /// <summary>
+    /// Increase the map in a direction
+    /// </summary>
     public void IncreaseMap()
     {
         //IncreaseCoverMapMargins();
@@ -420,8 +435,15 @@ public class MapGenerator : MonoBehaviour
         }
         securityTimer = 0;
         UpdateTileMap(currentMapArray);
+        lvOfExpension++;
+        Debug.Log(enemySpawns.Count);
+        MoveEnemySpawnPoint(enemySpawns.ElementAt(UnityEngine.Random.Range(0, enemySpawns.Count)));
     }
 
+    /// <summary>
+    /// Update the discovered tiles
+    /// </summary>
+    /// <param name="mapArray"></param>
     private void UpdateTileMap(float[,] mapArray)
     {
         Vector3Int pos = Vector3Int.zero;
@@ -439,6 +461,109 @@ public class MapGenerator : MonoBehaviour
                     coverMapArray[i, j] = 1f;
                 }
             }
+        }
+    }
+
+    
+
+    private bool GenerateNewEnemySpawnPoint()
+    {
+        int maxDist = distanceBetweenSpawn * (directionsDiscovered.Values.Max() + 1);
+        Debug.Log(startPosition);
+        
+
+        List<Vector2Int> possiblesPoints = new List<Vector2Int>();
+
+        //getting all valid points around spawn
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Vector2Int candidate = new Vector2Int(x, y);
+
+                if (mapArray[x, y] != 1f)
+                    continue;
+
+                if (coverMapArray[x, y] == 0f)
+                    continue;
+
+                if (Vector2Int.Distance(candidate, startPosition) < maxDist/2)
+                    continue;
+
+                if (Vector2Int.Distance(candidate, startPosition) > maxDist * 2)
+                    continue;
+                
+
+                bool tooClose = false;
+
+                foreach (Vector2Int spawn in enemySpawns)
+                {
+                    if (Vector2Int.Distance(candidate, spawn) < distanceBetweenSpawn)
+                    {
+                        tooClose = true;
+                        break;
+                    }
+                }
+
+                if (tooClose)
+                    continue;
+
+                Debug.Log("adding possible :" + candidate);
+                possiblesPoints.Add(candidate);
+            }
+        }
+
+        Debug.Log(possiblesPoints.Count);
+        //keeping only point of appropriate distance
+        //possiblesPoints = possiblesPoints.Where(p => Vector2Int.Distance(p, startPosition) >= maxDist - 2 && Vector2Int.Distance(p, startPosition) <= maxDist + 2).ToList();
+
+        if (possiblesPoints.Count == 0)
+            return false;
+
+        Vector2Int pos = possiblesPoints.ElementAt(UnityEngine.Random.Range(0, possiblesPoints.Count));
+
+       
+        Debug.Log("adding :" + pos);
+        enemySpawns.Add(pos);
+        return true;
+
+
+    }
+
+    private void MoveEnemySpawnPoint(Vector2Int spawnToRemove)
+    {
+        if (GenerateNewEnemySpawnPoint())
+        {
+            enemySpawns.Remove(spawnToRemove);
+            RemoveEnemyTile(spawnToRemove);
+            PlaceEnemySpawn();
+        }
+    }
+
+    private void PlaceEnemySpawn()
+    {
+        foreach (var pos in enemySpawns)
+        {
+            Vector3Int pos3 = new Vector3Int(pos.x, pos.y, 0);
+            Debug.Log("placing : " + pos);
+            tilesManager.ClearTile(pos3);
+            tilesManager.SetTile(TilesLibrary.TileType.ENEMY_SPAWN, pos3);
+        }
+    }
+
+    private void RemoveEnemyTile(Vector2Int pos)
+    {
+        Vector3Int pos3 = new Vector3Int(pos.x, pos.y, 0);
+        tilesManager.ClearTile(pos3);
+        tilesManager.SetTile(TilesLibrary.TileType.BLANK, pos3);
+
+    }
+
+    public void AddEnemySpawn()
+    {
+        if(GenerateNewEnemySpawnPoint())
+        {
+            PlaceEnemySpawn();
         }
     }
 
