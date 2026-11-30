@@ -190,6 +190,7 @@ public class MapGenerator : MonoBehaviour
     /// </summary>
     public void GenerateMap()
     {
+        isMapFullyRevealed = false;
         tilesManager.ResetTileMap();
         GenerateMapArray();
 
@@ -299,8 +300,9 @@ public class MapGenerator : MonoBehaviour
     /// <summary>
     /// Copy the values of mapArray onto currentMapArray where coverMapArray = 1
     /// </summary>
-    private void ApplyCoverMap()
+    private float ApplyCoverMap()
     {
+        float tilesUncovered = 0f;
         for (int i = 0; i < width; i++)
         {
             for (int j = 0; j< height; j++)
@@ -308,9 +310,12 @@ public class MapGenerator : MonoBehaviour
                 if (coverMapArray[i,j] == 2f || coverMapArray[i,j] == 1f)
                 {
                     currentMapArray[i, j] = mapArray[i, j];
+                    tilesUncovered = coverMapArray[i,j] == 2f ? tilesUncovered + mapArray[i,j] : tilesUncovered;
                 }
             }
         }
+        Debug.Log(tilesUncovered);
+        return tilesUncovered;
     }
 
     private void IncreaseCoverMapMargins()
@@ -403,9 +408,17 @@ public class MapGenerator : MonoBehaviour
         //ApplyCoverMap();
         //UpdateTileMap(currentMapArray);
 
-
-        IncreaseCoverMap(ChooseExpensionDirection());
-        ApplyCoverMap();
+        int securityTimer = 0;
+        while (!isMapFullyRevealed && ApplyCoverMap() < minimumUncoverTreshold && securityTimer < 8)
+        {
+            securityTimer++;
+            IncreaseCoverMap(ChooseExpensionDirection());
+            if (securityTimer == 8)
+            {
+                isMapFullyRevealed = true;
+            }
+        }
+        securityTimer = 0;
         UpdateTileMap(currentMapArray);
     }
 
