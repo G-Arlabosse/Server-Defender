@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2564638559217664854}
   - component: {fileID: 3983246039210676083}
   - component: {fileID: 2863322604382032851}
+  - component: {fileID: 3957607946690453038}
   m_Layer: 6
   m_Name: EnemyTest
   m_TagString: Enemy
@@ -32,7 +33,7 @@ Transform:
   m_GameObject: {fileID: 2014885500257711029}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.76959, y: 0, z: 5.79934}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -71,7 +72,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 0e5ba5ed255593640944a826d690b333, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -155,7 +156,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39ffe2bb13cc7ad46b3197363be54241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  hpMax: 5
+  hp: 5
   movementManager: {fileID: 3983246039210676083}
+  attackManager: {fileID: 0}
+  visualManager: {fileID: 0}
+  baseLocation: {x: 0, y: 0, z: 0}
   alive: 0
 --- !u!114 &3983246039210676083
 MonoBehaviour:
@@ -171,6 +177,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovementManager
   rigidBody: {fileID: 6819251307926892281}
   enemyCorp: {fileID: 2564638559217664854}
+  destination: {x: 0, y: 0, z: 0}
 --- !u!114 &2863322604382032851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,3 +190,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eccb9997ca322341beb807ec522c773, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackManager
+--- !u!114 &3957607946690453038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2014885500257711029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a8dc0cfe03175f459edae73759b01ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisualManager
+  baseColor: {r: 0, g: 0.3921569, b: 0, a: 1}
+  deathColor: {r: 0.5450981, g: 0, b: 0, a: 1}
+  material: {fileID: 2100000, guid: 0e5ba5ed255593640944a826d690b333, type: 2}
