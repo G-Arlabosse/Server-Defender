@@ -11,6 +11,8 @@ using static UnityEditor.PlayerSettings.SplashScreen;
 [RequireComponent(typeof(UIDocument))]
 public class GraphEditorUI : MonoBehaviour
 {
+    public static GraphEditorUI Instance { get; private set; }
+
     public enum Side { Right, Left }
     public enum Mode { None, Dragging, Resizing }
 
@@ -60,6 +62,14 @@ public class GraphEditorUI : MonoBehaviour
     private Vector3 resizeStartPos;
     private Vector2 resizeStartSize;
 
+    // Catcher for UI clicks
+    private VisualElement catcher;
+
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     void OnEnable()
     {
@@ -72,7 +82,7 @@ public class GraphEditorUI : MonoBehaviour
         if (sdf != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(sdf);
 
         // 1) Invisible full-screen layer behind everything: receives clicks that hit the "world"
-        var catcher = new VisualElement();
+        catcher = new VisualElement();
         catcher.StretchToParentSize();
         catcher.RegisterCallback<PointerDownEvent>(OnWorldClick);
         root.Add(catcher);
@@ -174,7 +184,18 @@ public class GraphEditorUI : MonoBehaviour
     {
         if (e.button != 0) return;
         var graph = PickGraph(e.position);
-        if (graph != null) Open(graph); else Close();
+        if (graph != null) Open(graph); 
+        //else Close();
+    }
+
+    public bool IsPointerOverUI(Vector2 screenPos)
+    {
+        if (root == null || root.panel == null) return false;
+
+        var p = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screenPos.x, Screen.height - screenPos.y));
+        
+        var hit = root.panel.Pick(p);
+        return hit != null && hit != catcher && hit != root;
     }
 
     BlueprintGraph PickGraph(Vector2 panelPos)
@@ -214,9 +235,7 @@ public class GraphEditorUI : MonoBehaviour
         }
 
         // hide the previous object's blueprint
-        if (current != null && views.TryGetValue(current, out var old))
-            old.style.display = DisplayStyle.None;
-
+        foreach (var v in views.Values) v.style.display = DisplayStyle.None;
         current = g;
 
         // one cached view per object: its pan/zoom is remembered when you switch back

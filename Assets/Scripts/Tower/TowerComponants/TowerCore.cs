@@ -28,13 +28,13 @@ public class TowerCore : MonoBehaviour, IFactoryObject
         }
     }
 
-    public bool flied
+    public bool detectsAir
     {
-        get { return flied; }
+        get { return detectsAir; }
         set
         {
-            flied = value;
-            if (flied)
+            detectsAir = value;
+            if (detectsAir)
                 detectionCollider.height = FLY_HEIGHT;
             else
                 detectionCollider.height = GROUND_HEIGHT;
