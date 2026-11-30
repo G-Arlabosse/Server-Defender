@@ -88,6 +88,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
             attackManager.FixedAttack();
     }
 
+    public EventHandle OnDeath;
     public void TakeDamage(float dmg)
     {
         
