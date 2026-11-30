@@ -95,11 +95,26 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     {
         Vector3 velocity = Vector3.zero;
         //TODO : A changer pour faire un truc plus clean avec maxForce
-        direction.y = 0f;
-        if (direction.sqrMagnitude < 0.0001f) return;
+        const float speed = 50f;      
+        const float maxForce = 1f;  
 
-        float moveSpeed = 5f; // world units per second
-        Vector3 desiredVelocity = direction.normalized * moveSpeed;
-        transform.position += desiredVelocity * Time.fixedDeltaTime;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.0001f)
+        {
+            Vector3 desiredVelocity = direction.normalized * speed;
+            Vector3 steering = desiredVelocity - velocity;
+            steering = Vector3.ClampMagnitude(steering, maxForce);
+
+            velocity += steering;
+            velocity = Vector3.ClampMagnitude(velocity, speed);
+            velocity.y = 0f;
+
+            transform.position += velocity * Time.fixedDeltaTime;
+        }
+        else
+        {
+            velocity = Vector3.zero;
+        }
     }
 }
