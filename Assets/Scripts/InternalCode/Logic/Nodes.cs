@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Globalization;
+using Unity.Mathematics;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
@@ -58,10 +60,26 @@ public class StatModNode : ValueNode
 
 public class BigShot_StatModNode : StatModNode
 {
-    public BigShot_StatModNode() { In("stat", ""); In("value", 0f); }
+    public override string Title => "Big Shot";
     public override object Evaluate(string output, Context c)
     {
         return "damage_Mult_5|attackSpeed_Mult_0.3";
+    }
+}
+public class Gatling_StatModNode : StatModNode
+{
+    public override string Title => "Gatling";
+    public override object Evaluate(string output, Context c)
+    {
+        return "damage_Mult_0.4|attackSpeed_Mult_3";
+    }
+}
+public class PlusEverything_StatModNode : StatModNode
+{
+    public override string Title => "Plus Everything";
+    public override object Evaluate(string output, Context c)
+    {
+        return "damage_Add_1|attackSpeed_Add_1|critChance_Add_10|critMult_Add_0.5";
     }
 }
 
@@ -74,9 +92,9 @@ public class StatsNode : Node
     public override string[] ExecOutputs => Array.Empty<string>();
     public override Color HeaderColor => new Color(0.15f, 0.60f, 0.30f);
     public StatsNode() { 
-        In("modifier1", null);
-        In("modifier2", null);
-        In("modifier3", null);
+        In("modifier1", "");
+        In("modifier2", "");
+        In("modifier3", "");
     }
 
     public override IEnumerator Execute(Context c) 
@@ -91,78 +109,77 @@ public class StatsNode : Node
 
     private static StatsManager GetStatsManager(Context c)
     {
-        Debug.Log("Getting StatsManager");
         if (c.stats != null) return c.stats;
-        Debug.Log("Getting StatsManager from " + c.target.name);
         var sm = c.target.GetComponent<StatsManager>();
         if (sm == null)
         {
             sm = c.target.AddComponent<StatsManager>();
-            Debug.Log("Added StatsManager to " + c.target.name);
         }
         c.stats = sm;
         return sm;
     }
 
-    private static void ParseStatModString(string statMod, StatsManager sm)
+    private void ParseStatModString(StatsManager sm, Context c)
     {
-        var mods = statMod.Split('|');
-        foreach (var mod in mods)
+
+        var mod1 = inputs["modifier1"].Get<string>(c).Split('|');
+        var mod2 = inputs["modifier2"].Get<string>(c).Split('|');
+        var mod3 = inputs["modifier3"].Get<string>(c).Split('|');
+        // Array to combine all modifiers
+        var mods = new[] { mod1, mod2, mod3 };
+        StatsMod smod = new StatsMod();
+        for (int i = 0; i < 3; i++)
         {
-            Debug.Log("Parsing stat mod: " + mod);
-            var parts = mod.Split('_');
-            if (parts.Length != 3) continue;
-            var statName = parts[0];
-            var operation = parts[1];
-            if (!float.TryParse(parts[2], NumberStyles.Any, CultureInfo.InvariantCulture, out float value)) continue;
-            Debug.Log($"Applying stat mod: {statName} {operation} {value}");
-            switch (statName)
+            foreach (var mod in mods[i])
             {
-                case "maxHealth":
-                    if (operation == "Add") sm.SetMaxHealth(sm.maxHealth + value);
-                    else if (operation == "Mult") sm.SetMaxHealth(sm.maxHealth * value);
-                    break;
-                case "damage":
-                    if (operation == "Add") sm.damage += value;
-                    else if (operation == "Mult") sm.damage *= value;
-                    break;
-                case "speed":
-                    if (operation == "Add") sm.speed += value;
-                    else if (operation == "Mult") sm.speed *= value;
-                    break;
-                case "attackSpeed":
-                    if (operation == "Add") sm.SetAttackSpeed(sm.attackSpeed + value);
-                    else if (operation == "Mult") sm.SetAttackSpeed(sm.attackSpeed * value);
-                    break;
-                case "critChance":
-                    if (operation == "Add") sm.critChance += value;
-                    else if (operation == "Mult") sm.critChance *= value;
-                    break;
-                case "critMult":
-                    if (operation == "Add") sm.critMult += value;
-                    else if (operation == "Mult") sm.critMult *= value;
-                    break;
+                var parts = mod.Split('_');
+                if (parts.Length != 3) continue;
+                var statName = parts[0];
+                var operation = parts[1];
+                if (!float.TryParse(parts[2], NumberStyles.Any, CultureInfo.InvariantCulture, out float value)) continue;
+                switch (statName)
+                {
+                    case "maxHealth":
+                        if (operation == "Add") smod.maxHealthAdd += value;
+                        else if (operation == "Mult") smod.maxHealthMult *= value;
+                        break;
+                    case "damage":
+                        if (operation == "Add") smod.damageAdd += value;
+                        else if (operation == "Mult") smod.damageMult *= value;
+                        break;
+                    case "speed":
+                        if (operation == "Add") smod.speedAdd += value;
+                        else if (operation == "Mult") smod.speedMult *= value;
+                        break;
+                    case "attackSpeed":
+                        if (operation == "Add") smod.attackSpeedAdd += value;
+                        else if (operation == "Mult") smod.attackSpeedMult *= value;
+                        break;
+                    case "critChance":
+                        if (operation == "Add") smod.critChanceAdd += value;
+                        else if (operation == "Mult") smod.critChanceMult *= value;
+                        break;
+                    case "critMult":
+                        if (operation == "Add") smod.critMultAdd += value;
+                        else if (operation == "Mult") smod.critMultMult *= value;
+                        break;
+                }
             }
         }
+        sm.SetStatMods(smod);
+        sm.CalcStats();
     }
 
     public void UpdateStats(Context c)
     {
-        Debug.Log("Updating stats for " + c.target.name);
         StatsManager sm = GetStatsManager(c);
-        if (sm == null)
-        {
-            Debug.LogError("StatsManager component is missing on " + c.target.name);
-            return;
-        }
-        ParseStatModString(inputs["modifier1"].Get<string>(c), sm);
-        Debug.Log("New attackSpeed "+ sm.attackSpeed);
+        if (sm == null) return;
+        ParseStatModString(sm, c);
         sm.changeStats.Invoke();
     }
 
     public override void PinChanged(string pinName)
     {
-        Debug.Log($"Pin '{pinName}' changed on StatsNode. Marking stats to update.");
         statsToUpdate = true;
     }
 }

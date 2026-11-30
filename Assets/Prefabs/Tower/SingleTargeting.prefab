@@ -131,11 +131,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
   maxHealth: 10
+  maxHealthBase: 10
+  maxHealthAdd: 0
+  maxHealthMult: 1
   damage: 3
+  damageBase: 1
+  damageAdd: 0
+  damageMult: 1
   speed: 1
+  speedBase: 1
+  speedAdd: 0
+  speedMult: 1
   attackSpeed: 2
+  attackSpeedBase: 2
+  attackSpeedAdd: 0
+  attackSpeedMult: 1
   critChance: 10
+  critChanceBase: 10
+  critChanceAdd: 0
+  critChanceMult: 1
   critMult: 2
+  critMultBase: 2
+  critMultAdd: 0
+  critMultMult: 1
   changeStats:
     m_PersistentCalls:
       m_Calls: []
