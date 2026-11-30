@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.Assertions;
+using UnityEngine.EventSystems;
 
 public class PlayerCommunicant : MonoBehaviour
 {
     [SerializeField] private PlayerCore playerCore;
 
     [SerializeField] private MapCommunicant mapCommunicant;
+    [SerializeField] private EnemiesCommunicant enemiesCommunicant;
 
 
     private void Start()
@@ -27,6 +29,11 @@ public class PlayerCommunicant : MonoBehaviour
         return mapCommunicant.CreateTower(position);
     }
 
+    
 
+    public EventHandle getPlayerMoneyAdding()
+    {
+        return playerCore.AddMoney;
+    }
 
 }

@@ -10,9 +10,13 @@ public class PlayerUIManager : MonoBehaviour
     private Label moneyValue;
     private Label lifeValue;
 
+    static public PlayerUIManager instance;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        instance = this;
+
         if (playerDocument == null)
         {
             playerDocument = GetComponent<UIDocument>();
@@ -20,10 +24,12 @@ public class PlayerUIManager : MonoBehaviour
             Assert.IsNotNull(playerDocument, "player UI document is null");
         }
 
-        moneyValue = (Label) playerDocument.rootVisualElement.Q("");
-        lifeValue = (Label) playerDocument.rootVisualElement.Q("");
+        moneyValue = (Label) playerDocument.rootVisualElement.Q("MoneyValue");
+        lifeValue = (Label) playerDocument.rootVisualElement.Q("LifeValue");
 
     }
+
+    
 
     public void ChangeMoneyValue(int newValue)
     { moneyValue.text = newValue.ToString(); }

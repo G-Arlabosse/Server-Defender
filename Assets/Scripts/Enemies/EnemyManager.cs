@@ -8,6 +8,7 @@ public class EnemyManager : MonoBehaviour
 {
     [SerializeField] private TilesManager tilesManager;
     [SerializeField] private EnemyFactory enemyFactory;
+    [SerializeField] private EnemiesCommunicant enemiesCommunicant;
 
     private Vector3 baseGoal; 
 
@@ -40,6 +41,7 @@ public class EnemyManager : MonoBehaviour
         EnemyCore newEnemy = enemyFactory.GetOne();
         newEnemy.Activate(tilesManager.getPositionSpawner(spawnerInd));
         newEnemy.GoTo(baseGoal);
+        newEnemy.OnDeath += enemiesCommunicant.getPlayerMoneyAdding();
         newEnemy.baseLocation = baseGoal;
 
         spawnerInd += 1;

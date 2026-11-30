@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
+public delegate void EventHandle(int data);
+
 public class EnemyCore : MonoBehaviour, IFactoryObject
 {
     [SerializeField] 
@@ -56,6 +58,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 
     public void Deactivate()
     {
+        OnDeath = null;
         alive = false;
         transform.position = new Vector3(-100,-100,-100);
         movementManager.Clear();
@@ -85,7 +88,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
             attackManager.FixedAttack();
     }
 
-    public delegate void EventHandle(int data);
+    
     public EventHandle OnDeath;
     public void getHit(int dmg)
     {

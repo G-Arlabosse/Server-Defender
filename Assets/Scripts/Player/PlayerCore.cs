@@ -41,6 +41,7 @@ public class PlayerCore : MonoBehaviour
             return;
         }
 
+        print(money);
         if (money < towerCost) 
             return;
 
@@ -48,9 +49,19 @@ public class PlayerCore : MonoBehaviour
 
         if (success)
         {
+            
             money -= towerCost;
+            if (PlayerUIManager.instance != null)
+                PlayerUIManager.instance.ChangeMoneyValue(money);
         }
 
+    }
+
+    public void AddMoney(int adding)
+    {
+        money += adding;
+        if (PlayerUIManager.instance != null)
+            PlayerUIManager.instance.ChangeMoneyValue(money);
     }
 
 
