@@ -62,3 +62,9 @@ MonoBehaviour:
   BSPHoleSize: 5
   startRadius: 10
   minimumStartSpace: 3
+  startWidth: 20
+  startHeigth: 20
+  marginIncreaseFull: 10
+  marginIncreaseSmall: 2
+  minimumUncoverTreshold: 30
+  distanceBetweenSpawn: 6

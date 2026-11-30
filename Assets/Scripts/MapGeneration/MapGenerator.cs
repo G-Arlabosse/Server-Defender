@@ -66,7 +66,6 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] private int minimumUncoverTreshold = 20;
 
     [SerializeField] private int distanceBetweenSpawn = 6;
-
     private Dictionary<Vector2Int, int> directionsDiscovered = new Dictionary<Vector2Int, int>()
     {
         {Vector2Int.down, 0 },
@@ -202,52 +201,38 @@ public class MapGenerator : MonoBehaviour
     /// </summary>
     public void GenerateMap()
     {
-        isMapFullyRevealed = false;
-        lvOfExpension = 0;
-        //foreach(var key in directionsDiscovered.Keys)
-        //{
-        //    directionsDiscovered[key] = 0;
-        //}
-        tilesManager.ResetTileMap();
-        GenerateMapArray();
-
+        ResetMapData();
+        
         while (!SetStartPosition())
         {
             GenerateMapArray();
         }
-        //print(startPosition);
+
         SetInitilialMap();
         ApplyCoverMap();
         SetTileMap(currentMapArray);
         AddEnemySpawn();
     }
 
-
     /// <summary>
-    /// Returns the nb of blank tiles in a rectangle of the map array
+    /// Reset all datas used for one map
     /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="width"></param>
-    /// <param name="height"></param>
-    /// <returns></returns>
-    private int GetSurfacesOfBlankTile(int x, int y, int width, int height)
+    private void ResetMapData()
     {
-        int sum = 0;
-        for (int i = x; i < x + width; i++)
-        {
-            for (int j = y; j< y + height; j++)
-            {
-                if (i >= 0 && j >= 0 && i < mapArray.GetLength(0) && j < mapArray.GetLength(1))
-                {
-                    sum += (int)mapArray[i, j];
-                }
+        isMapFullyRevealed = false;
+        lvOfExpension = 0;
 
-            }
+        foreach (var (key, value) in directionsDiscovered.ToList())
+        {
+            directionsDiscovered[key] = 0;
         }
-        return sum;
+        tilesManager.ResetTileMap();
+        GenerateMapArray();
+        enemySpawns = new List<Vector2Int>();
+        playerBases = new List<Vector2Int>();
     }
 
+ 
     /// <summary>
     /// Set the initial size of the map around start position
     /// </summary>
@@ -324,60 +309,6 @@ public class MapGenerator : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// Increase the cover map of marginIncreaseSmall in every direction
-    /// </summary>
-    private void IncreaseCoverMapMargins()
-    {
-        for (int i = 0; i< width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                int i1 = i + marginIncreaseSmall;
-                int i2 = i - marginIncreaseSmall;
-                int j1 = j + marginIncreaseSmall;
-                int j2 = j - marginIncreaseSmall;
-                if (IsValidPosition(i1,j) && coverMapArray[i1, j] == 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-                }
-                if (IsValidPosition(i2, j) && coverMapArray[i2,j] == 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-                }
-                if (IsValidPosition(i, j1) && coverMapArray[i, j1] == 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-                }
-                if (IsValidPosition(i, j2) && coverMapArray[i, j2]== 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-                }
-                if (IsValidPosition(i1,j1) && coverMapArray[i1, j1] == 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-
-                }
-                if (IsValidPosition(i1, j2) && coverMapArray[i1, j2] == 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-
-                }
-                if (IsValidPosition(i2, j1) && coverMapArray[i2, j1] == 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-
-                }
-                if (IsValidPosition(i2, j2) && coverMapArray[i2, j2] == 1f)
-                {
-                    coverMapArray[i, j] = coverMapArray[i, j] != 1f ? 2f : 1f;
-
-                }
-
-            }
-        }
-
-    }
 
 
     /// <summary>
@@ -421,6 +352,16 @@ public class MapGenerator : MonoBehaviour
     private Vector2Int ChooseExpensionDirection()
     {
         var minExploredDirection = directionsDiscovered.Aggregate((l, r) => l.Value < r.Value ? l : r).Key;
+        List<Vector2Int> minExplored = new List<Vector2Int>();
+        
+        foreach(var (key, value) in directionsDiscovered.ToList())
+        {
+            if (value == directionsDiscovered[minExploredDirection])
+            {
+                minExplored.Add(key);
+            }
+        }
+        minExploredDirection = minExplored.ElementAt(UnityEngine.Random.Range(0, minExplored.Count));
         directionsDiscovered[minExploredDirection]++;
         return minExploredDirection;
 
@@ -431,25 +372,45 @@ public class MapGenerator : MonoBehaviour
     /// </summary>
     public void IncreaseMap()
     {
-        //IncreaseCoverMapMargins();
-        //ApplyCoverMap();
-        //UpdateTileMap(currentMapArray);
-
-        int securityTimer = 0;
-        while (!isMapFullyRevealed && ApplyCoverMap() < minimumUncoverTreshold && securityTimer < 8)
+      
+        if (!isMapFullyRevealed)
         {
-            securityTimer++;
-            IncreaseCoverMap(ChooseExpensionDirection());
-            if (securityTimer == 8)
+            int securityTimer = 0;
+            while (!isMapFullyRevealed && ApplyCoverMap() < minimumUncoverTreshold && securityTimer < 8)
             {
-                isMapFullyRevealed = true;
+                securityTimer++;
+                IncreaseCoverMap(ChooseExpensionDirection());
+                if (securityTimer == 8)
+                {
+                    isMapFullyRevealed = true;
+                    RevealAllMap();
+                }
+            }
+            securityTimer = 0;
+            UpdateTileMap(currentMapArray);
+            lvOfExpension++;
+            MoveEnemySpawnPoint(enemySpawns.OrderBy(p => Vector2Int.Distance(p,startPosition)).FirstOrDefault());
+        }
+        else
+        {
+            Debug.Log("Map Fully Revealed");
+        }
+    }
+
+    /// <summary>
+    /// Reveals all map and apply it 
+    /// </summary>
+    private void RevealAllMap()
+    {
+        for(int i= 0; i< width; i++)
+        {
+            for (int j = 0; j< height; j++)
+            {
+                coverMapArray[i, j] = coverMapArray[i, j] == 0f ? 2f : 1f;
             }
         }
-        securityTimer = 0;
+        ApplyCoverMap();
         UpdateTileMap(currentMapArray);
-        lvOfExpension++;
-        Debug.Log(enemySpawns.Count);
-        MoveEnemySpawnPoint(enemySpawns.ElementAt(UnityEngine.Random.Range(0, enemySpawns.Count)));
     }
 
     /// <summary>
@@ -481,7 +442,6 @@ public class MapGenerator : MonoBehaviour
     private bool GenerateNewEnemySpawnPoint()
     {
         int maxDist = distanceBetweenSpawn * (directionsDiscovered.Values.Max() + 1);
-        Debug.Log(startPosition);
         
 
         List<Vector2Int> possiblesPoints = new List<Vector2Int>();
@@ -495,17 +455,13 @@ public class MapGenerator : MonoBehaviour
 
                 if (mapArray[x, y] != 1f)
                     continue;
-
                 if (coverMapArray[x, y] == 0f)
                     continue;
-
-                if (Vector2Int.Distance(candidate, startPosition) < maxDist/2)
+                if (Vector2Int.Distance(candidate, startPosition) < maxDist* 0.8f)
                     continue;
-
-                if (Vector2Int.Distance(candidate, startPosition) > maxDist * 2)
+                if (Vector2Int.Distance(candidate, startPosition) > maxDist * 2f)
                     continue;
                 
-
                 bool tooClose = false;
 
                 foreach (Vector2Int spawn in enemySpawns)
@@ -516,29 +472,20 @@ public class MapGenerator : MonoBehaviour
                         break;
                     }
                 }
-
                 if (tooClose)
                     continue;
 
-                Debug.Log("adding possible :" + candidate);
                 possiblesPoints.Add(candidate);
             }
         }
-
-        Debug.Log(possiblesPoints.Count);
-        //keeping only point of appropriate distance
-        //possiblesPoints = possiblesPoints.Where(p => Vector2Int.Distance(p, startPosition) >= maxDist - 2 && Vector2Int.Distance(p, startPosition) <= maxDist + 2).ToList();
 
         if (possiblesPoints.Count == 0)
             return false;
 
         Vector2Int pos = possiblesPoints.ElementAt(UnityEngine.Random.Range(0, possiblesPoints.Count));
 
-       
-        Debug.Log("adding :" + pos);
         enemySpawns.Add(pos);
         return true;
-
 
     }
 
@@ -557,7 +504,6 @@ public class MapGenerator : MonoBehaviour
         foreach (var pos in enemySpawns)
         {
             Vector3Int pos3 = new Vector3Int(pos.x, pos.y, 0);
-            Debug.Log("placing : " + pos);
             tilesManager.ClearTile(pos3);
             tilesManager.SetTile(TilesLibrary.TileType.ENEMY_SPAWN, pos3);
         }

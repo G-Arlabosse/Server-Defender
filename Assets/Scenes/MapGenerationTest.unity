@@ -516,6 +516,10 @@ PrefabInstance:
       propertyPath: tiles.Array.data[3].gameObject
       value: 
       objectReference: {fileID: 5268056683059087578, guid: 2d3ebd96a2fd2744980ef4152ccbf050, type: 3}
+    - target: {fileID: 5100947239835049223, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: mapGenerator
+      value: 
+      objectReference: {fileID: 2139279847}
     - target: {fileID: 5247444150454294557, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: baseLocation.x
       value: 0
@@ -1547,18 +1551,6 @@ PrefabInstance:
       propertyPath: tilesManager
       value: 
       objectReference: {fileID: 405117803}
-    - target: {fileID: 7164444533338789776, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
-      propertyPath: marginIncreaseFull
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7164444533338789776, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
-      propertyPath: marginIncreaseSmall
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7164444533338789776, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
-      propertyPath: minimumUncoverTreshold
-      value: 30
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
