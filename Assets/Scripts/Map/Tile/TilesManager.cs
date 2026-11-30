@@ -198,13 +198,16 @@ public class TilesManager : MonoBehaviour
         return new Vector3(baseLocation.x + 0.5f, 0, baseLocation.y + 0.5f);
     }
 
-    [SerializeField] bool debugJas = false;
+    /// <summary>
+    /// If true, don't use procedural generation to create the map
+    /// </summary>
+    [SerializeField] bool defaultMapGeneration = false;
     private void Start()
     {
         Instance = this;
 
 
-        if (debugJas)
+        if (defaultMapGeneration)
         {
             defaultTileName = TilesLibrary.GetTile(TilesLibrary.TileType.BLANK).gameObject.name;
 
@@ -218,6 +221,10 @@ public class TilesManager : MonoBehaviour
             }
 
             CreateRectangle(x,y);
+
+            print(CanWalkOn(1,1));
+            print(CanWalkOn(2,2));
+            print(CanWalkOn(1,10));
         }
     }
 
@@ -282,4 +289,32 @@ public class TilesManager : MonoBehaviour
 
         return true; // Tower placed successfully
     }
+
+    public bool OnMap(Vector3Int position)
+    {
+        Tile tile = tileMap.GetTile<Tile>(position);
+        if (tile == null)
+        {
+            return false; // Can't place tower on non-existent tiles
+        }
+
+        return true;
+    }
+
+    public bool CanWalkOn(Vector3Int position)
+    {
+        TilesLibrary.TileServerDefender tile = tileMap.GetTile<TilesLibrary.TileServerDefender>(position);
+        if (tile == null)
+        {
+            return false; // Can't place tower on non-existent tiles
+        }
+        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN)
+            return true;
+
+        return false;
+    }
+
+    public bool CanWalkOn(Vector2 position) { return CanWalkOn(new Vector3Int((int) position.x, (int) position.y, 0));}
+    public bool CanWalkOn(float x, float y) { return CanWalkOn(new Vector3Int((int) x, (int) y, 0));}
+
 }
