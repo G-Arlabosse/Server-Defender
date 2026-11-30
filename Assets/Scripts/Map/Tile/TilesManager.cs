@@ -12,6 +12,7 @@ using UnityEngine.Tilemaps;
 public class TilesManager : MonoBehaviour
 {
     [SerializeField] private Tilemap tileMap;
+    [SerializeField] private MapGenerator mapGenerator;
 
     /// <summary>
     /// The base location in the game, represented as a Vector2Int. 
@@ -19,7 +20,8 @@ public class TilesManager : MonoBehaviour
     /// </summary>
     /// <typeparam name="Vector2Int"></typeparam>
     /// <returns></returns>
-    [SerializeField] public Vector2Int baseLocation = Vector2Int.zero;
+    [SerializeField] private Vector2 baseLocation = Vector2Int.zero;
+
     
     /// <summary>
     /// A list of enemy spawner locations in the game, represented as a list of Vector2Int.
@@ -28,8 +30,6 @@ public class TilesManager : MonoBehaviour
     /// <typeparam name="Vector2Int"></typeparam>
     /// <returns></returns>
     [SerializeField] public List<Vector2Int> enemySpawnerLocation = new List<Vector2Int>();
-
-    private string defaultTileName;
 
     static public TilesManager Instance { get; private set; }
 
@@ -171,6 +171,12 @@ public class TilesManager : MonoBehaviour
     /// <param name="x"></param>
     /// <param name="y"></param>
     private void CreateRectangle(int x, int y) { CreateRectangle(new Vector2Int(x, y)); }
+    /// <summary>
+    /// Creates a rectangle with the specified dimensions.
+    /// </summary>
+    /// <param name="x"></param>
+    /// <param name="y"></param>
+    private void CreateRectangle(float x, float y) { CreateRectangle(new Vector2Int((int) x, (int) y)); }
 
     /// <summary>
     /// Returns the world position of the specified enemy spawner based on its index in the list.
@@ -195,21 +201,24 @@ public class TilesManager : MonoBehaviour
     /// <returns></returns>
     public Vector3 getPositionBase()
     {
+        baseLocation = mapGenerator.GetStartPosition();
         return new Vector3(baseLocation.x + 0.5f, 0, baseLocation.y + 0.5f);
     }
 
-    [SerializeField] bool debugJas = false;
+    /// <summary>
+    /// If true, don't use procedural generation to create the map
+    /// </summary>
+    [SerializeField] bool defaultMapGeneration = false;
     private void Start()
     {
         Instance = this;
 
 
-        if (debugJas)
+        if (defaultMapGeneration)
         {
-            defaultTileName = TilesLibrary.GetTile(TilesLibrary.TileType.BLANK).gameObject.name;
 
-            int x = baseLocation.x;
-            int y = baseLocation.y;
+            float x = baseLocation.x;
+            float y = baseLocation.y;
 
             foreach (Vector2Int position in enemySpawnerLocation)
             {
@@ -218,6 +227,15 @@ public class TilesManager : MonoBehaviour
             }
 
             CreateRectangle(x,y);
+
+            print(CanWalkOn(1,1));
+            print(CanWalkOn(2,2));
+            print(CanWalkOn(1,10));
+        }
+        else
+        {
+            Assert.IsNotNull(mapGenerator, "Map generator is null");
+            baseLocation = mapGenerator.GetStartPosition();
         }
     }
 
@@ -239,7 +257,8 @@ public class TilesManager : MonoBehaviour
     /// <returns></returns>
     public bool CanPlaceTower(Vector3Int position)
     {
-        Tile tile = tileMap.GetTile<Tile>(position);
+        TilesLibrary.TileServerDefender tile = tileMap.GetTile<TilesLibrary.TileServerDefender>(position);
+        
         if (tile == null)
         {
             return false; // Can't place tower on non-existent tiles
@@ -248,7 +267,7 @@ public class TilesManager : MonoBehaviour
         GameObject tileGameObject = tileMap.GetTile<Tile>(position).gameObject;
 
         // Check if the tile is a blank tile
-        if (tileGameObject == null || tileGameObject.name != defaultTileName)
+        if (tileGameObject == null || tile.id != TilesLibrary.TileType.BLANK)
         {
             return false; // Can't place tower on non-blank tiles
         }
@@ -287,4 +306,66 @@ public class TilesManager : MonoBehaviour
 
         return true; // Tower placed successfully
     }
+
+    /// <summary>
+    /// return true if the position is on the map
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool OnMap(Vector3Int position)
+    {
+        Tile tile = tileMap.GetTile<Tile>(position);
+        if (tile == null)
+        {
+            return false; // Can't place tower on non-existent tiles
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Return true if the Tile at position exist and can be cross
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool CanWalkOn(Vector3Int position)
+    {
+        TilesLibrary.TileServerDefender tile = tileMap.GetTile<TilesLibrary.TileServerDefender>(position);
+        if (tile == null)
+        {
+            return false; // Can't place tower on non-existent tiles
+        }
+        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN)
+            return true;
+
+        return false;
+    }
+
+    public bool CanFlyAbove(Vector3Int position)
+    {
+        TilesLibrary.TileServerDefender tile = tileMap.GetTile<TilesLibrary.TileServerDefender>(position);
+        if (tile == null)
+        {
+            return false; // Can't place tower on non-existent tiles
+        }
+        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN 
+            || tile.id == TilesLibrary.TileType.WALL)
+            return true;
+
+        return false;
+    }
+
+    /// <summary>
+    /// Return true if the Tile at position exist and can be cross
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool CanWalkOn(Vector2 position) { return CanWalkOn(new Vector3Int((int) position.x, (int) position.y, 0));}
+    /// <summary>
+    /// Return true if the Tile at position (x,y) exist and can be cross
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool CanWalkOn(float x, float y) { return CanWalkOn(new Vector3Int((int) x, (int) y, 0));}
+
 }

@@ -8,6 +8,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 
     public int hp = 5;
 
+
     [SerializeField] 
     private MovementManager movementManager;
     [SerializeField] 
@@ -45,16 +46,16 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     public void Deactivate()
     {
         alive = false;
+        transform.position = new Vector3(-100,-100,-100);
         movementManager.Clear();
         gameObject.SetActive(false);
     }
 
     public void Activate(Vector3 position)
     {
+        gameObject.SetActive(true);
         alive = true;
         hp = 5;
-        gameObject.SetActive(true);
-
         transform.position = position;
 
     }
@@ -72,7 +73,9 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 
     public void getHit(int dmg)
     {
+        
         hp -= dmg;
+        print(hp);
 
         if (hp <= 0)
             Deactivate();

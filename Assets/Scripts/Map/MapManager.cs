@@ -31,7 +31,7 @@ public class MapManager : MonoBehaviour
 
         // Can't create a tower if the TilesManager doesn't exist
         if (tilesManager == null) return false;
-        
+
         if (!tilesManager.CanPlaceTower(position)) return false;
 
         Vector3 towerPosition = TilesManager.getCenterPosition(position);
