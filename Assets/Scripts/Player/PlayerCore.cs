@@ -9,7 +9,7 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CameraManager cameraManager;
 
-    private int money = 200;
+    private int money = 100;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
