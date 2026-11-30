@@ -336,6 +336,20 @@ public class TilesManager : MonoBehaviour
         return false;
     }
 
+    public bool CanFlyAbove(Vector3Int position)
+    {
+        TilesLibrary.TileServerDefender tile = tileMap.GetTile<TilesLibrary.TileServerDefender>(position);
+        if (tile == null)
+        {
+            return false; // Can't place tower on non-existent tiles
+        }
+        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN 
+            || tile.id == TilesLibrary.TileType.WALL)
+            return true;
+
+        return false;
+    }
+
     /// <summary>
     /// Return true if the Tile at position exist and can be cross
     /// </summary>

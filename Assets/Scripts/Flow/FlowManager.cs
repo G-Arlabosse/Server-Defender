@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+//TODO : Update le BFS à CHAQUE changement de la map via des events !
 public class FlowManager : MonoBehaviour
 {
-
+    [SerializeField] private TilesManager tilesManager;
+    [SerializeField] private Tilemap gridTilemap;
     private List<Vector3Int> targets = new List<Vector3Int>();
-    private HashSet<Vector3Int> obstacles = new HashSet<Vector3Int>();
     private Dictionary<Vector3Int, int> distanceMapMelee = new Dictionary<Vector3Int, int>();
     private Dictionary<Vector3Int, int> distanceMapFlying = new Dictionary<Vector3Int, int>();
     private Dictionary<Vector3Int, int> distanceMapRanged = new Dictionary<Vector3Int, int>();
@@ -17,18 +18,19 @@ public class FlowManager : MonoBehaviour
     private int currentDist;
     private int stepCost;
     private int bestIndex;
-    public Tilemap gridTilemap;
-    public TileBase targetTile;
-    public TileBase wallTile;
+    //public TileBase targetTile;
+    //public TileBase wallTile;
     //I'm tired boss
     public int rangedTileRange = 1;
+
     void Start()
     {
-        //Au cas o�
+        //Au cas ou ???
         newDist = 1;
         currentDist = 1;
         stepCost = 1;
         bestIndex = 0;
+        CalculateAllFlows();
 
     }
 
@@ -36,9 +38,11 @@ public class FlowManager : MonoBehaviour
     {
 
     }
-
+    /*
+     Sera utile pour update à chaque nouvelles cibles placées
     /// <summary>
-    /// Pose une cible sur le TileMap flow
+    /// Place a target into the map
+    /// Public to be called from InputManager [Deprecated ?]
     /// </summary>
     /// <param name="worldPos"></param>
     public void AddTarget(Vector3 worldPos)
@@ -53,7 +57,8 @@ public class FlowManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Pose un mur sur la TileMap flow
+    /// Place a wall in the map
+    /// Public to be called from InputManager [Deprecated ?]
     /// </summary>
     /// <param name="worldPos"></param>
     public void AddWall(Vector3 worldPos)
@@ -66,7 +71,11 @@ public class FlowManager : MonoBehaviour
             CalculateAllFlows();
         }
     }
+    */
 
+    /// <summary>
+    /// Rapid function to allow to see more clearly how my runBFS proceed
+    /// </summary>
     void CalculateAllFlows()
     {
         //Melee
@@ -77,26 +86,64 @@ public class FlowManager : MonoBehaviour
         RunBFS(EnemyType.Ranged, distanceMapRanged);
     }
 
+    /// <summary>
+    /// See if a cell is crossable
+    /// </summary>
+    /// <param name="cell"></param>
+    /// <param name="isFlying"></param>
+    /// <returns></returns>
+    private bool CanTraverseCell(Vector3Int cell, bool isFlying)
+    {
+        return isFlying ? tilesManager.CanFlyAbove(cell) : tilesManager.CanWalkOn(cell);
+    }
+
+    private bool CanStepDiagonally(Vector3Int origin, Vector3Int dir, bool isFlying)
+    {
+        if (dir.x == 0 || dir.y == 0) return true;
+
+        Vector3Int sideX = origin + new Vector3Int(dir.x, 0, 0);
+        Vector3Int sideY = origin + new Vector3Int(0, dir.y, 0);
+
+        return CanTraverseCell(sideX, isFlying) && CanTraverseCell(sideY, isFlying);
+    }
+
+    //Virtuellement marche, mais commence avec 0 targets lol donc fait rien
+    /// <summary>
+    /// Allow to create a pathfinding for each archetype of troups
+    /// </summary>
+    /// <param name="type"></param>
+    /// <param name="map"></param>
     void RunBFS(EnemyType type, Dictionary<Vector3Int, int> map)
     {
+        //Clear the dictionnary
         map.Clear();
+        //Create a dynamic List of frontier tiles for a Multi-BFS
         List<Vector3Int> queue = new List<Vector3Int>();
+        //Allow to know the type of troup -> what should be ignored
         bool isFlying = (type == EnemyType.Flying);
+        //If range: allow range attack. Else no range attack 
         int radius = (type == EnemyType.Ranged) ? rangedTileRange - 1 : 0;
+        //For each frontier tiles in the targets
         foreach (var target in targets)
         {
-        //G�rer le ranged case
+            //Gérer le ranged case
             for (int dx = -radius; dx <= radius; dx++)
                 for (int dy = -radius; dy <= radius; dy++)
                 {
+                    //New vector around target tile
                     Vector3Int t = target + new Vector3Int(dx, dy, 0);
-                    if (!isFlying && obstacles.Contains(t)) continue;
+                    //If flying : Ignore
+                    //TODO : change for Jason DONE. Hope nothing breaks
+                    if (!CanTraverseCell(t, isFlying)) continue;
+                    //If in map->is target-> add to the queue and set starting distance to 0
                     if (!map.ContainsKey(t)) { queue.Add(t); map[t] = 0; }
                 }
         }
+        //Updates gridTilemap.cellBounds so empty outer cells aren't unnecessarily included in the active grid bounds.
         gridTilemap.CompressBounds();
+        //Get the bounds of the tilemap to avoid checking outside of it
         BoundsInt bounds = gridTilemap.cellBounds;
-//Cpabien Djikstra multi source
+        //Cpabien Djikstra multi source
         while (queue.Count > 0)
         {
             bestIndex = 0;
@@ -108,31 +155,36 @@ public class FlowManager : MonoBehaviour
                     bestIndex = i;
                 }
             }
+            //Set the current point to the best point in the queue
             Vector3Int current = queue[bestIndex];
-            //On l'prend de la queue pour ensuite continuer
+            //Remove the current point from the queue
             queue.RemoveAt(bestIndex);
+            //Get the current distance from the map
             currentDist = map[current];
+            //Check neighbors in all 8 directions
             foreach (var dir in directions)
             {
+                //Same as before, check around tile
                 Vector3Int neighbor = current + dir;
+                //Set the step cost to 14 for diagonal moves and 10 for straight moves
+                //Could serve more in the future for different types of terrain
                 stepCost = (dir.x != 0 && dir.y != 0) ? 14 : 10;
-                if (!bounds.Contains(neighbor) || !gridTilemap.HasTile(neighbor)) continue;
-                if (!isFlying)
-                { 
-                    if (obstacles.Contains(neighbor)) continue;
-                    //Diag issue, solution conne g pa le temps 
-                    if (dir.x != 0 && dir.y != 0)
-                    {
-                        if (obstacles.Contains(current + new Vector3Int(dir.x, 0, 0)) ||
-                            obstacles.Contains(current + new Vector3Int(0, dir.y, 0)))
-                        {continue;}
-                    }
-                }
+                //Check if the neighbor is within bounds
+                //If not, skip to the next neighbor
+                if (!bounds.Contains(neighbor)) continue;
+                //Check if the neighbor is traversable based on the type of enemy
+                if (!CanTraverseCell(neighbor, isFlying)) continue;
+                //Check if the neighbor can be stepped on diagonally
+                if (!CanStepDiagonally(current, dir, isFlying)) continue;
+                //Calculate the new distance to the neighbor
                 newDist = currentDist + stepCost;
+                //If distance to neighbor better than previous distance :
+                //Update the distance to the neighbor
+                //Add the neighbor to the queue if not already in it
                 if (!map.ContainsKey(neighbor) || newDist < map[neighbor])
                 {
                     map[neighbor] = newDist;
-                    if(!queue.Contains(neighbor))
+                    if (!queue.Contains(neighbor))
                     {
                         queue.Add(neighbor); //COME HERE !! crochet de Chopper
                     }
@@ -142,26 +194,30 @@ public class FlowManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Allow to place the vector on the tile depending on the troup
     /// </summary>
     /// <param name="worldPos"></param>
     /// <param name="type"></param>
     /// <returns></returns>
     public Vector3 GetMoveDirection(Vector3 worldPos, EnemyType type)
     {
+        //Get the cell position of the world position
         Vector3Int cellPos = gridTilemap.WorldToCell(worldPos);
-        Dictionary<Vector3Int, int> activeMap = 
-            (type == EnemyType.Flying) ? distanceMapFlying : 
+        //Work of art
+        Dictionary<Vector3Int, int> activeMap =
+            (type == EnemyType.Flying) ? distanceMapFlying :
             (type == EnemyType.Ranged) ? distanceMapRanged : distanceMapMelee;
         if (!activeMap.ContainsKey(cellPos)) { return Vector3.zero; }
 
-        
-        //Deprecated you bozo !!!
-        //le 30 est par rapport au prix, on peut changer (SerializeField !!) Actuellement inutile en sah
-        if (type == EnemyType.Ranged && activeMap[cellPos] <= 1)
-        { return Vector3.zero;}
-        
 
+        //Deprecated you bozo !!!
+        //le 1 est par rapport au prix, on peut changer (SerializeField !!) Actuellement inutile en sah
+        //EN VRAI, mieux que le système d'avant, risque de garder pour le moment
+        //M'en rappelle plus... Y'a 2 conditions concurrente sur l'arret du ranged
+        if (type == EnemyType.Ranged && activeMap[cellPos] <= 1)
+        { return Vector3.zero; }
+
+        bool isFlying = (type == EnemyType.Flying);
         currentDist = activeMap[cellPos];
         Vector3Int bestNeighbor = cellPos;
 
@@ -169,13 +225,7 @@ public class FlowManager : MonoBehaviour
         {
             Vector3Int neighbor = cellPos + dir;
             if (!activeMap.ContainsKey(neighbor)) continue;
-            //Diag issue, solution conne g pa le temps 
-            if (type != EnemyType.Flying && dir.x != 0 && dir.y != 0)
-            {
-                if (obstacles.Contains(cellPos + new Vector3Int(dir.x, 0, 0)) ||
-                    obstacles.Contains(cellPos + new Vector3Int(0, dir.y, 0)))
-                {continue;}
-            }
+            if (!CanStepDiagonally(cellPos, dir, isFlying)) continue;
             if (activeMap[neighbor] < currentDist)
             {
                 currentDist = activeMap[neighbor];
