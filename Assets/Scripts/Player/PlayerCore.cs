@@ -30,7 +30,8 @@ public class PlayerCore : MonoBehaviour
 
     public void CreateTower()
     {
-
+        if (GraphEditorUI.Instance != null &&
+            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return;
         int towerCost = 5; 
 
         Vector3 position = cameraManager.GetPositionFromMouse();

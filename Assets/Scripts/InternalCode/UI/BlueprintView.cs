@@ -619,7 +619,7 @@ public class BlueprintView : VisualElement
             var pin = to.owner.node.inputs[to.name];             // a data input has one source: replaces the old one
             pin.sourceNode = from.owner.node;
             pin.sourceOutput = from.name;
-            to.owner.node.PinChanged(to.name);   // Inform the node that one of its inputs has changed, so it can react if needed
+            to.owner.node.PinChanged();   // Inform the node that one of its inputs has changed, so it can react if needed
         }
         RefreshAll();
     }
@@ -676,6 +676,7 @@ public class BlueprintView : VisualElement
                 ClearDataFrom(n, pv.name);
                 break;
         }
+        n.PinChanged();
         RefreshAll();
     }
 

@@ -178,7 +178,7 @@ public class StatsNode : Node
         sm.changeStats.Invoke();
     }
 
-    public override void PinChanged(string pinName)
+    public override void PinChanged()
     {
         statsToUpdate = true;
     }
