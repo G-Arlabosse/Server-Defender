@@ -290,6 +290,11 @@ public class TilesManager : MonoBehaviour
         return true; // Tower placed successfully
     }
 
+    /// <summary>
+    /// return true if the position is on the map
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
     public bool OnMap(Vector3Int position)
     {
         Tile tile = tileMap.GetTile<Tile>(position);
@@ -301,6 +306,11 @@ public class TilesManager : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Return true if the Tile at position exist and can be cross
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
     public bool CanWalkOn(Vector3Int position)
     {
         TilesLibrary.TileServerDefender tile = tileMap.GetTile<TilesLibrary.TileServerDefender>(position);
@@ -314,7 +324,17 @@ public class TilesManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Return true if the Tile at position exist and can be cross
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
     public bool CanWalkOn(Vector2 position) { return CanWalkOn(new Vector3Int((int) position.x, (int) position.y, 0));}
+    /// <summary>
+    /// Return true if the Tile at position (x,y) exist and can be cross
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
     public bool CanWalkOn(float x, float y) { return CanWalkOn(new Vector3Int((int) x, (int) y, 0));}
 
 }
