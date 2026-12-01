@@ -62,7 +62,7 @@ public class TilesLibrary : MonoBehaviour
     /// <returns></returns>
     [SerializeField] private List<TileUnitInput> tiles = new List<TileUnitInput>();
     static private Dictionary<TileType, TileServerDefender> TileDictionary = new Dictionary<TileType, TileServerDefender>();
-
+    
     private int lastNum = 0;
 
     /// <summary>
@@ -122,8 +122,47 @@ public class TilesLibrary : MonoBehaviour
         }
 
         lastNum = nmbTile;
-    }   
+    }
 
+    
+    private void Awake()
+    {
+
+        int nmbTile = tiles.Count;
+
+        if (nmbTile > MAX_TILE_TYPE)
+        {
+            while (tiles.Count > MAX_TILE_TYPE)
+            {
+                tiles.RemoveAt(MAX_TILE_TYPE);
+            }
+            return;
+        }
+
+        if (lastNum + 1 == nmbTile)
+        {
+            TileType newType = (TileType)(nmbTile - 1);
+            tiles[nmbTile - 1].id = newType;
+            GameObject tileGameObject = tiles[nmbTile - 1].gameObject;
+            bool newCanBeCross = tiles[nmbTile - 1].canBeCross;
+
+            TileDictionary[newType] = createTile(tileGameObject, newCanBeCross, newType);
+
+        }
+        else
+        {
+            TileDictionary = new Dictionary<TileType, TileServerDefender>();
+            foreach (TileUnitInput tileUnit in tiles)
+            {
+                if (tileUnit.id == TileType.NONE)
+                    tileUnit.gameObject = null;
+
+                TileDictionary[tileUnit.id] = createTile(tileUnit.gameObject, tileUnit.canBeCross, tileUnit.id);
+            }
+        }
+
+        lastNum = nmbTile;
+    }
     /// <summary>
     /// Return the tile object having the id
     /// </summary>
