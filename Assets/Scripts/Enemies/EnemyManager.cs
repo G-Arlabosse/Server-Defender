@@ -64,6 +64,7 @@ public class EnemyManager : MonoBehaviour
         activeEnemies.Add(newEnemy);
 
         newEnemy.OnDeath += enemiesCommunicant.getPlayerMoneyAdding();
+        newEnemy.OnDeath += LevelManager.Instance.OnEnemyKilled();
         newEnemy.baseLocation = baseGoal;
 
         spawnerInd += 1;

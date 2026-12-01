@@ -34,6 +34,8 @@ public class LevelManager : MonoBehaviour
     private Event currentEvent;
     private float currentLevelDuration;
     private int currentLevelEnemies;
+    private int enemiesKilled = 0;
+
     private List<Wave> currentWaves;
     private void Start()
     {
@@ -57,15 +59,24 @@ public class LevelManager : MonoBehaviour
                 mapGenerator.RemoveEnemySpawn(mapGenerator.GetEnemySpawns().FirstOrDefault());
             }
         }
+        enemiesKilled = 0;
     }
 
     private void PlayLevel()
     {
-        int enemiesKilled = 0;
         foreach(var wave in currentWaves)
         {
 
         }
     }
 
+    public EventHandle OnEnemyKilled()
+    {
+        return AddEnemyKilled;
+    }
+    
+    private void AddEnemyKilled(int a)
+    {
+        enemiesKilled++;
+    }
 }
