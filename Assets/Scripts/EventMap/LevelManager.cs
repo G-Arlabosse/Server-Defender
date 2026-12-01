@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
@@ -25,4 +26,12 @@ public class LevelManager : MonoBehaviour
     }
 
     public int currentLevelID { get; private set; } = 0;
+
+    [SerializeField] private EventMap eventMap;
+    [SerializeField] private MapGenerator mapGenerator;
+    [SerializeField] private EnemyManager enemyManager;
+    private void Start()
+    {
+        
+    }
 }

@@ -19,22 +19,44 @@ public class EventMap : MonoBehaviour
     [SerializeField] private int minimumStartLevel = 2;
     [SerializeField] private EventNode startEvent;
 
+    private int currentFloor = 0;
+    private EventNode currentEventNode;
     
     
     private Dictionary<int, List<EventNode>> eventMap = new Dictionary<int, List<EventNode>>();
     
     public void GenerateEventMap()
     {
+        Debug.Log("début génération event map");
         GenerateEmptyFloors();
         ConnectNodes();
         RemoveParentlessNodes();
         AttributeEvent();
         CreateEvent();
+        Debug.Log(eventMap);
+        currentEventNode = eventMap[0].FirstOrDefault();
     }
+
+    public List<EventNode> GetNextNodes()
+    {
+        return currentEventNode.childs;
+    }
+    
+    public bool GoToNextLevel(EventNode eventNode)
+    {
+        if (!currentEventNode.childs.Contains(eventNode))
+            return false;
+        
+        currentEventNode = eventNode;
+        currentFloor++;
+        return true;
+
+    } 
 
     private void GenerateEmptyFloors()
     {
-        for (int i = 0; i < floorsToGenerate; i++)
+        eventMap.Add(0, new List<EventNode>() { startEvent });
+        for (int i = 1; i <= floorsToGenerate ; i++)
         {
             List<EventNode> events = new List<EventNode>();
             for (int j = 0; j < nbLevelsPerFloor; j++)
@@ -64,6 +86,7 @@ public class EventMap : MonoBehaviour
         foreach(var start in starts)
         {
             start.parents.Add(startEvent);
+            startEvent.childs.Add(start);
             EventNode currentNode = start;
             for (int i = 1; i < floorsToGenerate; i++ )
             {
