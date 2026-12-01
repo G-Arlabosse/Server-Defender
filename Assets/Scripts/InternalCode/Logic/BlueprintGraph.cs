@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,8 +10,11 @@ public class BlueprintGraph : MonoBehaviour
     // Every active graph, so "Run All" / "Stop All" can reach them
     public static readonly List<BlueprintGraph> All = new();
 
-    // This object's own nodes. The editor panel edits this list directly.
+    // This object's own nodes. The editor panel edits this list directly
     public readonly List<Node> nodes = new();
+
+    // Running coroutines for event nodes, so we don't start the same event twice on the same object
+    readonly Dictionary<Node, Coroutine> running = new();
 
     [Tooltip("Stable ID used in the save file. Generated when you add the component in the editor. " +
              "Empty (e.g. added at runtime) = the object's hierarchy path is used instead.")]
@@ -34,7 +38,10 @@ public class BlueprintGraph : MonoBehaviour
     {
         startPos = transform.position;
         startRot = transform.rotation;
-        nodes.Add(new StartEventNode { position = new Vector2(40, 80) });   // every new graph starts with an entry point
+        nodes.Add(new TickEventNode { position = new Vector2(40, 80) });   // every new graph starts with an entry point
+        nodes.Add(new StatsNode { position = new Vector2(40, 200) });   // and a stats node for convenience
+        // Link the tick node to the stats node so the graph doesn't just sit there doing nothing
+        nodes[0].next = nodes[1];
     }
 
     void OnEnable()  => All.Add(this);
@@ -51,5 +58,27 @@ public class BlueprintGraph : MonoBehaviour
             StartCoroutine(GraphRunner.RunChain(start.next, ctx));
     }
 
+    private void Update()
+    {
+        var ctx = new Context { target = gameObject };
+        foreach (var tick in nodes.OfType<TickEventNode>())
+            StartCoroutine(GraphRunner.RunChain(tick.next, ctx));
+    }
+
     public void Stop() => StopAllCoroutines();
+
+    // Fire an event by name. If the same event is already running, it won't start again.
+    public void Fire(string eventName, Context ctx)
+    {
+        foreach (var n in nodes)
+            if (n is EventNode e && e.EventName == eventName && !running.ContainsKey(n))
+                running[n] = StartCoroutine(RunEvent(e, ctx));
+    }
+
+    // Run an event node, then remove it from the running list when done
+    IEnumerator RunEvent(EventNode e, Context ctx)
+    {
+        yield return GraphRunner.RunChain(e.next, ctx);
+        running.Remove(e);
+    }
 }

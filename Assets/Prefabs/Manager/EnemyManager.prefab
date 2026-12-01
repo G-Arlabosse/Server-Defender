@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3054190104993686182}
   - component: {fileID: 6315722214657099748}
   - component: {fileID: 4083804073155219540}
+  - component: {fileID: 882516787341468835}
   m_Layer: 0
   m_Name: EnemyManager
   m_TagString: Untagged
@@ -47,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   tilesManager: {fileID: 0}
   enemyFactory: {fileID: 4083804073155219540}
+  enemiesCommunicant: {fileID: 882516787341468835}
 --- !u!114 &4083804073155219540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,3 +63,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyFactory
   prefab: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
   nmbPrepared: 3
+--- !u!114 &882516787341468835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4706457545471856867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aba76d5edfaebc542bb1a6144edc4c19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemiesCommunicant
+  playerCommunicant: {fileID: 0}

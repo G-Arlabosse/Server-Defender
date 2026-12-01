@@ -165,6 +165,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6669444175483439199}
+  - {fileID: 2797912503319135794}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!156049354 &7256654330386517078
@@ -220,9 +221,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TilesManager
   tileMap: {fileID: 239335035911514323}
+  mapGenerator: {fileID: 6519755736815888617}
   baseLocation: {x: 5, y: 5}
   enemySpawnerLocation:
   - {x: 2, y: 10}
+  defaultMapGeneration: 0
 --- !u!114 &6167636459897330148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247,6 +250,9 @@ MonoBehaviour:
     canBeCross: 1
   - id: 5
     gameObject: {fileID: 1327892403250229954, guid: 225bfd6727bb55c4d89d3b8d72c778a2, type: 3}
+    canBeCross: 1
+  - id: 4
+    gameObject: {fileID: 8204488512836810811, guid: 7516a818082afb1469a10718e9f291ba, type: 3}
     canBeCross: 1
 --- !u!114 &5770013513754284824
 MonoBehaviour:
@@ -290,3 +296,80 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileFactory
   prefab: {fileID: 3157576460989440240, guid: c523ed077280b024ab3dffdece7b72b0, type: 3}
   nmbPrepared: 10
+--- !u!1001 &4114015258805026681
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1920414628596639639}
+    m_Modifications:
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5540069044083937011, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: m_Name
+      value: MapGenerator
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164444533338789776, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+      propertyPath: tilesManager
+      value: 
+      objectReference: {fileID: 5100947239835049223}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+--- !u!4 &2797912503319135794 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2288890248193259851, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+  m_PrefabInstance: {fileID: 4114015258805026681}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6519755736815888617 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7164444533338789776, guid: d26ef6b5b3852524895b27541a05e290, type: 3}
+  m_PrefabInstance: {fileID: 4114015258805026681}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65a7db8491e37540a81b987afd7f581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapGenerator

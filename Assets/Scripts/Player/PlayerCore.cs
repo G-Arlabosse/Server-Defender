@@ -9,7 +9,7 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CameraManager cameraManager;
 
-    private int money = 200;
+    private int money = 100;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,7 +30,8 @@ public class PlayerCore : MonoBehaviour
 
     public void CreateTower()
     {
-
+        if (GraphEditorUI.Instance != null &&
+            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return;
         int towerCost = 5; 
 
         Vector3 position = cameraManager.GetPositionFromMouse();
@@ -41,6 +42,7 @@ public class PlayerCore : MonoBehaviour
             return;
         }
 
+        print(money);
         if (money < towerCost) 
             return;
 
@@ -48,9 +50,19 @@ public class PlayerCore : MonoBehaviour
 
         if (success)
         {
+            
             money -= towerCost;
+            if (PlayerUIManager.instance != null)
+                PlayerUIManager.instance.ChangeMoneyValue(money);
         }
 
+    }
+
+    public void AddMoney(int adding)
+    {
+        money += adding;
+        if (PlayerUIManager.instance != null)
+            PlayerUIManager.instance.ChangeMoneyValue(money);
     }
 
 

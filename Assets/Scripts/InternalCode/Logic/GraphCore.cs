@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.RegularExpressions;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
@@ -8,6 +9,8 @@ using UnityEngine;
 public class Context
 {
     public GameObject target;   // the object this graph controls
+    public StatsManager stats;   // the stats manager for this object
+    public BehaviorManager behaviorManager; // the behavior manager for this object
 }
 
 public class Pin
@@ -69,6 +72,10 @@ public abstract class Node
     public virtual object Evaluate(string outputName, Context c) => null;
 
     public Node Then(Node n) { next = n; return n; }
+
+    // This is called by the UI when a pin's value or connection changes.
+    // Override in subclasses to react to changes.
+    public virtual void PinChanged() { return; }
 }
 
 public static class NodeExt

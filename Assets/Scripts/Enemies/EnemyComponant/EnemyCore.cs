@@ -3,16 +3,26 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
+public delegate void EventHandle(int data);
+
+public enum EnemyType { Melee, Flying, Ranged }
 public class EnemyCore : MonoBehaviour, IFactoryObject
 {
-
-    public int hp = 5;
-
-
     [SerializeField] 
-    private MovementManager movementManager;
+    private float hpMax = 5;
+    public float hp = 5;
+    private int money = 1;
+
+    public EnemyType type = EnemyType.Flying;
+
+    private Vector3 velocity;
+
+
+    //[SerializeField] private MovementManager movementManager;
     [SerializeField] 
     private AttackManager attackManager;
+    [SerializeField]
+    private EnemyVisualManager visualManager;
 
     [HideInInspector]
     public Vector3 baseLocation;
@@ -27,12 +37,14 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
 
     private void Start()
     {
+        /*
         if (movementManager == null)
         {
             movementManager = GetComponent<MovementManager>();
 
             Assert.IsNotNull(movementManager);
         }
+        */
 
         if (attackManager == null)
         {
@@ -41,13 +53,21 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
             Assert.IsNotNull(attackManager);
         }
 
+        if (visualManager == null)
+        {
+            visualManager = GetComponent<EnemyVisualManager>();
+        }
+
+        if (visualManager != null)
+            visualManager.UpdateColor(hp,hpMax);
     }
 
     public void Deactivate()
     {
+        OnDeath = null;
         alive = false;
         transform.position = new Vector3(-100,-100,-100);
-        movementManager.Clear();
+        //movementManager.Clear();
         gameObject.SetActive(false);
     }
 
@@ -55,29 +75,68 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     {
         gameObject.SetActive(true);
         alive = true;
-        hp = 5;
+        hp = hpMax;
         transform.position = position;
+
+        if (visualManager != null)
+            visualManager.UpdateColor(hp,hpMax);
 
     }
 
-    public void GoTo(Vector3 destination) {movementManager.GoTo(destination); }
+    //public void GoTo(Vector3 destination) {movementManager.GoTo(destination); }
 
 
     private void FixedUpdate()
     {
+        /*
         if (TilesManager.distanceInInt(transform.position, baseLocation) > 1)
             movementManager.FixedMovement();
         else
             attackManager.FixedAttack();
+        */
+        attackManager.FixedAttack();
     }
 
-    public void getHit(int dmg)
+    public EventHandle OnDeath;
+    public void TakeDamage(float dmg)
     {
         
         hp -= dmg;
-        print(hp);
+        if (visualManager != null)
+            visualManager.UpdateColor(hp,hpMax);
 
         if (hp <= 0)
+        {
+            OnDeath?.Invoke(money);
             Deactivate();
+        }
+    }
+
+    //Silly Silly Mounir. A RETIRER APRES QUE CA MARCHE !!!
+    public void Move(Vector3 direction)
+    {
+        Vector3 velocity = Vector3.zero;
+        //TODO : A changer pour faire un truc plus clean avec maxForce
+        const float speed = 50f;      
+        const float maxForce = 10f;  
+
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.0001f)
+        {
+            Vector3 desiredVelocity = direction.normalized * speed;
+            Vector3 steering = desiredVelocity - velocity;
+            steering = Vector3.ClampMagnitude(steering, maxForce);
+
+            velocity += steering;
+            velocity = Vector3.ClampMagnitude(velocity, speed);
+            velocity.y = 0f;
+
+            transform.position += velocity * Time.fixedDeltaTime;
+        }
+        else
+        {
+            velocity = Vector3.zero;
+        }
     }
 }

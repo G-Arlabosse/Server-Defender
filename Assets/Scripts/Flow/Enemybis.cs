@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum EnemyType { Melee, Flying, Ranged }
+//public enum EnemyType { Melee, Flying, Ranged }
 
 public class Enemybis : MonoBehaviour
 {

@@ -17,6 +17,10 @@ PrefabInstance:
       value: BlackVariant
       objectReference: {fileID: 0}
     - target: {fileID: 7815379301259024968, guid: 0977545ce2371a54786279c3485aa417, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.0444
+      objectReference: {fileID: 0}
+    - target: {fileID: 7815379301259024968, guid: 0977545ce2371a54786279c3485aa417, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
