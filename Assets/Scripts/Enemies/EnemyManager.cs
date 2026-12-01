@@ -71,7 +71,10 @@ public class EnemyManager : MonoBehaviour
         if (spawnerInd >= nmbSpawner)
         {
             nmbSpawner = tilesManager.getNmbSpawner();
-            spawnerInd %= nmbSpawner;
+            if (nmbSpawner != 0)
+                spawnerInd %= nmbSpawner;
+            else
+                spawnerInd = 0;
         }
 
     }

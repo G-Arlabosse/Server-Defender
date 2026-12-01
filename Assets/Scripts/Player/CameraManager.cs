@@ -51,6 +51,7 @@ public class CameraManager : MonoBehaviour
     {
         //if (GraphEditorUI.Instance != null &&
         //    GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return Vector3.zero;
+        
         Vector3 mousePosition = Mouse.current.position.ReadValue();
         //print(Input.mousePosition);
         Ray ray = cam.ScreenPointToRay(mousePosition);
