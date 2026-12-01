@@ -223,7 +223,7 @@ public class FlowManager : MonoBehaviour
     {
         //Get the cell position of the world position
         Vector3Int cellPos = gridTilemap.WorldToCell(worldPos);
-        Debug.Log("Cell Position: " + cellPos);
+        //Debug.Log("Cell Position: " + cellPos);
         //Work of art
         Dictionary<Vector3Int, int> activeMap =
             (type == EnemyType.Flying) ? distanceMapFlying :
@@ -261,7 +261,7 @@ public class FlowManager : MonoBehaviour
         Vector3 to = gridTilemap.GetCellCenterWorld(bestNeighbor);
         Vector3 moveDir = to - from;
         moveDir.y = 0f;
-        Debug.Log($"cell {cellPos} dist {activeMap[cellPos]} -> {bestNeighbor} dist {activeMap[bestNeighbor]}");
+        //Debug.Log($"cell {cellPos} dist {activeMap[cellPos]} -> {bestNeighbor} dist {activeMap[bestNeighbor]}");
         return moveDir.normalized;
     }
 }
