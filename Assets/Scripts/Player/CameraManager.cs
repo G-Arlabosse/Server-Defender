@@ -83,23 +83,23 @@ public class CameraManager : MonoBehaviour
         //Size of the screen in world units
         
 
-        if (mousePos.x < 0.1f * screenSize.x)
-        {
-            transform.position += new Vector3(-0.1f, 0, 0);
-        }
-        else if (mousePos.x > 0.9f * screenSize.x)
-        {
-            transform.position += new Vector3(0.1f, 0, 0);
-        }
+        //if (mousePos.x < 0.1f * screenSize.x)
+        //{
+        //    transform.position += new Vector3(-0.1f, 0, 0);
+        //}
+        //else if (mousePos.x > 0.9f * screenSize.x)
+        //{
+        //    transform.position += new Vector3(0.1f, 0, 0);
+        //}
 
-        if (mousePos.y < 0.1f * screenSize.y)
-        {
-            transform.position += new Vector3(0, 0, -0.1f);
-        }
-        else if (mousePos.y > 0.9f * screenSize.y)
-        {
-            transform.position += new Vector3(0, 0, 0.1f);
-        }
+        //if (mousePos.y < 0.1f * screenSize.y)
+        //{
+        //    transform.position += new Vector3(0, 0, -0.1f);
+        //}
+        //else if (mousePos.y > 0.9f * screenSize.y)
+        //{
+        //    transform.position += new Vector3(0, 0, 0.1f);
+        //}
 
         // update the position of the tile highlight to match the mouse position
         if (tileHighlight != null)
