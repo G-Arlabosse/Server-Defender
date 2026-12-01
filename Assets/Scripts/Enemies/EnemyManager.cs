@@ -25,7 +25,7 @@ public class EnemyManager : MonoBehaviour
 
         if (tilesManager != null)
         {
-            baseGoal = tilesManager.getPositionBase();
+            baseGoal = tilesManager.GetPositionBase();
             StartCoroutine(spawner());
         }
         else
@@ -55,9 +55,9 @@ public class EnemyManager : MonoBehaviour
     int nmbSpawner = 1;
     public void SpawnEnemy()
     {
-        baseGoal = tilesManager.getPositionBase();
+        baseGoal = tilesManager.GetPositionBase();
         EnemyCore newEnemy = enemyFactory.GetOne();
-        newEnemy.Activate(tilesManager.getPositionSpawner(spawnerInd));
+        newEnemy.Activate(tilesManager.GetPositionSpawner(spawnerInd));
         //newEnemy.GoTo(baseGoal);
 
         newEnemy.baseLocation = baseGoal;
@@ -70,8 +70,11 @@ public class EnemyManager : MonoBehaviour
         spawnerInd += 1;
         if (spawnerInd >= nmbSpawner)
         {
-            nmbSpawner = tilesManager.getNmbSpawner();
-            spawnerInd %= nmbSpawner;
+            nmbSpawner = tilesManager.GetNmbSpawner();
+            if (nmbSpawner != 0)
+                spawnerInd %= nmbSpawner;
+            else
+                spawnerInd = 0;
         }
 
     }

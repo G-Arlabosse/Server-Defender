@@ -51,6 +51,7 @@ public class CameraManager : MonoBehaviour
     {
         //if (GraphEditorUI.Instance != null &&
         //    GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return Vector3.zero;
+        
         Vector3 mousePosition = Mouse.current.position.ReadValue();
         //print(Input.mousePosition);
         Ray ray = cam.ScreenPointToRay(mousePosition);
@@ -108,7 +109,7 @@ public class CameraManager : MonoBehaviour
             if (mouseWorldPos == Vector3.zero) 
                 tileHighlight.transform.position = new Vector3(0, -1f, 0);
             else
-                tileHighlight.transform.position = TilesManager.getCenterPosition(mouseWorldPos) + new Vector3(0, 0.6f, 0); 
+                tileHighlight.transform.position = TilesManager.GetCenterPosition(mouseWorldPos) + new Vector3(0, 0.6f, 0); 
         }
 
     }
