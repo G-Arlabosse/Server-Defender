@@ -46,7 +46,7 @@ public abstract class ValueNode : Node
     public override string[] ExecOutputs => Array.Empty<string>();
 }
 
-public class StatModNode : ValueNode
+public abstract class StatModNode : ValueNode
 {
     public override string Category => "Stats";
 
