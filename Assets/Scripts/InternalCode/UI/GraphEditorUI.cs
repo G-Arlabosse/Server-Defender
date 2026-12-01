@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
-using static UnityEditor.PlayerSettings.SplashScreen;
 
 // Click an object in the scene -> a side panel opens with that object's blueprint.
 [RequireComponent(typeof(UIDocument))]

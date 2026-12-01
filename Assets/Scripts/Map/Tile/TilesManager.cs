@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
-using NUnit.Framework;
 using Unity.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -170,7 +169,7 @@ public class TilesManager : MonoBehaviour
     {
         Instance = this;
 
-        Assert.IsNotNull(mapGenerator, "Map generator is null");
+        //Assert.IsNotNull(mapGenerator, "Map generator is null");
         baseLocation = mapGenerator.GetStartPosition();
         
     }

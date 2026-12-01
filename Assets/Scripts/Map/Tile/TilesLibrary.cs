@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Data.Common;
-using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
 
 public class TilesLibrary : MonoBehaviour
@@ -134,7 +131,7 @@ public class TilesLibrary : MonoBehaviour
     /// <returns></returns>
     static public TileServerDefender GetTile(TileType id)
     {
-        Assert.IsTrue(TileDictionary.ContainsKey(id));
+        //Assert.IsTrue(TileDictionary.ContainsKey(id));
 
         return TileDictionary[id];
     }

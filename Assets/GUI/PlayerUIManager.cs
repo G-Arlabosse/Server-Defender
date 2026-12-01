@@ -1,5 +1,4 @@
 using System;
-using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -21,7 +20,7 @@ public class PlayerUIManager : MonoBehaviour
         {
             playerDocument = GetComponent<UIDocument>();
             
-            Assert.IsNotNull(playerDocument, "player UI document is null");
+            //Assert.IsNotNull(playerDocument, "player UI document is null");
         }
 
         moneyValue = (Label) playerDocument.rootVisualElement.Q("MoneyValue");

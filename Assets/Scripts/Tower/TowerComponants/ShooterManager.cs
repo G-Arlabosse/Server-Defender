@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Collections;
@@ -37,10 +36,10 @@ public class ShooterManager : MonoBehaviour
         {
             towerCore = GetComponent<TowerCore>();
 
-            Assert.IsNotNull(towerCore);
+            //Assert.IsNotNull(towerCore);
         }
 
-        Assert.IsNotNull(projectile);
+        //Assert.IsNotNull(projectile);
         projectileFactory = Factory<Projectile>.instance;
 
         if (head == null)

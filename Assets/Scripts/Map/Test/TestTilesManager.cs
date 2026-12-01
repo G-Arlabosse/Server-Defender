@@ -1,9 +1,5 @@
 using System;
-using Unity.VisualScripting;
-using UnityEditor.Tilemaps;
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.Tilemaps;
 
 public class TestTilesManager : MonoBehaviour
 {

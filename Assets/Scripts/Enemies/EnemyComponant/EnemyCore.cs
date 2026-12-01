@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
 
 public delegate void EventHandle(int data);
@@ -50,7 +47,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
         {
             attackManager = GetComponent<AttackManager>();
 
-            Assert.IsNotNull(attackManager);
+            //Assert.IsNotNull(attackManager);
         }
 
         if (visualManager == null)

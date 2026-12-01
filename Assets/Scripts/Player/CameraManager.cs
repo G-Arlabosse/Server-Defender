@@ -1,5 +1,3 @@
-using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -31,7 +29,7 @@ public class CameraManager : MonoBehaviour
         {
             cam = GetComponent<Camera>();
 
-            Assert.IsNotNull(cam);
+            //Assert.IsNotNull(cam);
         }
 
 

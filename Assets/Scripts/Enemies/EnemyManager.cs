@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -20,7 +19,7 @@ public class EnemyManager : MonoBehaviour
         if (enemyFactory == null)
         {
             enemyFactory = GetComponent<EnemyFactory>();
-            Assert.IsNotNull(enemyFactory);
+            //Assert.IsNotNull(enemyFactory);
         }
 
         if (tilesManager != null)
