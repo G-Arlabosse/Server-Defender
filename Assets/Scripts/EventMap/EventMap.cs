@@ -3,12 +3,12 @@ using System.Linq;
 using UnityEditor.PackageManager;
 using UnityEngine;
 
-public class EventNode
+public class MapEventNode
 {
     public Event nodeEvent;
     public MapEventType eventType;
-    public List<EventNode> parents = new List<EventNode>();
-    public List<EventNode> childs = new List<EventNode>();
+    public List<MapEventNode> parents = new List<MapEventNode>();
+    public List<MapEventNode> childs = new List<MapEventNode>();
   
 }
 
@@ -17,13 +17,13 @@ public class EventMap : MonoBehaviour
     [SerializeField] private int floorsToGenerate = 3; //nb of floors on the map
     [SerializeField] private int nbLevelsPerFloor = 5;
     [SerializeField] private int minimumStartLevel = 2;
-    [SerializeField] private EventNode startEvent;
+    [SerializeField] private MapEventNode startEvent;
 
     private int currentFloor = 0;
-    private EventNode currentEventNode;
+    private MapEventNode currentEventNode;
     
     
-    private Dictionary<int, List<EventNode>> eventMap = new Dictionary<int, List<EventNode>>();
+    private Dictionary<int, List<MapEventNode>> eventMap = new Dictionary<int, List<MapEventNode>>();
     
     public void GenerateEventMap()
     {
@@ -37,12 +37,17 @@ public class EventMap : MonoBehaviour
         currentEventNode = eventMap[0].FirstOrDefault();
     }
 
-    public List<EventNode> GetNextNodes()
+    public Event GetCurrentEvent()
+    {
+        return currentEventNode.nodeEvent;
+    }
+
+    public List<MapEventNode> GetNextNodes()
     {
         return currentEventNode.childs;
     }
     
-    public bool GoToNextLevel(EventNode eventNode)
+    public bool GoToNextLevel(MapEventNode eventNode)
     {
         if (!currentEventNode.childs.Contains(eventNode))
             return false;
@@ -55,13 +60,13 @@ public class EventMap : MonoBehaviour
 
     private void GenerateEmptyFloors()
     {
-        eventMap.Add(0, new List<EventNode>() { startEvent });
+        eventMap.Add(0, new List<MapEventNode>() { startEvent });
         for (int i = 1; i <= floorsToGenerate ; i++)
         {
-            List<EventNode> events = new List<EventNode>();
+            List<MapEventNode> events = new List<MapEventNode>();
             for (int j = 0; j < nbLevelsPerFloor; j++)
             {
-                events.Add(new EventNode());
+                events.Add(new MapEventNode());
             }
             eventMap.Add(i, events);
         }
@@ -71,7 +76,7 @@ public class EventMap : MonoBehaviour
     {
         //each start will lead a path
         int nbPaths = UnityEngine.Random.Range(minimumStartLevel, nbLevelsPerFloor - 1);
-        List<EventNode> starts = new List<EventNode>();
+        List<MapEventNode> starts = new List<MapEventNode>();
         while (starts.Count < nbPaths)
         {
             var start = eventMap[0].ElementAt(UnityEngine.Random.Range(0, eventMap[0].Count));
@@ -87,7 +92,7 @@ public class EventMap : MonoBehaviour
         {
             start.parents.Add(startEvent);
             startEvent.childs.Add(start);
-            EventNode currentNode = start;
+            MapEventNode currentNode = start;
             for (int i = 1; i < floorsToGenerate; i++ )
             {
                 int child = 0;

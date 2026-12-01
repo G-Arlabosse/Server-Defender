@@ -506,6 +506,12 @@ public class MapGenerator : MonoBehaviour
         }
     }
 
+    public void RemoveEnemySpawn(Vector2Int spawnToRemove)
+    {
+        enemySpawns.Remove(spawnToRemove);
+        RemoveEnemyTile(spawnToRemove);
+    }
+
     private void PlaceEnemySpawn()
     {
         foreach (var pos in enemySpawns)

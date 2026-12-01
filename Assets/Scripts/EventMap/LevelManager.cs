@@ -1,6 +1,6 @@
-using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem.XR;
 
 public class LevelManager : MonoBehaviour
 {
@@ -30,8 +30,42 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private EventMap eventMap;
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private EnemyManager enemyManager;
+
+    private Event currentEvent;
+    private float currentLevelDuration;
+    private int currentLevelEnemies;
+    private List<Wave> currentWaves;
     private void Start()
     {
-        
+        eventMap.GenerateEventMap();
+        currentEvent = eventMap.GetCurrentEvent();
     }
+
+    private void SetLevel(BattleEvent battleEvent) 
+    {
+        currentLevelDuration = battleEvent.TotalDuration();
+        currentLevelEnemies = battleEvent.TotalEnemies();
+        currentWaves = battleEvent.level.waves;
+        while (battleEvent.nbSpawner != mapGenerator.GetEnemySpawns().Count)
+        {
+            if (battleEvent.nbSpawner > mapGenerator.GetEnemySpawns().Count)
+            {
+                mapGenerator.AddEnemySpawn();
+            }
+            else
+            {
+                mapGenerator.RemoveEnemySpawn(mapGenerator.GetEnemySpawns().FirstOrDefault());
+            }
+        }
+    }
+
+    private void PlayLevel()
+    {
+        int enemiesKilled = 0;
+        foreach(var wave in currentWaves)
+        {
+
+        }
+    }
+
 }

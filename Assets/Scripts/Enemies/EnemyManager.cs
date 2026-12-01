@@ -26,14 +26,13 @@ public class EnemyManager : MonoBehaviour
         if (tilesManager != null)
         {
             baseGoal = tilesManager.getPositionBase();
-            StartCoroutine(spawner());
         }
         else
         {
             Debug.LogError("TilesManager is not assigned in EnemyManager.");
         }
 
-        SpawnEnemy();
+        //SpawnEnemy();
     }
 
     private void FixedUpdate()
@@ -76,14 +75,26 @@ public class EnemyManager : MonoBehaviour
 
     }
 
-
-    private IEnumerator spawner()
+    public void SetSpawningRoutine(int nbEnemies, float duration)
     {
+        StartCoroutine(spawner(nbEnemies, duration));
+    }
 
-        while(true)
+
+    private IEnumerator spawner(int nbEnemies, float duration)
+    {
+        
+        if (nbEnemies == 0)
+            yield return new WaitForSeconds(duration);
+        else
         {
-            yield return new WaitForSeconds(0.5f);
-            SpawnEnemy();
+            int enemy_cnt = 0;
+            float enemy_delay = duration / nbEnemies;
+            while (enemy_cnt < nbEnemies)
+            {
+                yield return new WaitForSeconds(enemy_delay);
+                SpawnEnemy();
+            }
         }
         
     }
