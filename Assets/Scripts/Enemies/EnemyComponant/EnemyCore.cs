@@ -117,7 +117,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     {
         Vector3 velocity = Vector3.zero;
         //TODO : A changer pour faire un truc plus clean avec maxForce
-        const float speed = 50f;      
+        const float speed = 3f;      
         const float maxForce = 10f;  
 
         direction.y = 0f;
