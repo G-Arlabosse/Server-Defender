@@ -35,7 +35,7 @@ public class MapManager : MonoBehaviour
 
         if (!tilesManager.CanPlaceTower(position)) return false;
 
-        Vector3 towerPosition = TilesManager.getCenterPosition(position);
+        Vector3 towerPosition = TilesManager.GetCenterPosition(position);
 
         towerManager.CreateTower(towerPosition);
 
