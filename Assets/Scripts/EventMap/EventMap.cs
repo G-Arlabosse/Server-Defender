@@ -7,8 +7,8 @@ public class EventNode
 {
     public Event nodeEvent;
     public MapEventType eventType;
-    public List<int> parents = new List<int>();
-    public List<int> childs = new List<int>();
+    public List<EventNode> parents = new List<EventNode>();
+    public List<EventNode> childs = new List<EventNode>();
   
 }
 
@@ -17,6 +17,7 @@ public class EventMap : MonoBehaviour
     [SerializeField] private int floorsToGenerate = 3; //nb of floors on the map
     [SerializeField] private int nbLevelsPerFloor = 5;
     [SerializeField] private int minimumStartLevel = 2;
+    [SerializeField] private EventNode startEvent;
 
     
     
@@ -62,7 +63,7 @@ public class EventMap : MonoBehaviour
         //path creation
         foreach(var start in starts)
         {
-            start.parents.Add(0);
+            start.parents.Add(startEvent);
             EventNode currentNode = start;
             for (int i = 1; i < floorsToGenerate; i++ )
             {
@@ -75,8 +76,8 @@ public class EventMap : MonoBehaviour
                 {
                     child = Random.Range(-1, 1);
                 }
-                currentNode.childs.Add(j + child);
-                eventMap[i].ElementAt(j + child).parents.Add(j);
+                currentNode.childs.Add(eventMap[i].ElementAt(j+ child));
+                eventMap[i].ElementAt(j + child).parents.Add(currentNode);
             }
         }
     }
