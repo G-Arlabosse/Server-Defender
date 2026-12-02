@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -35,12 +33,12 @@ public class TowerCore : MonoBehaviour, IFactoryObject
     }
     private bool _flied;
 
-    public bool flied
+    public bool detectsAir
     {
-        get {return flied;} 
+        get {return detectsAir;} 
         set
         {
-            _flied = value;
+            detectsAir = value;
             detectionCollider.height = value ? FLY_HEIGHT : GROUND_HEIGHT;
         }
     }

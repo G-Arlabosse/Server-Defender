@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -41,13 +42,15 @@ public class FlowManager : MonoBehaviour
         currentDist = 1;
         stepCost = 1;
         bestIndex = 0;
+        //AddTarget(Vector3Int.RoundToInt(tilesManager.getPositionBase()));
+        //Debug.Log(tilesManager.getPositionBase());
         CalculateAllFlows();
 
     }
 
     void Update()
     {
-
+        //CalculateAllFlows();
     }
     /*
      Sera utile pour update à chaque nouvelles cibles placées
@@ -220,12 +223,16 @@ public class FlowManager : MonoBehaviour
     {
         //Get the cell position of the world position
         Vector3Int cellPos = gridTilemap.WorldToCell(worldPos);
+        //Debug.Log("Cell Position: " + cellPos);
         //Work of art
         Dictionary<Vector3Int, int> activeMap =
             (type == EnemyType.Flying) ? distanceMapFlying :
             (type == EnemyType.Ranged) ? distanceMapRanged : distanceMapMelee;
+        //Debug.Log("Avant activeMap.ContainsKey(cellPos)");
+        //Debug.Log("Distance Map Flying: " + distanceMapFlying.Count);
         if (!activeMap.ContainsKey(cellPos)) { return Vector3.zero; }
-
+        //Debug.Log("Une cellpos de flying " + activeMap.Keys.ToList()[32]);
+        //Debug.Log("Après activeMap.ContainsKey(cellPos)");
 
         //Deprecated you bozo !!!
         //le 1 est par rapport au prix, on peut changer (SerializeField !!) Actuellement inutile en sah
@@ -250,6 +257,11 @@ public class FlowManager : MonoBehaviour
             }
         }
         if (bestNeighbor == cellPos) { return Vector3.zero; }
-        return (gridTilemap.GetCellCenterWorld(bestNeighbor) - worldPos).normalized;
+        Vector3 from = gridTilemap.GetCellCenterWorld(cellPos);
+        Vector3 to = gridTilemap.GetCellCenterWorld(bestNeighbor);
+        Vector3 moveDir = to - from;
+        moveDir.y = 0f;
+        //Debug.Log($"cell {cellPos} dist {activeMap[cellPos]} -> {bestNeighbor} dist {activeMap[bestNeighbor]}");
+        return moveDir.normalized;
     }
 }

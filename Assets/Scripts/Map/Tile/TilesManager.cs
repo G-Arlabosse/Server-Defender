@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
-using NUnit.Framework;
 using Unity.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -24,7 +23,7 @@ public class TilesManager : MonoBehaviour
     /// <param name="position"></param>
     /// <param name="destination"></param>
     /// <returns></returns>
-    static public int distanceInInt(Vector2Int position, Vector2Int destination)
+    static public int DistanceInInt(Vector2Int position, Vector2Int destination)
     {
         return Math.Abs(destination.x - position.x) + Math.Abs(destination.y - position.y);
     }
@@ -35,7 +34,7 @@ public class TilesManager : MonoBehaviour
     /// <param name="position"></param>
     /// <param name="destination"></param>
     /// <returns></returns>
-    static public int distanceInInt(Vector3 position, Vector3 destination)
+    static public int DistanceInInt(Vector3 position, Vector3 destination)
     {
         Vector2Int positionInt = Vector2Int.zero;
         positionInt.x = (int) position.x;
@@ -45,7 +44,7 @@ public class TilesManager : MonoBehaviour
         destinationInt.x = (int) destination.x;
         destinationInt.y = (int) destination.z;
 
-        return distanceInInt(positionInt, destinationInt);
+        return DistanceInInt(positionInt, destinationInt);
     }
 
     /// <summary>
@@ -53,7 +52,7 @@ public class TilesManager : MonoBehaviour
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
-    static public Vector3 getCenterPosition(Vector2Int position)
+    static public Vector3 GetCenterPosition(Vector2Int position)
     {
         return new Vector3(position.x + 0.5f, 0, position.y + 0.5f);
     }
@@ -63,7 +62,7 @@ public class TilesManager : MonoBehaviour
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
-    static public Vector3 getCenterPosition(Vector3 position)
+    static public Vector3 GetCenterPosition(Vector3 position)
     {
         return new Vector3( ((int) position.x) + 0.5f, 0, ((int) position.z) + 0.5f);
     }
@@ -86,7 +85,7 @@ public class TilesManager : MonoBehaviour
     /// <param name="id"></param>
     /// <param name="begin"></param>
     /// <param name="end"></param>
-    public void setTiles(TilesLibrary.TileType id, Vector2Int begin, Vector2Int end)
+    public void SetTiles(TilesLibrary.TileType id, Vector2Int begin, Vector2Int end)
     {
         TilesLibrary.TileServerDefender tile = TilesLibrary.GetTile(id);
 
@@ -104,15 +103,15 @@ public class TilesManager : MonoBehaviour
     /// <param name="beginY"></param>
     /// <param name="endX"></param>
     /// <param name="endY"></param>
-    public void setTiles(TilesLibrary.TileType id, int beginX, int beginY, int endX, int endY) 
-    { setTiles(id, new Vector2Int(beginX, beginY), new Vector2Int(endX, endY));}
+    public void SetTiles(TilesLibrary.TileType id, int beginX, int beginY, int endX, int endY) 
+    { SetTiles(id, new Vector2Int(beginX, beginY), new Vector2Int(endX, endY));}
 
     /// <summary>
     /// Returns the GameObject associated with the tile at the specified grid position.
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
-    public GameObject getPhysicalGameObject(Vector3Int position)
+    public GameObject GetPhysicalGameObject(Vector3Int position)
     {
         return tileMap.GetTile<Tile>(position).gameObject;
     }
@@ -122,7 +121,7 @@ public class TilesManager : MonoBehaviour
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public GameObject getGameObject(TilesLibrary.TileType id)
+    public GameObject GetGameObject(TilesLibrary.TileType id)
     {
         return TilesLibrary.GetTile(id).gameObject;
     }
@@ -132,7 +131,7 @@ public class TilesManager : MonoBehaviour
     /// </summary>
     /// <param name="n"></param>
     /// <returns></returns>
-    public Vector3 getPositionSpawner(int n)
+    public Vector3 GetPositionSpawner(int n)
     {
         List<Vector2Int> spawnerPositions = mapGenerator.GetEnemySpawns();
         int nmbSpawner = spawnerPositions.Count;
@@ -147,7 +146,7 @@ public class TilesManager : MonoBehaviour
         return new Vector3(positionInTiles.x + 0.5f, 1, positionInTiles.y + 0.5f);
     }
 
-    public int getNmbSpawner()
+    public int GetNmbSpawner()
     { return mapGenerator.GetEnemySpawns().Count; }
 
     Vector2 baseLocation;
@@ -156,7 +155,7 @@ public class TilesManager : MonoBehaviour
     /// Returns the world position of the base in the game.
     /// </summary>
     /// <returns></returns>
-    public Vector3 getPositionBase()
+    public Vector3 GetPositionBase()
     {
         baseLocation = mapGenerator.GetStartPosition();
         return new Vector3(baseLocation.x + 0.5f, 0, baseLocation.y + 0.5f);
@@ -170,7 +169,7 @@ public class TilesManager : MonoBehaviour
     {
         Instance = this;
 
-        Assert.IsNotNull(mapGenerator, "Map generator is null");
+        //Assert.IsNotNull(mapGenerator, "Map generator is null");
         baseLocation = mapGenerator.GetStartPosition();
         
     }
@@ -271,7 +270,8 @@ public class TilesManager : MonoBehaviour
         {
             return false; // Can't place tower on non-existent tiles
         }
-        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN)
+        if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN
+            || tile.id == TilesLibrary.TileType.BASE)
             return true;
 
         return false;
@@ -285,7 +285,7 @@ public class TilesManager : MonoBehaviour
             return false; // Can't place tower on non-existent tiles
         }
         if (tile.id == TilesLibrary.TileType.BLANK || tile.id == TilesLibrary.TileType.ENEMY_SPAWN 
-            || tile.id == TilesLibrary.TileType.WALL)
+            || tile.id == TilesLibrary.TileType.WALL || tile.id == TilesLibrary.TileType.BASE)
             return true;
 
         return false;

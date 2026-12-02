@@ -222,9 +222,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TilesManager
   tileMap: {fileID: 239335035911514323}
   mapGenerator: {fileID: 6519755736815888617}
-  baseLocation: {x: 5, y: 5}
-  enemySpawnerLocation:
-  - {x: 2, y: 10}
   defaultMapGeneration: 0
 --- !u!114 &6167636459897330148
 MonoBehaviour:
@@ -244,16 +241,16 @@ MonoBehaviour:
     canBeCross: 1
   - id: 3
     gameObject: {fileID: 8204488512836810811, guid: 7516a818082afb1469a10718e9f291ba, type: 3}
-    canBeCross: 1
+    canBeCross: 0
   - id: 4
     gameObject: {fileID: 5268056683059087578, guid: 2d3ebd96a2fd2744980ef4152ccbf050, type: 3}
     canBeCross: 1
   - id: 5
     gameObject: {fileID: 1327892403250229954, guid: 225bfd6727bb55c4d89d3b8d72c778a2, type: 3}
     canBeCross: 1
-  - id: 4
+  - id: 2
     gameObject: {fileID: 8204488512836810811, guid: 7516a818082afb1469a10718e9f291ba, type: 3}
-    canBeCross: 1
+    canBeCross: 0
 --- !u!114 &5770013513754284824
 MonoBehaviour:
   m_ObjectHideFlags: 0

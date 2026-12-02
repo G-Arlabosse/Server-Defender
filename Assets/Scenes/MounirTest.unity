@@ -498,46 +498,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1367138427}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d59d0329c8ca64f8eadd89bf8078bf, type: 3}
+  m_Script: {fileID: 11500000, guid: 3ed61654a40ef6a49aad9a6a040f2a3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManagerbis
-  flowManager: {fileID: 0}
-  placeWallAction:
-    m_Name: Place Wall
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: a92a087c-c1b5-415b-91f3-8492114bf498
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 8647ddde-6638-45f0-a705-84df5058b050
-      m_Path: <Mouse>/leftButton
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Place Wall
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  placeTargetAction:
-    m_Name: Place Target
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 81a79c9d-24cd-4766-bb62-6d1280c7208c
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 536a1fe1-88f4-423f-968a-ad907d8b345b
-      m_Path: <Mouse>/rightButton
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Place Target
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
+  tileMap: {fileID: 170968112}
+  mapGenerator: {fileID: 0}
+  baseLocation: {x: 0, y: 0}
+  enemySpawnerLocation: []
+  defaultMapGeneration: 0
 --- !u!114 &1367138429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,8 +518,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 798635d97ed6c884181a2d2e6033dd98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManagerbis
-  enemyPrefab: {fileID: 0}
-  flowField: {fileID: 0}
+  enemyPrefab: {fileID: 949797388}
+  flowField: {fileID: 1367138430}
   spawnMelee:
     m_Name: Spawn Melee
     m_Type: 0

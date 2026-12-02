@@ -1,11 +1,13 @@
-using System.Threading.Tasks;
 using System.Collections;
-using NUnit.Framework;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
+    private List<EnemyCore> activeEnemies = new List<EnemyCore>();
+    [SerializeField] private FlowManager flowManager;
     [SerializeField] private TilesManager tilesManager;
     [SerializeField] private EnemyFactory enemyFactory;
     [SerializeField] private EnemiesCommunicant enemiesCommunicant;
@@ -17,12 +19,12 @@ public class EnemyManager : MonoBehaviour
         if (enemyFactory == null)
         {
             enemyFactory = GetComponent<EnemyFactory>();
-            Assert.IsNotNull(enemyFactory);
+            //Assert.IsNotNull(enemyFactory);
         }
 
         if (tilesManager != null)
         {
-            baseGoal = tilesManager.getPositionBase();
+            baseGoal = tilesManager.GetPositionBase();
             StartCoroutine(spawner());
         }
         else
@@ -30,26 +32,50 @@ public class EnemyManager : MonoBehaviour
             Debug.LogError("TilesManager is not assigned in EnemyManager.");
         }
 
-        
+        SpawnEnemy();
+    }
+
+    private void FixedUpdate()
+    {
+        foreach (var enemy in activeEnemies)
+        {
+            if (enemy != null && enemy.alive)
+            {
+                Vector3 moveDir = flowManager.GetMoveDirection(enemy.transform.position, enemy.type);
+                //Debug.Log("Enemy Position: " + enemy.transform.position + ", Move Direction: " + moveDir);
+                //Debug.Log(tilesManager.getPositionBase());
+                //Debug.Log("Movedir" + moveDir);
+                enemy.Move(moveDir);
+            }
+        }
     }
 
     int spawnerInd = 0;
     int nmbSpawner = 1;
     public void SpawnEnemy()
     {
-        baseGoal = tilesManager.getPositionBase();
+        baseGoal = tilesManager.GetPositionBase();
         EnemyCore newEnemy = enemyFactory.GetOne();
-        newEnemy.Activate(tilesManager.getPositionSpawner(spawnerInd));
-        newEnemy.GoTo(baseGoal);
+        newEnemy.Activate(tilesManager.GetPositionSpawner(spawnerInd));
+        //newEnemy.GoTo(baseGoal);
+
+        newEnemy.baseLocation = baseGoal;
+        //newEnemy.type = EnemyType.Flying;
+        activeEnemies.Add(newEnemy);
+
         newEnemy.OnDeath += enemiesCommunicant.getPlayerMoneyAdding();
         newEnemy.baseLocation = baseGoal;
 
         spawnerInd += 1;
         if (spawnerInd >= nmbSpawner)
         {
-            nmbSpawner = tilesManager.getNmbSpawner();
-            spawnerInd %= nmbSpawner;
+            nmbSpawner = tilesManager.GetNmbSpawner();
+            if (nmbSpawner != 0)
+                spawnerInd %= nmbSpawner;
+            else
+                spawnerInd = 0;
         }
+
     }
 
 
