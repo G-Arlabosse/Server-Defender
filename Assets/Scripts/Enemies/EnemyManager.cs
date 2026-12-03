@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -20,12 +19,14 @@ public class EnemyManager : MonoBehaviour
         if (enemyFactory == null)
         {
             enemyFactory = GetComponent<EnemyFactory>();
-            Assert.IsNotNull(enemyFactory);
+            //Assert.IsNotNull(enemyFactory);
         }
 
         if (tilesManager != null)
         {
+
             baseGoal = tilesManager.getPositionBase();
+
         }
         else
         {
@@ -54,9 +55,9 @@ public class EnemyManager : MonoBehaviour
     int nmbSpawner = 1;
     public void SpawnEnemy()
     {
-        baseGoal = tilesManager.getPositionBase();
+        baseGoal = tilesManager.GetPositionBase();
         EnemyCore newEnemy = enemyFactory.GetOne();
-        newEnemy.Activate(tilesManager.getPositionSpawner(spawnerInd));
+        newEnemy.Activate(tilesManager.GetPositionSpawner(spawnerInd));
         //newEnemy.GoTo(baseGoal);
 
         newEnemy.baseLocation = baseGoal;
@@ -70,8 +71,11 @@ public class EnemyManager : MonoBehaviour
         spawnerInd += 1;
         if (spawnerInd >= nmbSpawner)
         {
-            nmbSpawner = tilesManager.getNmbSpawner();
-            spawnerInd %= nmbSpawner;
+            nmbSpawner = tilesManager.GetNmbSpawner();
+            if (nmbSpawner != 0)
+                spawnerInd %= nmbSpawner;
+            else
+                spawnerInd = 0;
         }
 
     }

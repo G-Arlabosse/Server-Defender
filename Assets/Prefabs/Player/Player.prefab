@@ -50,7 +50,7 @@ MonoBehaviour:
   cam: {fileID: 8582233958412332301}
   pivot: {fileID: 2509607075816508122}
   tileHighlight: {fileID: 5875161381784870979}
-  INITIAL_CAMERA_POSITION: {x: 7, y: 7}
+  INITIAL_CAMERA_POSITION: {x: 25, y: 25}
   INITIAL_CAMERA_HEIGHT: 8
 --- !u!114 &3604144860215274126
 MonoBehaviour:
@@ -147,6 +147,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCommunicant
   playerCore: {fileID: 863992292360567195}
   mapCommunicant: {fileID: 0}
+  enemiesCommunicant: {fileID: 0}
 --- !u!114 &8996244783547639190
 MonoBehaviour:
   m_ObjectHideFlags: 0

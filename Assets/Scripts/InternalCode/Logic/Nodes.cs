@@ -1,9 +1,6 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Globalization;
-using Unity.Mathematics;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 // Entry point: no exec input, the runner starts from its .next
@@ -49,7 +46,7 @@ public abstract class ValueNode : Node
     public override string[] ExecOutputs => Array.Empty<string>();
 }
 
-public class StatModNode : ValueNode
+public abstract class StatModNode : ValueNode
 {
     public override string Category => "Stats";
 

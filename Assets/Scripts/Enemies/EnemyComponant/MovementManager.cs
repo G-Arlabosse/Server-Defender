@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -105,13 +104,13 @@ public class MovementManager : MonoBehaviour
         if (rigidBody == null)
         {
             rigidBody = GetComponent<Rigidbody>();
-            Assert.IsNotNull(rigidBody);
+            //Assert.IsNotNull(rigidBody);
         }
 
         if (enemyCorp == null)
         {
             enemyCorp = GetComponent<EnemyCore>();
-            Assert.IsNotNull(enemyCorp);
+            //Assert.IsNotNull(enemyCorp);
         }
     }
 

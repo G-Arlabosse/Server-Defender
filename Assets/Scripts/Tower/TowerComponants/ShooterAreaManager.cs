@@ -1,5 +1,3 @@
-using NUnit.Framework;
-using System.Collections.Generic;
 using UnityEngine;
 using Unity.Collections;
 
@@ -26,7 +24,7 @@ public class ShooterAreaManager : MonoBehaviour
         {
             towerCore = GetComponent<TowerCore>();
 
-            Assert.IsNotNull(towerCore);
+            //Assert.IsNotNull(towerCore);
         }
 
     }

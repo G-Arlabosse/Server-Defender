@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
 
 public delegate void EventHandle(int data);
@@ -50,7 +47,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
         {
             attackManager = GetComponent<AttackManager>();
 
-            Assert.IsNotNull(attackManager);
+            //Assert.IsNotNull(attackManager);
         }
 
         if (visualManager == null)
@@ -115,21 +112,26 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     //Silly Silly Mounir. A RETIRER APRES QUE CA MARCHE !!!
     public void Move(Vector3 direction)
     {
+        //on va voir plus tard pour un mvt cool
         Vector3 velocity = Vector3.zero;
         //TODO : A changer pour faire un truc plus clean avec maxForce
-        const float speed = 50f;      
-        const float maxForce = 10f;  
+        const float speed = 3f;      
+        //const float maxForce = 10f;  
 
         direction.y = 0f;
 
         if (direction.sqrMagnitude > 0.0001f)
         {
+            
             Vector3 desiredVelocity = direction.normalized * speed;
+            /*
             Vector3 steering = desiredVelocity - velocity;
             steering = Vector3.ClampMagnitude(steering, maxForce);
 
             velocity += steering;
-            velocity = Vector3.ClampMagnitude(velocity, speed);
+            */
+    
+            velocity = desiredVelocity;
             velocity.y = 0f;
 
             transform.position += velocity * Time.fixedDeltaTime;

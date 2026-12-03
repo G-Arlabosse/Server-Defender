@@ -42,7 +42,6 @@ public class PlayerCore : MonoBehaviour
             return;
         }
 
-        print(money);
         if (money < towerCost) 
             return;
 

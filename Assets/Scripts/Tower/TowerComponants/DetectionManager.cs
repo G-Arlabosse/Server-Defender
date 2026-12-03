@@ -1,5 +1,3 @@
-using System;
-using NUnit.Framework;
 using UnityEngine;
 
 public class DetectionManager : MonoBehaviour
@@ -13,7 +11,7 @@ public class DetectionManager : MonoBehaviour
         {
             towerCore = GetComponent<TowerCore>();
 
-            Assert.IsNotNull(towerCore);
+            //Assert.IsNotNull(towerCore);
         }
     }
 
