@@ -10,7 +10,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject
     public float hp = 5;
     private int money = 1;
 
-    public EnemyType type = EnemyType.Flying;
+    public EnemyType type = EnemyType.Melee;
 
     private Vector3 velocity;
 
