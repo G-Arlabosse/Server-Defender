@@ -1,5 +1,7 @@
 using UnityEngine;
 
+public enum TowerType {WALL, SHOT, STOMP}
+
 public class TowerManager : MonoBehaviour
 {
     

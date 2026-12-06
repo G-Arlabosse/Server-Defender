@@ -1,6 +1,9 @@
 using System;
+using System.ComponentModel;
 using UnityEngine;
+using System.Collections;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
 
 public class PlayerUIManager : MonoBehaviour
 {
@@ -8,6 +11,8 @@ public class PlayerUIManager : MonoBehaviour
 
     private Label moneyValue;
     private Label lifeValue;
+
+    private VisualElement TowerContainer;
 
     static public PlayerUIManager instance;
 
@@ -26,6 +31,11 @@ public class PlayerUIManager : MonoBehaviour
         moneyValue = (Label) playerDocument.rootVisualElement.Q("MoneyValue");
         lifeValue = (Label) playerDocument.rootVisualElement.Q("LifeValue");
 
+        TowerContainer = playerDocument.rootVisualElement.Q("ButtonContainer");
+        TowerContainer.visible = false;
+
+        ShowTowerButton( new Dictionary<TowerType, int>{{TowerType.WALL, 4}, {TowerType.SHOT, 2}});
+
     }
 
     
@@ -35,4 +45,23 @@ public class PlayerUIManager : MonoBehaviour
 
     public void ChangeLifeValue(int newValue)
     { lifeValue.text = newValue.ToString(); }
+
+
+    public void ShowTowerButton(Dictionary<TowerType, int> towerList)
+    {
+        TowerContainer.Clear();
+
+        foreach(TowerType type in towerList.Keys)
+        {
+            var button = new Button();
+            button.RegisterCallback<ClickEvent>(evt => ReturnType(type));
+            button.text = type.ToString() + " - " + towerList[type];
+            TowerContainer.Add(button);
+        }
+
+        TowerContainer.visible = true;
+    }
+
+
+    private void ReturnType(TowerType towerType) { print(towerType); }
 }

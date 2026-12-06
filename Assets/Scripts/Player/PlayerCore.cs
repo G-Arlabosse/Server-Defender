@@ -28,24 +28,28 @@ public class PlayerCore : MonoBehaviour
     }
 
 
-    public void CreateTower()
+    private Vector3 selectedPosition = Vector3.zero;
+    public bool clickOnTile(Vector3 position)
     {
         if (GraphEditorUI.Instance != null &&
-            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return;
+            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return false;
+        
+
+        return true;
+    }
+
+    public void CreateTower(TowerType type)
+    {
+        if (selectedPosition == Vector3.zero)
+            return;
+        
         int towerCost = 5; 
 
-        Vector3 position = cameraManager.GetPositionFromMouse();
-
-        if (position == Vector3.zero) 
-        {
-            Debug.LogWarning("Invalid tower position.");
-            return;
-        }
 
         if (money < towerCost) 
             return;
 
-        bool success = playerCommunicant.CreateTower(position);
+        bool success = playerCommunicant.CreateTower(selectedPosition);
 
         if (success)
         {
