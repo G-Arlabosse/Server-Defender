@@ -84,7 +84,7 @@ public class EnemyManager : MonoBehaviour
 
         while(true)
         {
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.2f);
             SpawnEnemy();
         }
         
