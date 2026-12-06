@@ -16,8 +16,13 @@ public class PlayerController : MonoBehaviour
     }
 
     
-    private void OnAddTower()
+    private void OnSelect()
     {
         playerCore.WantToCreate();
+    }
+
+    private void OnDeselect()
+    {
+        playerCore.DontWantToCreate();
     }
 }
