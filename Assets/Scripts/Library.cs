@@ -71,7 +71,9 @@ public class Library<T, TEnum> : MonoBehaviour where T : MonoBehaviour where TEn
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        CheckList();
         UpdateDict();
+        UpdateList();
     }
 
     private void OnValidate()

@@ -73,11 +73,13 @@ public class PlayerCore : MonoBehaviour
     }
 
 
-    private EventHandle OnCreation;
     public void WantToCreate()
     {
-        if (!cameraManager.unlock)
+        if (!cameraManager.unlock && cameraManager.MouseInOnRightEdge())
+        {
+            
             return;
+        }
     
         Vector3 position = cameraManager.GetPositionFromMouse();
 
@@ -87,10 +89,22 @@ public class PlayerCore : MonoBehaviour
 
         if (playerCommunicant.checkTile(position))
         {
+            cameraManager.MoveHighlight();
             cameraManager.unlock = false;
 
             PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, -1}, {TowerType.SHOT, 4}}, this);
         }
+        else
+        {
+            cameraManager.unlock = true;
+            PlayerUIManager.instance.HideTowerButton();
+        }
  
+    }
+
+    public void DontWantToCreate()
+    {
+        cameraManager.unlock = true;
+        PlayerUIManager.instance.HideTowerButton();
     }
 }

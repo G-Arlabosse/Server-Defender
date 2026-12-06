@@ -37,7 +37,7 @@ public class MapManager : MonoBehaviour
 
         if (positionSaved == Vector3.zero) return false;
 
-        if (!tilesManager.CanPlaceTower(positionSaved)) return false;
+        if (!tilesManager.CanPlaceTowerAndPlace(positionSaved)) return false;
 
 
         towerManager.CreateTower(positionSaved, type);

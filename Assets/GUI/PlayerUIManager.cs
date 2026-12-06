@@ -62,6 +62,11 @@ public class PlayerUIManager : MonoBehaviour
         TowerContainer.visible = true;
     }
 
+    public void HideTowerButton()
+    {
+        TowerContainer.visible = false;
+    }
+
 
     private void ReturnType(TowerType towerType) 
     { 

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
 {
-    [SerializeField] private SphereCollider detectionCollider;
+    [SerializeField] private CapsuleCollider detectionCollider;
     [SerializeField] private DetectionManager detectionManager;
 
     /// <summary>
