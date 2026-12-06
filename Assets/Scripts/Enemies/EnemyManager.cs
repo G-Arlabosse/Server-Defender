@@ -99,6 +99,7 @@ public class EnemyManager : MonoBehaviour
             {
                 yield return new WaitForSeconds(enemy_delay);
                 SpawnEnemy();
+                enemy_cnt++;
             }
         }
         

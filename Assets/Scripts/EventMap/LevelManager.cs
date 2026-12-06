@@ -36,16 +36,43 @@ public class LevelManager : MonoBehaviour
     private float currentLevelDuration;
     private int currentLevelEnemies;
     private int enemiesKilled = 0;
+    private float timePassed = 0f;
+    private bool inLevel = false;
 
     private List<Wave> currentWaves;
     private void Start()
     {
         eventMap.GenerateEventMap();
         currentEvent = eventMap.GetCurrentEvent();
+        if (currentEvent.GetType() == typeof(BattleEvent))
+        {
+            SetLevel((BattleEvent)currentEvent);
+        }
+    }
+
+    private void Update()
+    {
+        if (inLevel)
+        {
+            if (enemiesKilled >= currentLevelEnemies || timePassed >= currentLevelDuration)
+            {
+                inLevel = false;
+            }
+            else
+            {
+                timePassed += Time.deltaTime;
+
+            }
+        }
+        else
+        {
+            Debug.Log(eventMap.GetNextNodes());
+        }
     }
 
     private void SetLevel(BattleEvent battleEvent) 
     {
+        Debug.Log("set level");
         currentLevelDuration = battleEvent.TotalDuration();
         currentLevelEnemies = battleEvent.TotalEnemies();
         currentWaves = battleEvent.level.waves;
@@ -61,7 +88,11 @@ public class LevelManager : MonoBehaviour
             }
         }
         enemiesKilled = 0;
+        StartCoroutine(PlayLevel(currentWaves));
+        inLevel = true;
     }
+
+    
 
     private IEnumerator PlayLevel(List<Wave> currentWaves)
     {
@@ -69,6 +100,8 @@ public class LevelManager : MonoBehaviour
         {
             if(wave.waves.Count == 0)
             {
+                Debug.Log("nouvelle vague");
+                Debug.Log("durée : " + wave.duration);
                 enemyManager.SetSpawningRoutine(wave.nbEnemies, wave.duration);
                 yield return new WaitForSeconds(wave.duration);
             } else
@@ -76,6 +109,7 @@ public class LevelManager : MonoBehaviour
                 StartCoroutine(PlayLevel(wave.waves));
             }
         }
+        Debug.Log("end current waves");
     }
 
     public EventHandle OnEnemyKilled()
