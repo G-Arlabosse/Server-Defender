@@ -28,7 +28,7 @@ public class ShooterManager : MonoBehaviour
     /// </summary>
     private float reloadTime = 0;
 
-    private Factory<Projectile> projectileFactory;
+    private Factory<Projectile, ProjectileType> projectileFactory;
 
     private void Start()
     {
@@ -40,7 +40,7 @@ public class ShooterManager : MonoBehaviour
         }
 
         //Assert.IsNotNull(projectile);
-        projectileFactory = Factory<Projectile>.instance;
+        projectileFactory = Factory<Projectile, ProjectileType>.instance;
 
         if (head == null)
             shootFrom = transform.position;
@@ -55,7 +55,7 @@ public class ShooterManager : MonoBehaviour
     private void Shoot(EnemyCore target)
     {
         reloadTime = fireRate;
-        Projectile new_proj = projectileFactory.GetOne();
+        Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
         new_proj.Activate(target, shootFrom);
     }
 

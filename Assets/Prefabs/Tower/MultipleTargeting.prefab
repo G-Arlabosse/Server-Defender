@@ -53,7 +53,8 @@ PrefabInstance:
       value: MultipleTargeting
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4703209182362425626, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4963770512448261041, guid: 0ab36275084653341a4116d0337e50b0, type: 3}

@@ -1,6 +1,9 @@
 using System;
+using System.ComponentModel;
 using UnityEngine;
+using System.Collections;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
 
 public class PlayerUIManager : MonoBehaviour
 {
@@ -9,7 +12,11 @@ public class PlayerUIManager : MonoBehaviour
     private Label moneyValue;
     private Label lifeValue;
 
+    private VisualElement TowerContainer;
+
     static public PlayerUIManager instance;
+
+    private PlayerCore player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,6 +33,8 @@ public class PlayerUIManager : MonoBehaviour
         moneyValue = (Label) playerDocument.rootVisualElement.Q("MoneyValue");
         lifeValue = (Label) playerDocument.rootVisualElement.Q("LifeValue");
 
+        TowerContainer = playerDocument.rootVisualElement.Q("ButtonContainer");
+        TowerContainer.visible = false;
     }
 
     
@@ -35,4 +44,28 @@ public class PlayerUIManager : MonoBehaviour
 
     public void ChangeLifeValue(int newValue)
     { lifeValue.text = newValue.ToString(); }
+
+
+    public void ShowTowerButton(Dictionary<TowerType, int> towerList, PlayerCore player)
+    {
+        TowerContainer.Clear();
+        this.player = player;
+
+        foreach(TowerType type in towerList.Keys)
+        {
+            var button = new Button();
+            button.RegisterCallback<ClickEvent>(evt => ReturnType(type));
+            button.text = type.ToString() + " - " + towerList[type];
+            TowerContainer.Add(button);
+        }
+
+        TowerContainer.visible = true;
+    }
+
+
+    private void ReturnType(TowerType towerType) 
+    { 
+        TowerContainer.visible = false;
+        player?.CreateTower(towerType); 
+    }
 }

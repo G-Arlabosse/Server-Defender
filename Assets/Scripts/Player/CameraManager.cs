@@ -8,15 +8,23 @@ public class CameraManager : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private GameObject pivot;
     [SerializeField] private GameObject tileHighlight;
+    [HideInInspector] public bool unlock = true;
 
     [SerializeField] private Vector2 INITIAL_CAMERA_POSITION = new Vector2(7,7);
     [SerializeField] private float INITIAL_CAMERA_HEIGHT = 4.0f;
 
     private Vector2 screenSize;
     private Vector2 cameraMovement = Vector2.zero;
+    private float cameraZoom = 0f;
     private float cameraRotation = 0f;
+    [Space(20)]
+    [Header("Speed Parameter")]
+    [SerializeField]
     private float cameraSpeed = 20.0f;
+    [SerializeField]
     private float cameraRotationSpeed = 50.0f;
+    [SerializeField]
+    private float cameraZoomSpeed = 32.0f;
     
     private int tilesLayerMask;
 
@@ -75,8 +83,12 @@ public class CameraManager : MonoBehaviour
             pivotRotation.x = Mathf.Clamp(pivotRotation.x - cameraRotation * Time.deltaTime * cameraRotationSpeed, 25f, 90f);
             pivot.transform.rotation = Quaternion.Euler(pivotRotation);
         }
+        if (cameraZoom != 0f)
+        {
+            
+        }
 
-        Vector2 mousePos = Input.mousePosition;
+        //Vector2 mousePos = Input.mousePosition;
         
         //Size of the screen in world units
         
@@ -100,7 +112,7 @@ public class CameraManager : MonoBehaviour
         //}
 
         // update the position of the tile highlight to match the mouse position
-        if (tileHighlight != null)
+        if (tileHighlight != null && unlock)
         {
             Vector3 mouseWorldPos = GetPositionFromMouse();
 
@@ -132,6 +144,18 @@ public class CameraManager : MonoBehaviour
         
         float rotation = value.Get<float>();
         cameraRotation = rotation;
+    }
+
+    private void OnZoom(InputValue value)
+    {
+        if (value == null)
+        {
+            cameraZoom = 0;
+            return;
+        }
+        
+        float zoom = value.Get<float>();
+        cameraZoom = zoom;
     }
 
 }

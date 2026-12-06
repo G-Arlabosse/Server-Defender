@@ -1,10 +1,12 @@
 using UnityEngine;
 
-public delegate void EventHandle(int data);
 
+public delegate void EventHandle(int data);
 public enum EnemyType { Melee, Flying, Ranged }
-public class EnemyCore : MonoBehaviour, IFactoryObject
+public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
 {
+    
+
     [SerializeField] 
     private float hpMax = 5;
     public float hp = 5;

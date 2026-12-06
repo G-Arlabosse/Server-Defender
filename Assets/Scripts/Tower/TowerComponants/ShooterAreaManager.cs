@@ -16,7 +16,7 @@ public class ShooterAreaManager : MonoBehaviour
     /// </summary>
     private float reloadTime = 0;
 
-    private Factory<Projectile> projectileFactory;
+    private Factory<Projectile, ProjectileType> projectileFactory;
 
     private void Start()
     {

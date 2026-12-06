@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Tilemaps;
@@ -8,6 +11,8 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private PlayerCommunicant playerCommunicant;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CameraManager cameraManager;
+
+    
 
     private int money = 100;
 
@@ -28,34 +33,37 @@ public class PlayerCore : MonoBehaviour
     }
 
 
-    public void CreateTower()
+    private Vector3 selectedPosition = Vector3.zero;
+    public bool clickOnTile(Vector3 position)
     {
         if (GraphEditorUI.Instance != null &&
-            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return;
-        int towerCost = 5; 
+            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return false;
+        
 
-        Vector3 position = cameraManager.GetPositionFromMouse();
+        return true;
+    }
 
-        if (position == Vector3.zero) 
-        {
-            Debug.LogWarning("Invalid tower position.");
-            return;
-        }
+    public bool CreateTower(TowerType type)
+    {
+        //TODO à changer pour récupérer le coup de la tour
+        int towerCost = 5;
 
-        if (money < towerCost) 
-            return;
-
-        bool success = playerCommunicant.CreateTower(position);
-
+        // Check si on peut payer la tour
+        //TODO Mettre l'option pour les tours grisées si on peut pas les acheter
+        bool success = towerCost < money && playerCommunicant.CreateTower(type);;
+        
         if (success)
         {
-            
             money -= towerCost;
             if (PlayerUIManager.instance != null)
                 PlayerUIManager.instance.ChangeMoneyValue(money);
         }
 
+        cameraManager.unlock = true;
+        return success;
     }
+
+    
 
     public void AddMoney(int adding)
     {
@@ -65,4 +73,24 @@ public class PlayerCore : MonoBehaviour
     }
 
 
+    private EventHandle OnCreation;
+    public void WantToCreate()
+    {
+        if (!cameraManager.unlock)
+            return;
+    
+        Vector3 position = cameraManager.GetPositionFromMouse();
+
+        if (position == Vector3.zero)
+            return;
+
+
+        if (playerCommunicant.checkTile(position))
+        {
+            cameraManager.unlock = false;
+
+            PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, -1}, {TowerType.SHOT, 4}}, this);
+        }
+ 
+    }
 }
