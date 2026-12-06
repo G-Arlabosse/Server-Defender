@@ -98,6 +98,7 @@ public class StatsNode : Node
     {
         if (statsToUpdate)
         {
+            Debug.Log($"Modifier running on '{c.target.name}'", c.target);
             UpdateStats(c);
             statsToUpdate = false;
         }

@@ -32,7 +32,13 @@ public class TowerManager : MonoBehaviour
 
         TowerCore tower = towerFactory.GetOne();
         tower.Activate(position);
-        
+        BlueprintGraph bg = tower.gameObject.GetComponent<BlueprintGraph>();
+        if (bg != null)
+        {
+            string saveId = "Tower_" + position.x + "_" + position.y + "_" + position.z;
+            bg.SetSaveID(saveId);
+        }
+
         return tower;
     }
 
