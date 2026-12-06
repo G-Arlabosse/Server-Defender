@@ -29,10 +29,10 @@ public class TowerManager : MonoBehaviour
         }
     }
 
-    public TowerCore CreateTower(Vector3 position)
+    public TowerCore CreateTower(Vector3 position, TowerType type)
     {
 
-        TowerCore tower = towerFactory.GetOne();
+        TowerCore tower = towerFactory.GetOne(type);
         tower.Activate(position);
         
         return tower;

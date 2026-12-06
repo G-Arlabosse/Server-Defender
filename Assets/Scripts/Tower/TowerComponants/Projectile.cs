@@ -1,6 +1,8 @@
 using UnityEngine;
 
-public class Projectile : MonoBehaviour, IFactoryObject
+public enum ProjectileType {DEFAULT}
+
+public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
 {
     private float speed = 24;
     private float damage = 1;

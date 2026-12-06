@@ -50,7 +50,7 @@ public class PlayerCore : MonoBehaviour
 
         // Check si on peut payer la tour
         //TODO Mettre l'option pour les tours grisées si on peut pas les acheter
-        bool success = towerCost < money && playerCommunicant.CreateTower(TowerType.WALL);;
+        bool success = towerCost < money && playerCommunicant.CreateTower(type);;
         
         if (success)
         {

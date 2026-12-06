@@ -40,7 +40,7 @@ public class MapManager : MonoBehaviour
         if (!tilesManager.CanPlaceTower(positionSaved)) return false;
 
 
-        towerManager.CreateTower(positionSaved);
+        towerManager.CreateTower(positionSaved, type);
 
         return true;
     }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class TowerCore : MonoBehaviour, IFactoryObject
+public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
 {
     [SerializeField] private CapsuleCollider detectionCollider;
     [SerializeField] private DetectionManager detectionManager;
