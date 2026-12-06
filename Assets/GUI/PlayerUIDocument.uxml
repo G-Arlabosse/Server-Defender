@@ -11,5 +11,32 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="ButtonContainer" enabled="true" style="flex-grow: 1; width: 10%; top: 5%; right: 5%; position: absolute; min-height: 90%; background-color: rgba(255, 255, 255, 0.557);"/>
+        <ui:VisualElement name="CameraButtonContainer" enabled="false" style="flex-grow: 1; position: absolute; bottom: 4%; left: 2.5%; min-width: 162px; min-height: 162px; visibility: visible; display: none;">
+            <ui:VisualElement name="Row1" style="width: 162px; height: 52px; flex-direction: row;">
+                <ui:Button text="+" name="Plus" style="width: 52px;"/>
+                <ui:Button text="" name="Up" style="width: 52px;">
+                    <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-2236324273849735119&amp;guid=aaa2fce9d193c65448ba2231c7073374&amp;type=3#arrow-up"/>
+                </ui:Button>
+                <ui:Button text="-" name="minus" style="width: 52px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="Row2" style="width: 162px; height: 52px; flex-direction: row;">
+                <ui:Button text="" name="Left" style="width: 52px;">
+                    <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=5923138177525885446&amp;guid=aaa2fce9d193c65448ba2231c7073374&amp;type=3#arrow-left"/>
+                </ui:Button>
+                <ui:Button text="" name="Center" style="width: 52px;">
+                    <ui:Image source="project://database/Resources/unity_builtin_extra?fileID=10912&amp;guid=0000000000000000f000000000000000&amp;type=0#Knob"/>
+                </ui:Button>
+                <ui:Button text="" name="Right" style="width: 52px;">
+                    <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-4521532143779581420&amp;guid=aaa2fce9d193c65448ba2231c7073374&amp;type=3#arrow-right"/>
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="Row3" style="width: 162px; height: 52px; flex-direction: row;">
+                <ui:Button text="" name="Forward" style="width: 52px;"/>
+                <ui:Button text="" name="Down" style="width: 52px;">
+                    <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=4154780841294389669&amp;guid=aaa2fce9d193c65448ba2231c7073374&amp;type=3#arrow-down"/>
+                </ui:Button>
+                <ui:Button text="" style="width: 52px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

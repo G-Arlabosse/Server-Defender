@@ -16,6 +16,8 @@ public class PlayerUIManager : MonoBehaviour
 
     static public PlayerUIManager instance;
 
+    private PlayerCore player;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,9 +35,6 @@ public class PlayerUIManager : MonoBehaviour
 
         TowerContainer = playerDocument.rootVisualElement.Q("ButtonContainer");
         TowerContainer.visible = false;
-
-        ShowTowerButton( new Dictionary<TowerType, int>{{TowerType.WALL, 4}, {TowerType.SHOT, 2}});
-
     }
 
     
@@ -47,9 +46,10 @@ public class PlayerUIManager : MonoBehaviour
     { lifeValue.text = newValue.ToString(); }
 
 
-    public void ShowTowerButton(Dictionary<TowerType, int> towerList)
+    public void ShowTowerButton(Dictionary<TowerType, int> towerList, PlayerCore player)
     {
         TowerContainer.Clear();
+        this.player = player;
 
         foreach(TowerType type in towerList.Keys)
         {
@@ -63,5 +63,9 @@ public class PlayerUIManager : MonoBehaviour
     }
 
 
-    private void ReturnType(TowerType towerType) { print(towerType); }
+    private void ReturnType(TowerType towerType) 
+    { 
+        TowerContainer.visible = false;
+        player?.CreateTower(towerType); 
+    }
 }

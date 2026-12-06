@@ -7,6 +7,8 @@ public class MapManager : MonoBehaviour
     [SerializeField] private TilesManager tilesManager;
     [SerializeField] private TowerManager towerManager;
 
+    private Vector3 positionSaved = Vector3.zero;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,19 +29,35 @@ public class MapManager : MonoBehaviour
 
     }
 
-    public bool CreateTower(Vector3 position)
+    public bool CreateTower(TowerType type)
     {
 
         // Can't create a tower if the TilesManager doesn't exist
         if (tilesManager == null) return false;
 
-        if (!tilesManager.CanPlaceTower(position)) return false;
+        if (positionSaved == Vector3.zero) return false;
 
-        Vector3 towerPosition = TilesManager.GetCenterPosition(position);
+        if (!tilesManager.CanPlaceTower(positionSaved)) return false;
 
-        towerManager.CreateTower(towerPosition);
+
+        towerManager.CreateTower(positionSaved);
 
         return true;
+    }
+
+    public bool checkTile(Vector3 position)
+    {
+        if (tilesManager == null) return false;
+
+        if (tilesManager.CanPlaceTower(position))
+        {
+            positionSaved = TilesManager.GetCenterPosition(position);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
 }

@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Tilemaps;
@@ -8,6 +11,8 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private PlayerCommunicant playerCommunicant;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CameraManager cameraManager;
+
+    
 
     private int money = 100;
 
@@ -38,28 +43,27 @@ public class PlayerCore : MonoBehaviour
         return true;
     }
 
-    public void CreateTower(TowerType type)
+    public bool CreateTower(TowerType type)
     {
-        if (selectedPosition == Vector3.zero)
-            return;
+        //TODO à changer pour récupérer le coup de la tour
+        int towerCost = 5;
+
+        // Check si on peut payer la tour
+        //TODO Mettre l'option pour les tours grisées si on peut pas les acheter
+        bool success = towerCost < money && playerCommunicant.CreateTower(TowerType.WALL);;
         
-        int towerCost = 5; 
-
-
-        if (money < towerCost) 
-            return;
-
-        bool success = playerCommunicant.CreateTower(selectedPosition);
-
         if (success)
         {
-            
             money -= towerCost;
             if (PlayerUIManager.instance != null)
                 PlayerUIManager.instance.ChangeMoneyValue(money);
         }
 
+        cameraManager.unlock = true;
+        return success;
     }
+
+    
 
     public void AddMoney(int adding)
     {
@@ -69,4 +73,24 @@ public class PlayerCore : MonoBehaviour
     }
 
 
+    private EventHandle OnCreation;
+    public void WantToCreate()
+    {
+        if (!cameraManager.unlock)
+            return;
+    
+        Vector3 position = cameraManager.GetPositionFromMouse();
+
+        if (position == Vector3.zero)
+            return;
+
+
+        if (playerCommunicant.checkTile(position))
+        {
+            cameraManager.unlock = false;
+
+            PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, -1}, {TowerType.SHOT, 4}}, this);
+        }
+ 
+    }
 }

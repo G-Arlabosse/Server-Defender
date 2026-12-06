@@ -17,6 +17,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnAddTower()
     {
-        playerCore.CreateTower(TowerType.SHOT);
+        playerCore.WantToCreate();
     }
 }

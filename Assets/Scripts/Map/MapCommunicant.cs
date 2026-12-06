@@ -10,14 +10,17 @@ public class MapCommunicant : MonoBehaviour
         if (mapManager == null)
         {
             mapManager = GetComponent<MapManager>();
-            Debug.Assert(mapManager != null, "MapManager component is missing from the GameObject.");
         }
     }
 
-    public bool CreateTower(Vector3 position)
+    public bool CreateTower(TowerType type)
     {
-
-        
-        return mapManager.CreateTower(position);
+        return mapManager.CreateTower(type);
     }
+
+    public bool CheckTile(Vector3 position)
+    {
+        return mapManager.checkTile(position);
+    }
+
 }
