@@ -500,9 +500,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: BlueprintEditor
       objectReference: {fileID: 0}
-    - target: {fileID: 7104570126875567926, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+    - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
+      propertyPath: width
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
+      propertyPath: height
+      value: 300
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

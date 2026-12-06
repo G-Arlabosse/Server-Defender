@@ -182,7 +182,8 @@ public class NodeView : VisualElement
         style.left = node.position.x;
         style.top = node.position.y;
         style.minWidth = 180;
-        style.backgroundColor = new Color(0.14f, 0.14f, 0.17f, 0.97f);
+
+        style.backgroundColor = node.blocked ? new Color(0.35f, 0.35f, 0.35f, 0.97f) : new Color(0.14f, 0.14f, 0.17f, 0.97f);
         UIUtil.Border(this, 1, new Color(0.35f, 0.35f, 0.40f), 6);
 
         // --- title bar (drag handle) ---
@@ -228,8 +229,8 @@ public class NodeView : VisualElement
             dataIns[kv.Key] = pv;
             row.Add(pv.element);
             row.Add(MakeLabel(kv.Key));
-            var field = UIUtil.MakeField(kv.Value);
-            if (field != null) { row.Add(field); fields[kv.Key] = field; }
+            //var field = UIUtil.MakeField(kv.Value);
+            //if (field != null) { row.Add(field); fields[kv.Key] = field; }
             left.Add(row);
         }
 
@@ -371,6 +372,8 @@ public class BlueprintView : VisualElement
         wireLayer.schedule.Execute(wireLayer.MarkDirtyRepaint).Every(16);   // simple: repaint constantly
         content.Add(wireLayer);
 
+        Zoom(0.75f, new Vector2(resolvedStyle.width * 0.5f, resolvedStyle.height * 0.5f));
+
         BuildToolbar();
 
         RegisterCallback<PointerDownEvent>(OnPointerDown);
@@ -491,6 +494,7 @@ public class BlueprintView : VisualElement
 
         if (e.button == 0)
         {
+            if (v.node.blocked) return;
             mode = Mode.DragNode;
             dragNode = v;
             grabOffset = content.WorldToLocal(e.position) - v.node.position;
@@ -564,14 +568,17 @@ public class BlueprintView : VisualElement
 
     void OnWheel(WheelEvent e)
     {
-        float newZoom = Mathf.Clamp(zoom * (e.delta.y > 0 ? 0.9f : 1.1f), 0.3f, 2f);
-        Vector2 local = content.WorldToLocal(e.mousePosition);   // point under the cursor, in content space
-        Vector2 screen = this.WorldToLocal(e.mousePosition);
+        Zoom((e.delta.y > 0 ? 0.9f : 1.1f), e.mousePosition);
+    }
 
+    void Zoom(float factor, Vector2 screenPos)
+    {
+        float newZoom = Mathf.Clamp(zoom * factor, 0.3f, 2f);
+        Vector2 local = content.WorldToLocal(screenPos);   // point under the cursor, in content space
+        Vector2 screen = this.WorldToLocal(screenPos);
         zoom = newZoom;
         content.transform.scale = new Vector3(zoom, zoom, 1);
         content.transform.position = screen - zoom * local;       // keep that point under the cursor
-        e.StopPropagation();
     }
 
     // Finds the pin under a panel-space point (with a little slack so it's easy to hit)

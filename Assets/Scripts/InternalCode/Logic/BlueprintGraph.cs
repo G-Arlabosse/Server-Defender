@@ -47,7 +47,7 @@ public class BlueprintGraph : MonoBehaviour
         startPos = transform.position;
         startRot = transform.rotation;
         nodes.Add(new TickEventNode { position = new Vector2(0, 0) });   // every new graph starts with an entry point
-        nodes.Add(new StatsNode { position = new Vector2(40, 80) });   // and a stats node for convenience
+        nodes.Add(new StatsNode { position = new Vector2(240, 0) });   // and a stats node for convenience
         // Link the tick node to the stats node so the graph doesn't just sit there doing nothing
         nodes[0].next = nodes[1];
     }
