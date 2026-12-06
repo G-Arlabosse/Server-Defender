@@ -83,6 +83,7 @@ public class GraphEditorUI : MonoBehaviour
         catcher = new VisualElement();
         catcher.StretchToParentSize();
         catcher.RegisterCallback<PointerDownEvent>(OnWorldClick);
+        catcher.pickingMode = PickingMode.Ignore;
         root.Add(catcher);
 
         // 2) Small top bar
