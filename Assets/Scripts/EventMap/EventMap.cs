@@ -30,6 +30,11 @@ public class EventMap : MonoBehaviour
 
     private List<MapEventNode> eventMap = new List<MapEventNode>();
 
+    private void OnValidate()
+    {
+        startEvent = new MapEventNode { eventType = startEventType, floor = 0, index = 0 };
+
+    }
     private void Awake()
     {
         startEvent = new MapEventNode { eventType = startEventType, floor = 0, index = 0 };
@@ -42,8 +47,8 @@ public class EventMap : MonoBehaviour
         RemoveParentlessNodes();
         AttributeEvent();
         CreateEvent();
-        Debug.Log(eventMap);
-        currentEventNode = eventMap.FirstOrDefault();
+        currentEventNode = eventMap.Where(p=>p.floor ==0).First();
+        
     }
 
     public Event GetCurrentEvent()
@@ -53,6 +58,13 @@ public class EventMap : MonoBehaviour
 
     public List<MapEventNode> GetNextNodes()
     {
+        Debug.Log(currentEventNode.childs.Count);
+        if (currentEventNode.childs.Count>0)
+            return currentEventNode.childs;
+        Debug.Log("generating new event map");
+        startEvent = currentEventNode;
+        eventMap = new List<MapEventNode>();
+        GenerateEventMap();
         return currentEventNode.childs;
     }
     
@@ -82,8 +94,7 @@ public class EventMap : MonoBehaviour
     private void ConnectNodes()
     {
         //each start will lead a path
-        int nbPaths = UnityEngine.Random.Range(minimumStartLevel, nbLevelsPerFloor);
-        Debug.Log(nbPaths);
+        int nbPaths = Random.Range(minimumStartLevel, nbLevelsPerFloor);
         List<int> starts = new List<int>();
         int security = 0;
         while (starts.Count < nbPaths && security < 10)
@@ -95,7 +106,7 @@ public class EventMap : MonoBehaviour
             }
             security++;
         }
-        Debug.Log(security);
+
 
         //path creation
         foreach(var start in starts)
@@ -104,7 +115,7 @@ public class EventMap : MonoBehaviour
             //start.parents.Add(startEvent);
             //startEvent.childs.Add(start);
 
-            MapEventNode currentNode = eventMap.Where(p=>p.floor == 1 && p.index == start).FirstOrDefault();
+            MapEventNode currentNode = eventMap.Where(p=>p.floor == 1 && p.index == start).First();
             startEvent.childs.Add(currentNode);
             currentNode.parents.Add(startEvent);
             for (int i = 1; i < floorsToGenerate; i++ )
@@ -112,7 +123,6 @@ public class EventMap : MonoBehaviour
                 List<MapEventNode> currentFloor = eventMap.Where(p => p.floor == i).OrderBy(p=>p.index).ToList();
                 int child = 0;
                 int j = currentNode.index;
-                Debug.Log(j);
                 int k = Random.Range(-1, 2);
                 child = Mathf.Clamp(j + k, 0, currentFloor.Count-1);
                 MapEventNode nextNode = eventMap.Where(p => p.floor == i + 1 && p.index == child).First();
@@ -129,7 +139,7 @@ public class EventMap : MonoBehaviour
     {
         foreach(var ev in eventMap.ToList())
         {
-            if (ev.parents.Count == 0)
+            if (ev.parents.Count == 0 && ev.floor > 0)
             {
                 eventMap.Remove(ev);
             }
@@ -142,7 +152,7 @@ public class EventMap : MonoBehaviour
         foreach(var ev in eventMap.ToList())
         {
             
-            ev.eventType = ev.floor == 0 ? MapEventType.BATTLE : (MapEventType)Random.Range(0, 1);
+            ev.eventType = ev.index == 0 ? MapEventType.HARD_BATTLE : (MapEventType)Random.Range(0, 1);
             
         }
     }

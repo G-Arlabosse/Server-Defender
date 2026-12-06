@@ -31,7 +31,7 @@ public static class EventGenerator
                 break;
             case DifficultyType.HARD:
                 battleEvent.nbSpawner = 3;
-                nbWaves = 3;
+                nbWaves = 2;
                 break;
                 
         }

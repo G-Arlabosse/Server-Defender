@@ -62,7 +62,7 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] private int startWidth = 20;
     [SerializeField] private int startHeigth = 20;
     [SerializeField] private int marginIncreaseFull = 15;
-    [SerializeField] private int marginIncreaseSmall = 5;
+    //[SerializeField] private int marginIncreaseSmall = 5;
     [SerializeField] private int minimumUncoverTreshold = 20;
 
     [SerializeField] private int distanceBetweenSpawn = 6;

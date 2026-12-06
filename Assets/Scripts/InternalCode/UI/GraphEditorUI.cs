@@ -291,7 +291,7 @@ public class GraphEditorUI : MonoBehaviour
 
     public void OnPointerDown(PointerDownEvent e, Mode newMode)
     {
-        print("Down");
+        //print("Down");
         if (e.button == 0)
         {
             grabOffset = panel.WorldToLocal(e.position);
@@ -306,7 +306,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnPointerMove(PointerMoveEvent e)
     {
-        print("Move");
+        //print("Move");
         if (currentMode == Mode.Dragging)
         {
             Vector3 newPos = e.position - grabOffset;
@@ -322,7 +322,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnPointerUp(PointerUpEvent e)
     {
-        print("Up");
+        //print("Up");
         currentMode = Mode.None;
     }
 }

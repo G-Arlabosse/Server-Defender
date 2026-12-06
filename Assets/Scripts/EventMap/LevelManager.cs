@@ -31,6 +31,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private EventMap eventMap;
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private EnemyManager enemyManager;
+    [SerializeField] private UIEventMap uiEventMap;
 
     private Event currentEvent;
     private float currentLevelDuration;
@@ -42,8 +43,10 @@ public class LevelManager : MonoBehaviour
     private List<Wave> currentWaves;
     private void Start()
     {
+        uiEventMap.DisableInterface();
         eventMap.GenerateEventMap();
         currentEvent = eventMap.GetCurrentEvent();
+        Debug.Log(currentEvent);
         if (currentEvent.GetType() == typeof(BattleEvent))
         {
             SetLevel((BattleEvent)currentEvent);
@@ -57,6 +60,7 @@ public class LevelManager : MonoBehaviour
             if (enemiesKilled >= currentLevelEnemies || timePassed >= currentLevelDuration)
             {
                 inLevel = false;
+                uiEventMap.GenerateEventMapInterface(eventMap.GetNextNodes());
             }
             else
             {
@@ -64,10 +68,26 @@ public class LevelManager : MonoBehaviour
 
             }
         }
-        else
+        
+    }
+
+    public void OnNextEventSelected(int i)
+    {
+        MapEventNode nextEvent = eventMap.GetNextNodes().ElementAt(i);
+        if (nextEvent != null)
         {
-            Debug.Log(eventMap.GetNextNodes());
+            eventMap.GoToNextLevel(nextEvent);
+            currentEvent = eventMap.GetCurrentEvent();
+            if (currentEvent.GetType() == typeof(BattleEvent))
+            {
+                SetLevel((BattleEvent)currentEvent);
+            }
+
         }
+        
+        uiEventMap.DisableInterface();
+        mapGenerator.IncreaseMap();
+
     }
 
     private void SetLevel(BattleEvent battleEvent) 
