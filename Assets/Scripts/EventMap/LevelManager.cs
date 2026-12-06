@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -62,11 +63,18 @@ public class LevelManager : MonoBehaviour
         enemiesKilled = 0;
     }
 
-    private void PlayLevel()
+    private IEnumerator PlayLevel(List<Wave> currentWaves)
     {
         foreach(var wave in currentWaves)
         {
-
+            if(wave.waves.Count == 0)
+            {
+                enemyManager.SetSpawningRoutine(wave.nbEnemies, wave.duration);
+                yield return new WaitForSeconds(wave.duration);
+            } else
+            {
+                StartCoroutine(PlayLevel(wave.waves));
+            }
         }
     }
 

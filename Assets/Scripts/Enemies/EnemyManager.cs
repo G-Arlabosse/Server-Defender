@@ -25,7 +25,7 @@ public class EnemyManager : MonoBehaviour
         if (tilesManager != null)
         {
 
-            baseGoal = tilesManager.getPositionBase();
+            baseGoal = tilesManager.GetPositionBase();
 
         }
         else
