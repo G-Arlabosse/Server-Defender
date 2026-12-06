@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 // Put this on any object that should have its own blueprint.
@@ -27,6 +28,13 @@ public class BlueprintGraph : MonoBehaviour
     [ContextMenu("Regenerate Save ID")]   // use this after duplicating an object
     void RegenerateSaveId() => saveId = System.Guid.NewGuid().ToString("N");
 
+    [ContextMenu("Debug IDs")]
+    void DebugIds()
+    {
+        Debug.Log($"{name}: component #{GetInstanceID()}, list #{RuntimeHelpers.GetHashCode(nodes)}, " +
+                  "nodes: " + string.Join(", ", nodes.Select(n => RuntimeHelpers.GetHashCode(n))));
+    }
+
     // For putting this graph inside your own save system
     public string ToJson() => BlueprintSerializer.ToJson(nodes);
     public bool FromJson(string json) { Stop(); return BlueprintSerializer.FromJson(json, nodes); }
@@ -38,8 +46,8 @@ public class BlueprintGraph : MonoBehaviour
     {
         startPos = transform.position;
         startRot = transform.rotation;
-        nodes.Add(new TickEventNode { position = new Vector2(40, 80) });   // every new graph starts with an entry point
-        nodes.Add(new StatsNode { position = new Vector2(40, 200) });   // and a stats node for convenience
+        nodes.Add(new TickEventNode { position = new Vector2(0, 0) });   // every new graph starts with an entry point
+        nodes.Add(new StatsNode { position = new Vector2(40, 80) });   // and a stats node for convenience
         // Link the tick node to the stats node so the graph doesn't just sit there doing nothing
         nodes[0].next = nodes[1];
     }
@@ -66,6 +74,8 @@ public class BlueprintGraph : MonoBehaviour
     }
 
     public void Stop() => StopAllCoroutines();
+
+    public void SetSaveID(string id) => saveId = id;
 
     // Fire an event by name. If the same event is already running, it won't start again.
     public void Fire(string eventName, Context ctx)

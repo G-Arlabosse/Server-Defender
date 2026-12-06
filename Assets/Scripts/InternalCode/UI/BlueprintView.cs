@@ -381,22 +381,20 @@ public class BlueprintView : VisualElement
 
     void BuildToolbar()
     {
-        var bar = new VisualElement();
-        bar.style.position = Position.Absolute;
-        bar.style.left = 8;
-        bar.style.top = 8;
-        bar.style.flexDirection = FlexDirection.Row;
-        bar.Add(new Button(() => RunRequested?.Invoke()) { text = "Run" });
-        bar.Add(new Button(() => StopRequested?.Invoke()) { text = "Stop" });
-        Add(bar);
+        //var bar = new VisualElement();
+        //bar.style.position = Position.Absolute;
+        //bar.style.left = 8;
+        //bar.style.top = 8;
+        //bar.style.flexDirection = FlexDirection.Row;
+        //Add(bar);
 
-        var hint = new Label("Right-click: add node / title menu / disconnect pin   |   Drag empty space: pan   |   Wheel: zoom");
-        hint.style.position = Position.Absolute;
-        hint.style.left = 8;
-        hint.style.bottom = 6;
-        hint.style.color = new Color(1, 1, 1, 0.5f);
-        hint.pickingMode = PickingMode.Ignore;
-        Add(hint);
+        //var hint = new Label("Right-click: add node / title menu / disconnect pin   |   Drag empty space: pan   |   Wheel: zoom");
+        //hint.style.position = Position.Absolute;
+        //hint.style.left = 8;
+        //hint.style.bottom = 6;
+        //hint.style.color = new Color(1, 1, 1, 0.5f);
+        //hint.pickingMode = PickingMode.Ignore;
+        //Add(hint);
     }
 
     // ---------- building views ----------
