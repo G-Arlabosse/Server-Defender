@@ -52,7 +52,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: MultipleTargeting
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 7617168871483980196, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f5b0ff6b43757704b8153f998b66a3af, type: 2}
+    m_RemovedComponents:
+    - {fileID: 7617168871483980196, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
     m_RemovedGameObjects:
     - {fileID: 4703209182362425626, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
     m_AddedGameObjects:
@@ -61,8 +66,8 @@ PrefabInstance:
       addedObject: {fileID: 8053975422387052949}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4963770512448261041, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
-      insertIndex: 3
-      addedObject: {fileID: 2064482810455601393}
+      insertIndex: -1
+      addedObject: {fileID: 8888226311649039770}
   m_SourcePrefab: {fileID: 100100000, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
 --- !u!4 &1810178638913626548 stripped
 Transform:
@@ -74,30 +79,22 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4963770512448261041, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
   m_PrefabInstance: {fileID: 2150949586042435731}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2064482810455601393
-MonoBehaviour:
+--- !u!111 &8888226311649039770
+Animation:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6429855745320989474}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4b1ed43b699ac7408a97265ef45a55c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShooterAreaManager
-  towerCore: {fileID: 6547685920726030290}
---- !u!114 &6547685920726030290 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5118262807168986945, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
-  m_PrefabInstance: {fileID: 2150949586042435731}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6429855745320989474}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0877b950ddd1cbe4faefdbb078b25704, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerCorp
+  serializedVersion: 4
+  m_Animation: {fileID: 0}
+  m_Animations: []
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
 --- !u!1001 &7516453373456287358
 PrefabInstance:
   m_ObjectHideFlags: 0

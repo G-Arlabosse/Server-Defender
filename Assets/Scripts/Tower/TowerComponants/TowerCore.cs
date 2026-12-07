@@ -32,7 +32,6 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
             //detectionCollider.radius = value - 1;
         }
     }
-    private bool _flied;
 
     public bool detectsAir
     {
