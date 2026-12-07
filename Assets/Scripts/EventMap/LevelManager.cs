@@ -44,10 +44,12 @@ public class LevelManager : MonoBehaviour
     private List<Wave> currentWaves;
     private void Start()
     {
+        mapGenerator.GenerateMap();
         uiEventMap.DisableInterface();
         eventMap.GenerateEventMap();
         currentEvent = eventMap.GetCurrentEvent();
-        //sDebug.Log(currentEvent);
+        //Debug.Log(currentEvent);
+
         if (currentEvent.GetType() == typeof(BattleEvent))
         {
             SetLevel((BattleEvent)currentEvent);

@@ -93,10 +93,10 @@ public class MapGenerator : MonoBehaviour
     public delegate void BasePlaced(Vector3Int position);
     public static event BasePlaced OnBasePlaced;
 
-    private void Start()
-    {
-        GenerateMap();
-    }
+    //private void Start()
+    //{
+    //    GenerateMap();
+    //}
 
     public Vector2 GetStartPosition()
     {
@@ -207,6 +207,7 @@ public class MapGenerator : MonoBehaviour
     /// </summary>
     public void GenerateMap()
     {
+        Debug.Log("generating map");
         ResetMapData();
         
         while (!SetStartPosition())
@@ -219,8 +220,9 @@ public class MapGenerator : MonoBehaviour
         SetTileMap(currentMapArray);
         AddEnemySpawn();
         //Mounir addition :3 sera remplacé par un event
-        OnBasePlaced?.Invoke((new Vector3Int(startPosition.x, startPosition.y, 0))); 
+        OnBasePlaced?.Invoke((new Vector3Int(startPosition.x, startPosition.y, 0)));
         //Passe la position de la base pour FlowManager
+
     }
 
     /// <summary>

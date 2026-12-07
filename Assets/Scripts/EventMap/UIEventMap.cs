@@ -10,9 +10,6 @@ public class UIEventMap : MonoBehaviour
 {
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private GameObject buttonContainer;
-    [SerializeField] private Canvas UIBluepringCanva;
-    private int nbButton;
-
     [SerializeField] private Canvas canvas;
 
     public UnityEvent<int> onButtonSelected;
