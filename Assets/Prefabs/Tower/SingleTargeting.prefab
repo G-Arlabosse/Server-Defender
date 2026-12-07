@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3314882907928407963}
   - component: {fileID: 3952843004945437724}
   - component: {fileID: 3648734164660675420}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164,10 +164,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: SingleTargeting
       objectReference: {fileID: 0}
+    - target: {fileID: 4963770512448261041, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5118262807168986945, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: detectionCollider
       value: 
       objectReference: {fileID: 6396157934640365863}
+    - target: {fileID: 5788481441050948210, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4703209182362425626, guid: 0ab36275084653341a4116d0337e50b0, type: 3}

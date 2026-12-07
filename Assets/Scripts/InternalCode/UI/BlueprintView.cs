@@ -198,7 +198,7 @@ public class NodeView : VisualElement
         Add(title);
 
         // clicking anywhere else on a node must not pan the canvas
-        RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
+        RegisterCallback<PointerDownEvent>(e => e.StopPropagation()); 
 
         // --- body: left column = inputs, right column = outputs ---
         var body = new VisualElement();
@@ -475,6 +475,7 @@ public class BlueprintView : VisualElement
 
     void OnPointerDown(PointerDownEvent e)
     {
+        Debug.Log($"PointerDownEvent: button={e.button}, content={content.name}");
         CloseMenu();
         if (e.target != this && e.target != content) return;   // only the empty background pans
 
@@ -526,6 +527,7 @@ public class BlueprintView : VisualElement
 
     void OnPointerMove(PointerMoveEvent e)
     {
+        Debug.Log($"PointerMoveEvent: button={e.button}, content={content.name}");
         switch (mode)
         {
             case Mode.Pan:
@@ -553,6 +555,7 @@ public class BlueprintView : VisualElement
 
     void OnPointerUp(PointerUpEvent e)
     {
+        Debug.Log($"PointerUpEvent: button={e.button}, content={content.name}");
         if (mode == Mode.DragWire)
         {
             var target = PinAt(e.position);

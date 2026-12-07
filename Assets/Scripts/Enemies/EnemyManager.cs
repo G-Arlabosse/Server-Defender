@@ -16,6 +16,7 @@ public class EnemyManager : MonoBehaviour
 
     private void Start()
     {
+
         if (enemyFactory == null)
         {
             enemyFactory = GetComponent<EnemyFactory>();
@@ -63,7 +64,10 @@ public class EnemyManager : MonoBehaviour
 
         newEnemy.baseLocation = baseGoal;
         //newEnemy.type = EnemyType.Flying;
-        activeEnemies.Add(newEnemy);
+        if(!activeEnemies.Contains(newEnemy))
+        {
+            activeEnemies.Add(newEnemy);
+        }
 
         newEnemy.OnDeath += enemiesCommunicant.getPlayerMoneyAdding();
         newEnemy.OnDeath += LevelManager.Instance.OnEnemyKilled();
@@ -102,6 +106,7 @@ public class EnemyManager : MonoBehaviour
                 SpawnEnemy();
                 enemy_cnt++;
             }
+
 
         }
         

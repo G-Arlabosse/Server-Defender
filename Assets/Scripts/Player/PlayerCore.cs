@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
 
 public class PlayerCore : MonoBehaviour
 {
@@ -78,6 +79,7 @@ public class PlayerCore : MonoBehaviour
 
     public void WantToCreate()
     {
+        PlayerUIManager.instance.ChangeSortingOrder(6);
         if (!cameraManager.unlock && cameraManager.MouseInOnRightEdge())
         {
             
