@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 1398910490574003154, guid: 0977545ce2371a54786279c3485aa417, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: f128f41ce29948f49ae3941ef88a256b, type: 2}
+      objectReference: {fileID: 2100000, guid: aa3f7cfed17e9e7428a5d6ba691c5696, type: 2}
     - target: {fileID: 5497987287217121847, guid: 0977545ce2371a54786279c3485aa417, type: 3}
       propertyPath: m_Name
       value: WallVariant

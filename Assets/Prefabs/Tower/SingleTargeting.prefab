@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3314882907928407963}
   - component: {fileID: 3952843004945437724}
   - component: {fileID: 3648734164660675420}
-  m_Layer: 2
+  m_Layer: 8
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -171,7 +171,7 @@ PrefabInstance:
     - target: {fileID: 5118262807168986945, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: detectionCollider
       value: 
-      objectReference: {fileID: 6396157934640365863}
+      objectReference: {fileID: 3312576365740606571}
     - target: {fileID: 5788481441050948210, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -197,6 +197,11 @@ PrefabInstance:
 --- !u!4 &480384378158172575 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 344172021139593511, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+  m_PrefabInstance: {fileID: 174538308710600888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &3312576365740606571 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 3428566485502940371, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
   m_PrefabInstance: {fileID: 174538308710600888}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &5002282357517074425 stripped
@@ -285,8 +290,3 @@ MonoBehaviour:
   changeStats:
     m_PersistentCalls:
       m_Calls: []
---- !u!136 &6396157934640365863 stripped
-CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 6534620160889557407, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
-  m_PrefabInstance: {fileID: 174538308710600888}
-  m_PrefabAsset: {fileID: 0}
