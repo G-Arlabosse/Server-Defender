@@ -73,4 +73,15 @@ public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour,
             }
         }
     }
+
+    public void DisableAll()
+    {
+        foreach(List<T> comps in components.Values)
+        {
+            foreach(T comp in comps)
+            {
+                comp.Deactivate();
+            }
+        }
+    }
 }

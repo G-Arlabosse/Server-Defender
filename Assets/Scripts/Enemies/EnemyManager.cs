@@ -33,6 +33,7 @@ public class EnemyManager : MonoBehaviour
         }
 
         SpawnEnemy();
+        
     }
 
     private void FixedUpdate()
@@ -88,6 +89,13 @@ public class EnemyManager : MonoBehaviour
             SpawnEnemy();
         }
         
+    }
+
+
+    private void DespawnEnemy()
+    {
+
+        enemyFactory.DisableAll();
     }
 
 }
