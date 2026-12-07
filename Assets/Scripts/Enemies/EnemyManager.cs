@@ -108,7 +108,7 @@ public class EnemyManager : MonoBehaviour
     }
 
 
-    private void DespawnEnemy()
+    public void DespawnEnemy()
     {
 
         enemyFactory.DisableAll();
