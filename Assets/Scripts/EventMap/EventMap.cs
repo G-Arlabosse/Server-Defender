@@ -152,7 +152,7 @@ public class EventMap : MonoBehaviour
         foreach(var ev in eventMap.ToList())
         {
             
-            ev.eventType = ev.index == 0 ? MapEventType.BATTLE : (MapEventType)Random.Range(0, 1);
+            ev.eventType = ev.index % 2 == 0 ? MapEventType.BATTLE : MapEventType.HARD_BATTLE;
             
         }
     }

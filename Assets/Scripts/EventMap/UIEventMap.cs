@@ -4,11 +4,13 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class UIEventMap : MonoBehaviour
 {
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private GameObject buttonContainer;
+    [SerializeField] private Canvas UIBluepringCanva;
     private int nbButton;
 
     [SerializeField] private Canvas canvas;
@@ -37,11 +39,13 @@ public class UIEventMap : MonoBehaviour
     }
     public void DisableInterface()
     {
+        GraphEditorUI.Instance.catcher.pickingMode = PickingMode.Position;
         canvas.enabled = false;
     }
 
     private void ShowInterface()
     {
+        GraphEditorUI.Instance.catcher.pickingMode = PickingMode.Ignore;
         canvas.enabled = true;
     }
 
@@ -61,12 +65,13 @@ public class UIEventMap : MonoBehaviour
             component.enabled = true;
         }
 
-        Button newButton = obj.GetComponent<Button>();
+        UnityEngine.UI.Button newButton = obj.GetComponent<UnityEngine.UI.Button>();
         TMP_Text buttonText = newButton.GetComponentInChildren<TMP_Text>();
         if (buttonText != null)
             buttonText.text = text;
         newButton.onClick.AddListener(() =>
         {
+            Debug.Log("button pressed");
             onButtonSelected.Invoke(index);
         });
         
@@ -77,7 +82,7 @@ public class UIEventMap : MonoBehaviour
         ShowInterface();
         foreach (Transform child in buttonContainer.transform)
         {
-            if (child.GetComponent<Button>() != null)
+            if (child.GetComponent<UnityEngine.UI.Button>() != null)
                 Destroy(child.gameObject);
         }
 
@@ -98,6 +103,8 @@ public class UIEventMap : MonoBehaviour
             i++;
 
         }
+
+        Debug.Log(EventSystem.current);
         
 
 

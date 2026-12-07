@@ -47,7 +47,7 @@ public static class EventGenerator
     private static Wave WaveGeneration()
     {
         Wave wave = new Wave();
-        wave.duration = Random.Range(15f, 30f);
+        wave.duration = Random.Range(5f, 10f);
         wave.enemyType = EnemyType.Melee;
         wave.nbEnemies = Random.Range(20, 60);
         return wave;

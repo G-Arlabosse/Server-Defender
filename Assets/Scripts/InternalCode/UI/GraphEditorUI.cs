@@ -61,7 +61,7 @@ public class GraphEditorUI : MonoBehaviour
     private Vector2 resizeStartSize;
 
     // Catcher for UI clicks
-    private VisualElement catcher;
+    public VisualElement catcher;
 
 
     private void Awake()

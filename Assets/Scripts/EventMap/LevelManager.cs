@@ -46,7 +46,7 @@ public class LevelManager : MonoBehaviour
         uiEventMap.DisableInterface();
         eventMap.GenerateEventMap();
         currentEvent = eventMap.GetCurrentEvent();
-        Debug.Log(currentEvent);
+        //sDebug.Log(currentEvent);
         if (currentEvent.GetType() == typeof(BattleEvent))
         {
             SetLevel((BattleEvent)currentEvent);
@@ -92,7 +92,7 @@ public class LevelManager : MonoBehaviour
 
     private void SetLevel(BattleEvent battleEvent) 
     {
-        Debug.Log("set level");
+        //Debug.Log("set level");
         currentLevelDuration = battleEvent.TotalDuration();
         currentLevelEnemies = battleEvent.TotalEnemies();
         currentWaves = battleEvent.level.waves;

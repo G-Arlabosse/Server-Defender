@@ -219,6 +219,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3581078964510327007, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
+      propertyPath: m_FirstSelected
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6307344395662928793, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
       propertyPath: m_SortingOrder
       value: 5
@@ -854,6 +858,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7884424309391414054, guid: 1989408b9a111a84d9a567e14b397677, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8370797110108028904, guid: 1989408b9a111a84d9a567e14b397677, type: 3}
       propertyPath: m_Name
       value: EventMap
@@ -886,9 +894,9 @@ SceneRoots:
   m_Roots:
   - {fileID: 2123928626}
   - {fileID: 676109058}
+  - {fileID: 1206533748612360044}
   - {fileID: 148094745}
   - {fileID: 1724294549}
   - {fileID: 1533690860}
-  - {fileID: 1206533748612360044}
   - {fileID: 19149687}
   - {fileID: 1885757079}
