@@ -45,7 +45,7 @@ public class MapManager : MonoBehaviour
         return true;
     }
 
-    public bool checkTile(Vector3 position)
+    public bool CheckTile(Vector3 position)
     {
         if (tilesManager == null) return false;
 

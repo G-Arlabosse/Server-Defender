@@ -20,7 +20,7 @@ public class MapCommunicant : MonoBehaviour
 
     public bool CheckTile(Vector3 position)
     {
-        return mapManager.checkTile(position);
+        return mapManager.CheckTile(position);
     }
 
 }
