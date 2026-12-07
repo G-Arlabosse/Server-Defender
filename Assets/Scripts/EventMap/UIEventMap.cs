@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class UIEventMap : MonoBehaviour
@@ -14,6 +15,26 @@ public class UIEventMap : MonoBehaviour
 
     public UnityEvent<int> onButtonSelected;
 
+    public static UIEventMap Instance
+    {
+        get
+        {
+            return instance;
+        }
+    }
+    private static UIEventMap instance = null;
+    void Awake()
+    {
+        if (instance)
+        {
+            DestroyImmediate(gameObject);
+            return;
+        }
+
+        instance = this;
+
+        DontDestroyOnLoad(gameObject);
+    }
     public void DisableInterface()
     {
         canvas.enabled = false;
@@ -35,7 +56,6 @@ public class UIEventMap : MonoBehaviour
 
         obj.SetActive(true);
 
-
         foreach (var component in obj.GetComponentsInChildren<Graphic>(true))
         {
             component.enabled = true;
@@ -47,9 +67,8 @@ public class UIEventMap : MonoBehaviour
             buttonText.text = text;
         newButton.onClick.AddListener(() =>
         {
-            onButtonSelected?.Invoke(index);
+            onButtonSelected.Invoke(index);
         });
-        newButton.gameObject.SetActive(true);
         
     }
 
@@ -82,6 +101,22 @@ public class UIEventMap : MonoBehaviour
         
 
 
+    }
+    public bool IsPointerOverUI()
+    {
+        PointerEventData pointerData = new PointerEventData(EventSystem.current);
+        pointerData.position = Input.mousePosition;
+
+        List<RaycastResult> results = new List<RaycastResult>();
+
+        GraphicRaycaster raycaster = canvas.GetComponent<GraphicRaycaster>();
+
+        if (raycaster == null)
+            return false;
+
+        raycaster.Raycast(pointerData, results);
+
+        return results.Count > 0;
     }
 
 }

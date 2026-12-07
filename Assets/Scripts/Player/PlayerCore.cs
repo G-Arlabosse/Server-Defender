@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Assertions;
+using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
 
 public class PlayerCore : MonoBehaviour
@@ -32,6 +33,7 @@ public class PlayerCore : MonoBehaviour
     {
         if (GraphEditorUI.Instance != null &&
             GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return;
+        if (UIEventMap.Instance != null && UIEventMap.Instance.IsPointerOverUI()) return;
         int towerCost = 5; 
 
         Vector3 position = cameraManager.GetPositionFromMouse();
