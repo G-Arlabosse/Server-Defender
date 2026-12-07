@@ -36,10 +36,10 @@ public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
     /// <param name="other"></param>
     private void OnTriggerEnter(Collider other)
     {
-        print("collide");
+        //print("collide");
         if (other.gameObject.GetComponent<EnemyCore>().Equals(target))
             {
-                print("hit enemy");
+                //print("hit enemy");
                 if (target != null)
                     target.TakeDamage(damage);
                 Deactivate();
