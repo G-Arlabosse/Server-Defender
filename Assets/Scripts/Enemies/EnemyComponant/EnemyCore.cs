@@ -64,7 +64,6 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
 
     public void Deactivate()
     {
-        Debug.Log("Get Deactivated BOZO !");
         OnDeath = null;
         alive = false;
         transform.position = new Vector3(-100,-100,-100);
