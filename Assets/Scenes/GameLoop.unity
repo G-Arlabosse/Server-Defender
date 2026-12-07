@@ -224,6 +224,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: tiles.Array.data[0].gameObject
+      value: 
+      objectReference: {fileID: 7248018535574421559, guid: eb181a05fc92da44bb2bc20ceb113c5f, type: 3}
+    - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: tiles.Array.data[1].gameObject
+      value: 
+      objectReference: {fileID: 5497987287217121847, guid: 0977545ce2371a54786279c3485aa417, type: 3}
+    - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: tiles.Array.data[4].gameObject
+      value: 
+      objectReference: {fileID: 8204488512836810811, guid: 7516a818082afb1469a10718e9f291ba, type: 3}
     - target: {fileID: 6725844553118609667, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: m_Name
       value: Grid
