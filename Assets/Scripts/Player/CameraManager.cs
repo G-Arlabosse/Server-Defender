@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -23,8 +24,12 @@ public class CameraManager : MonoBehaviour
     private float cameraSpeed = 20.0f;
     [SerializeField]
     private float cameraRotationSpeed = 50.0f;
+    private float maxRotation = 90f;
+    private float minRotation = 25f;
     [SerializeField]
-    private float cameraZoomSpeed = 32.0f;
+    private float cameraZoomSpeed = 256.0f;
+    private float maxZoom = 32.0f;
+    private float minZoom = 4.0f;
     
     private int tilesLayerMask;
 
@@ -104,12 +109,14 @@ public class CameraManager : MonoBehaviour
         if (cameraRotation != 0f)
         {
             Vector3 pivotRotation = pivot.transform.rotation.eulerAngles;
-            pivotRotation.x = Mathf.Clamp(pivotRotation.x - cameraRotation * Time.deltaTime * cameraRotationSpeed, 25f, 90f);
+            pivotRotation.x = Mathf.Clamp(pivotRotation.x - cameraRotation * Time.deltaTime * cameraRotationSpeed, minRotation, maxRotation);
             pivot.transform.rotation = Quaternion.Euler(pivotRotation);
         }
         if (cameraZoom != 0f)
         {
-            
+            Vector3 zoom = cam.transform.position;
+            zoom.y = Mathf.Clamp(zoom.y - cameraZoom * Time.deltaTime * cameraZoomSpeed, minZoom, maxZoom);
+            cam.transform.position = zoom;
         }
 
         //Vector2 mousePos = Input.mousePosition;
