@@ -101,3 +101,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUIManager
   playerDocument: {fileID: 1818476110772245544}
+  towerButtonDocument: {fileID: 0}
