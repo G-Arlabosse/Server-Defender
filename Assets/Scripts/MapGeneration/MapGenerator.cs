@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static MapGenerator;
 
 
 public class MapGenerator : MonoBehaviour
@@ -92,6 +93,8 @@ public class MapGenerator : MonoBehaviour
     //Mounir addition :3 l'event
     public delegate void BasePlaced(Vector3Int position);
     public static event BasePlaced OnBasePlaced;
+    public delegate void UpdateMapFlow();
+    public static event UpdateMapFlow OnUpdateMapFlow;
 
     //private void Start()
     //{
@@ -396,6 +399,7 @@ public class MapGenerator : MonoBehaviour
             }
             securityTimer = 0;
             UpdateTileMap(currentMapArray);
+            OnUpdateMapFlow?.Invoke();
             lvOfExpension++;
             MoveEnemySpawnPoint(enemySpawns.OrderBy(p => Vector2Int.Distance(p,startPosition)).FirstOrDefault());
         }

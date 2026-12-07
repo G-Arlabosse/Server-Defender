@@ -28,10 +28,14 @@ public class FlowManager : MonoBehaviour
     void OnEnable()
     {
         MapGenerator.OnBasePlaced += AddTarget;
+        MapGenerator.OnUpdateMapFlow += CalculateAllFlows;
+        MapManager.OnUpdateTowerFlow += CalculateAllFlows;
     }
     void OnDisable()
     {
         MapGenerator.OnBasePlaced -= AddTarget;
+        MapGenerator.OnUpdateMapFlow -= CalculateAllFlows;
+        MapManager.OnUpdateTowerFlow -= CalculateAllFlows;
     }
 
 

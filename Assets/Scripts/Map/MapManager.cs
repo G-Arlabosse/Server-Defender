@@ -8,6 +8,8 @@ public class MapManager : MonoBehaviour
     [SerializeField] private TowerManager towerManager;
 
     private Vector3 positionSaved = Vector3.zero;
+    public delegate void UpdateTowerFlow();
+    public static event UpdateTowerFlow OnUpdateTowerFlow;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,7 +43,8 @@ public class MapManager : MonoBehaviour
 
 
         towerManager.CreateTower(positionSaved, type);
-
+        //Mounir addition :3 l'event update flow
+        OnUpdateTowerFlow?.Invoke();
         return true;
     }
 
@@ -52,6 +55,7 @@ public class MapManager : MonoBehaviour
         if (tilesManager.CanPlaceTower(position))
         {
             positionSaved = TilesManager.GetCenterPosition(position);
+
             return true;
         }
         else
