@@ -392,6 +392,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1810178638913626548, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1810178638913626548, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1810178638913626548, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1810178638913626548, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
@@ -423,10 +435,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MultipleTargeting
       objectReference: {fileID: 0}
-    - target: {fileID: 8888226311649039770, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
-      propertyPath: m_Animation
-      value: 
-      objectReference: {fileID: -5344266266794145794, guid: 62ab0d3111b24774cbc9455b9029920f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

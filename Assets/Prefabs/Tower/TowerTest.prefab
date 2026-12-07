@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3206858840549242780}
   - component: {fileID: 6534620160889557407}
   - component: {fileID: -2497177261666565176}
-  - component: {fileID: 7458640454736987530}
   m_Layer: 8
   m_Name: TowerTest
   m_TagString: Untagged
@@ -100,19 +99,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueprintGraph
   saveId: 72a65b61774741279ada1e953c58ac98
---- !u!111 &7458640454736987530
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4963770512448261041}
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Animation: {fileID: 0}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_UpdateMode: 0
-  m_CullingType: 0

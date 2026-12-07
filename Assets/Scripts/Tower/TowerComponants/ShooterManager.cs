@@ -6,24 +6,24 @@ using UnityEngine;
 public abstract class ShooterManager : MonoBehaviour
 {
     [SerializeField] protected TowerCore towerCore;
-    [SerializeField] protected Animation animationShoot;
+    [SerializeField] protected Animator animationTower;
     
-    protected float fireRate = 1;
+    [SerializeField] protected float fireRate = 1;
     protected float reloadTime = 0;
-    protected float dmg = 2;
+    [SerializeField] protected float dmg = 2;
 
     abstract protected void _shoot();
 
-    
+    #if UNITY_EDITOR
+    [SerializeField] private bool debug = false;
+    #endif
 
     public void Shoot()
     {
-        if (animationShoot.clip != null)
-        {
-            animationShoot.Play();
-        }
 
-        _shoot();
+    if (animationTower != null)
+        animationTower.SetTrigger("Attack");
+    _shoot();
     }
 
     private void Start()
@@ -34,8 +34,15 @@ public abstract class ShooterManager : MonoBehaviour
 
     void Update()
     {
-        if (towerCore.GetNmbTarget() != 0 && reloadTime == 0)
+        #if UNITY_EDITOR
+        bool canShoot = (towerCore.GetNmbTarget() != 0 || debug) && reloadTime == 0;
+        #else
+        bool canShoot = towerCore.GetNmbTarget() != 0 && reloadTime == 0;
+        #endif
+
+        if (canShoot)
         {
+            print("shoot");
             Shoot();
             reloadTime = fireRate;
         }
