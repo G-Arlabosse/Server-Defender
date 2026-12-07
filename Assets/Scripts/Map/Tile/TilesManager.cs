@@ -184,6 +184,7 @@ public class TilesManager : MonoBehaviour
         tileMap.SetTile(pos, null);
     }
 
+
     /// <summary>
     /// Checks if a tower can be placed at the specified grid position based on the tile type.
     /// A tower can only be placed on blank tiles.
@@ -207,7 +208,6 @@ public class TilesManager : MonoBehaviour
             return false; // Can't place tower on non-blank tiles
         }
 
-        tileMap.SetTile(position, TilesLibrary.GetTile(TilesLibrary.TileType.TOWER));
         return true; // Can place tower on blank tiles
     }
 

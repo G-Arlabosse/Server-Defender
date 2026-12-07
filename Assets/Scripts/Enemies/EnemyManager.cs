@@ -34,6 +34,7 @@ public class EnemyManager : MonoBehaviour
         }
 
         //SpawnEnemy();
+
     }
 
     private void FixedUpdate()
@@ -56,7 +57,7 @@ public class EnemyManager : MonoBehaviour
     public void SpawnEnemy()
     {
         baseGoal = tilesManager.GetPositionBase();
-        EnemyCore newEnemy = enemyFactory.GetOne();
+        EnemyCore newEnemy = enemyFactory.GetOne(EnemyType.Melee);
         newEnemy.Activate(tilesManager.GetPositionSpawner(spawnerInd));
         //newEnemy.GoTo(baseGoal);
 
@@ -101,8 +102,16 @@ public class EnemyManager : MonoBehaviour
                 SpawnEnemy();
                 enemy_cnt++;
             }
+
         }
         
+    }
+
+
+    private void DespawnEnemy()
+    {
+
+        enemyFactory.DisableAll();
     }
 
 }

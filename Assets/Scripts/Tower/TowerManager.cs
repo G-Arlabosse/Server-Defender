@@ -1,5 +1,7 @@
 using UnityEngine;
 
+public enum TowerType {WALL, SHOT, STOMP}
+
 public class TowerManager : MonoBehaviour
 {
     
@@ -27,12 +29,18 @@ public class TowerManager : MonoBehaviour
         }
     }
 
-    public TowerCore CreateTower(Vector3 position)
+    public TowerCore CreateTower(Vector3 position, TowerType type)
     {
 
-        TowerCore tower = towerFactory.GetOne();
+        TowerCore tower = towerFactory.GetOne(type);
         tower.Activate(position);
-        
+        BlueprintGraph bg = tower.gameObject.GetComponent<BlueprintGraph>();
+        if (bg != null)
+        {
+            string saveId = "Tower_" + position.x + "_" + position.y + "_" + position.z;
+            bg.SetSaveID(saveId);
+        }
+
         return tower;
     }
 

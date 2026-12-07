@@ -224,10 +224,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2827944516738576180, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
-      propertyPath: prefab
+    - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: tiles.Array.data[0].gameObject
       value: 
-      objectReference: {fileID: 5084228978821896969, guid: bc3b0ba9ec6ea0345896968b1a6a84b0, type: 3}
+      objectReference: {fileID: 7248018535574421559, guid: eb181a05fc92da44bb2bc20ceb113c5f, type: 3}
+    - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: tiles.Array.data[1].gameObject
+      value: 
+      objectReference: {fileID: 5497987287217121847, guid: 0977545ce2371a54786279c3485aa417, type: 3}
+    - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: tiles.Array.data[4].gameObject
+      value: 
+      objectReference: {fileID: 8204488512836810811, guid: 7516a818082afb1469a10718e9f291ba, type: 3}
     - target: {fileID: 6725844553118609667, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: m_Name
       value: Grid
@@ -259,11 +267,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5741bcca9b1511e48b50ff8c3cadec5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapCommunicant
---- !u!1 &1148753421 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4706457545471856867, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
-  m_PrefabInstance: {fileID: 1587139952}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1839735485 &1178947616 stripped
 Tilemap:
   m_CorrespondingSourceObject: {fileID: 239335035911514323, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
@@ -458,6 +461,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7104570126875567926, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
+      propertyPath: width
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
+      propertyPath: height
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -470,27 +485,23 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 882516787341468835, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
   m_PrefabInstance: {fileID: 1587139952}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148753421}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aba76d5edfaebc542bb1a6144edc4c19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemiesCommunicant
---- !u!114 &1322430813
+--- !u!114 &1322430810 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8505563194871088134, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+  m_PrefabInstance: {fileID: 1587139952}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148753421}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9bf8a58339cf0648a4934b830c072ae, type: 3}
+  m_Script: {fileID: 11500000, guid: a0b36d6d45be71b45b1b3591811b9fa6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlowManager
-  tilesManager: {fileID: 73118455}
-  gridTilemap: {fileID: 1178947616}
-  rangedTileRange: 1
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLibrary
 --- !u!1001 &1587139952
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -543,25 +554,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library
+      value: 
+      objectReference: {fileID: 1322430810}
     - target: {fileID: 4706457545471856867, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
       propertyPath: m_Name
       value: EnemyManager
       objectReference: {fileID: 0}
     - target: {fileID: 6315722214657099748, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
-      propertyPath: flowManager
+      propertyPath: tilesManager
       value: 
-      objectReference: {fileID: 1322430813}
-    - target: {fileID: 6315722214657099748, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      objectReference: {fileID: 73118455}
+    - target: {fileID: 7733211506869117408, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: gridTilemap
+      value: 
+      objectReference: {fileID: 1178947616}
+    - target: {fileID: 7733211506869117408, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
       propertyPath: tilesManager
       value: 
       objectReference: {fileID: 73118455}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4706457545471856867, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1322430813}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
 --- !u!1001 &2138146992
 PrefabInstance:
@@ -622,6 +638,10 @@ PrefabInstance:
     - target: {fileID: 1437252445836389148, guid: aeefebd8337025e4db766b51f1d36771, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1450963608706053069, guid: aeefebd8337025e4db766b51f1d36771, type: 3}
+      propertyPath: cameraZoomSpeed
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 8996244783547639190, guid: aeefebd8337025e4db766b51f1d36771, type: 3}
       propertyPath: playerCore

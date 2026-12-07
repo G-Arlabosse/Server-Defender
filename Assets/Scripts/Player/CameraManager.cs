@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -8,15 +9,27 @@ public class CameraManager : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private GameObject pivot;
     [SerializeField] private GameObject tileHighlight;
+    [HideInInspector] public bool unlock = true;
 
     [SerializeField] private Vector2 INITIAL_CAMERA_POSITION = new Vector2(7,7);
     [SerializeField] private float INITIAL_CAMERA_HEIGHT = 4.0f;
 
     private Vector2 screenSize;
     private Vector2 cameraMovement = Vector2.zero;
+    private float cameraZoom = 0f;
     private float cameraRotation = 0f;
+    [Space(20)]
+    [Header("Speed Parameter")]
+    [SerializeField]
     private float cameraSpeed = 20.0f;
+    [SerializeField]
     private float cameraRotationSpeed = 50.0f;
+    private float maxRotation = 90f;
+    private float minRotation = 25f;
+    [SerializeField]
+    private float cameraZoomSpeed = 256.0f;
+    private float maxZoom = 32.0f;
+    private float minZoom = 4.0f;
     
     private int tilesLayerMask;
 
@@ -62,6 +75,30 @@ public class CameraManager : MonoBehaviour
         return Vector3.zero;
     }
 
+
+    private float screenWidth = Screen.width;
+    public bool MouseInOnRightEdge()
+    {
+        Vector3 mousePosition = Mouse.current.position.ReadValue();
+
+        return mousePosition.x > screenWidth * 0.8f;
+
+    }
+
+    public void MoveHighlight()
+    {
+        if (tileHighlight != null)
+        {
+            Vector3 mouseWorldPos = GetPositionFromMouse();
+
+            if (mouseWorldPos == Vector3.zero) 
+                tileHighlight.transform.position = new Vector3(0, -1f, 0);
+            else
+                tileHighlight.transform.position = TilesManager.GetCenterPosition(mouseWorldPos) + new Vector3(0, 0.6f, 0); 
+        
+        }
+    }
+
     public void Update()
     {
 
@@ -72,11 +109,17 @@ public class CameraManager : MonoBehaviour
         if (cameraRotation != 0f)
         {
             Vector3 pivotRotation = pivot.transform.rotation.eulerAngles;
-            pivotRotation.x = Mathf.Clamp(pivotRotation.x - cameraRotation * Time.deltaTime * cameraRotationSpeed, 25f, 90f);
+            pivotRotation.x = Mathf.Clamp(pivotRotation.x - cameraRotation * Time.deltaTime * cameraRotationSpeed, minRotation, maxRotation);
             pivot.transform.rotation = Quaternion.Euler(pivotRotation);
         }
+        if (cameraZoom != 0f)
+        {
+            Vector3 zoom = cam.transform.position;
+            zoom.y = Mathf.Clamp(zoom.y - cameraZoom * Time.deltaTime * cameraZoomSpeed, minZoom, maxZoom);
+            cam.transform.position = zoom;
+        }
 
-        Vector2 mousePos = Input.mousePosition;
+        //Vector2 mousePos = Input.mousePosition;
         
         //Size of the screen in world units
         
@@ -100,14 +143,9 @@ public class CameraManager : MonoBehaviour
         //}
 
         // update the position of the tile highlight to match the mouse position
-        if (tileHighlight != null)
+        if (tileHighlight != null && unlock)
         {
-            Vector3 mouseWorldPos = GetPositionFromMouse();
-
-            if (mouseWorldPos == Vector3.zero) 
-                tileHighlight.transform.position = new Vector3(0, -1f, 0);
-            else
-                tileHighlight.transform.position = TilesManager.GetCenterPosition(mouseWorldPos) + new Vector3(0, 0.6f, 0); 
+            MoveHighlight();
         }
 
     }
@@ -132,6 +170,18 @@ public class CameraManager : MonoBehaviour
         
         float rotation = value.Get<float>();
         cameraRotation = rotation;
+    }
+
+    private void OnZoom(InputValue value)
+    {
+        if (value == null)
+        {
+            cameraZoom = 0;
+            return;
+        }
+        
+        float zoom = value.Get<float>();
+        cameraZoom = zoom;
     }
 
 }

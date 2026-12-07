@@ -32,7 +32,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6213038667591606163}
-  - {fileID: 7863116499903215487}
   m_Father: {fileID: 1437252445836389148}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1450963608706053069
@@ -50,8 +49,12 @@ MonoBehaviour:
   cam: {fileID: 8582233958412332301}
   pivot: {fileID: 2509607075816508122}
   tileHighlight: {fileID: 5875161381784870979}
+  unlock: 1
   INITIAL_CAMERA_POSITION: {x: 25, y: 25}
   INITIAL_CAMERA_HEIGHT: 8
+  cameraSpeed: 20
+  cameraRotationSpeed: 50
+  cameraZoomSpeed: 256
 --- !u!114 &3604144860215274126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116,6 +119,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8549329137543590595}
+  - {fileID: 7863116499903215487}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &863992292360567195
@@ -160,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc38cb8d08d73dc448c739013468f7a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  playerCore: {fileID: 0}
+  playerCore: {fileID: 863992292360567195}
 --- !u!114 &2789759930429968381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -366,11 +370,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 8549329137543590595}
+    m_TransformParent: {fileID: 1437252445836389148}
     m_Modifications:
     - target: {fileID: 4756852119261506412, guid: f4680b887536b45468e3a193b8325feb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.7132845
+      value: -8.713284
       objectReference: {fileID: 0}
     - target: {fileID: 4756852119261506412, guid: f4680b887536b45468e3a193b8325feb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -378,7 +382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4756852119261506412, guid: f4680b887536b45468e3a193b8325feb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.2163687
+      value: 7.2163696
       objectReference: {fileID: 0}
     - target: {fileID: 4756852119261506412, guid: f4680b887536b45468e3a193b8325feb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -408,29 +412,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_UseColorTemperature
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 9120942776651512912, guid: f4680b887536b45468e3a193b8325feb, type: 3}
       propertyPath: m_Name
       value: HightLight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3959618027619356422, guid: f4680b887536b45468e3a193b8325feb, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f4680b887536b45468e3a193b8325feb, type: 3}

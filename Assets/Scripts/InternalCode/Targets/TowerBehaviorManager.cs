@@ -15,7 +15,7 @@ public class TowerBehaviorManager : BehaviorManager
     [SerializeField] private GameObject head;
     private Vector3 shootFrom;
 
-    private Factory<Projectile> projectileFactory;
+    private Factory<Projectile, ProjectileType> projectileFactory;
 
     protected override void Start()
     {
@@ -36,7 +36,7 @@ public class TowerBehaviorManager : BehaviorManager
         }
 
         Assert.IsNotNull(projectile);
-        projectileFactory = Factory<Projectile>.instance;
+        projectileFactory = Factory<Projectile, ProjectileType>.instance;
 
         if (head == null)
             shootFrom = transform.position;
@@ -48,7 +48,7 @@ public class TowerBehaviorManager : BehaviorManager
     protected override void Attack(EnemyCore target)
     {
         reloadTime += 1f/attackSpeed;
-        Projectile new_proj = projectileFactory.GetOne();
+        Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
         new_proj.Activate(target, shootFrom);
         bool isCrit = Random.Range(0f, 1f) < critChance;
         new_proj.Init(damage, isCrit);

@@ -38,6 +38,8 @@ public abstract class Node
     public Node next;                                 // default exec wire
     public Dictionary<string, Pin> inputs = new();    // data input pins
 
+    public virtual bool blocked => false;                              // if true, this node can't be changed or deleted in the UI
+
     // ---- What the UI needs to know to draw this node ----
     public virtual string Title =>
         Regex.Replace(GetType().Name.Replace("Node", ""), "(?<!^)([A-Z])", " $1");

@@ -1,48 +1,49 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
-public abstract class Factory<T> : MonoBehaviour where T : MonoBehaviour, IFactoryObject
+public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour, IFactoryObject<TEnum> where TEnum : struct, System.Enum
 {
-    [SerializeField] public GameObject prefab;
+    [SerializeField] private Library<T, TEnum> library;
     [SerializeField] private int nmbPrepared;
-    private List<T> components = new List<T>();
+    private Dictionary<TEnum,List<T>> components = new Dictionary<TEnum,List<T>>();
     
-    static public Factory<T> instance;
+    static public Factory<T, TEnum> instance;
 
     private static readonly Vector3 DEFAULT_POSITION = new Vector3(-100, -100, -100);
 
-    private void OnValidate()
-    {
-        if (prefab == null) return; 
 
-        if (prefab.GetComponent<T>() == null) prefab = null;
-    }
-
-    private T Create()
+    private T Create(TEnum type)
     {
-        GameObject gameObject = Instantiate(prefab, DEFAULT_POSITION, Quaternion.identity);
+        if (library == null) return null;
+
+        if (!library.Contains(type)) return null;
+
+        GameObject gameObject = Instantiate(library.Get(type), DEFAULT_POSITION, Quaternion.identity);
 
         T component = gameObject.GetComponent<T>();
         component.Deactivate();
 
-        components.Add(component);
+        components[type].Add(component);
 
         return component;
     }
 
-    public virtual T GetOne()
+    public virtual T GetOne(TEnum type)
     {
-        int count = components.Count;
+        int count = components[type].Count;
 
         for (int i = 0 ; i < count ; i ++)
         {
-            if (!components[i].gameObject.activeSelf)
+            
+            if (!components[type][i].gameObject.activeSelf)
             {
-                return components[i];
+                return components[type][i];
             }
         }
 
-        return Create();
+        return Create(type);
     }
 
     public virtual void Remove(T objectToRemove)
@@ -54,9 +55,33 @@ public abstract class Factory<T> : MonoBehaviour where T : MonoBehaviour, IFacto
     {
         instance = this;
 
-        for (int i=0; i<nmbPrepared ; i++)
+        if (library == null)
         {
-            Create();
+            library = GetComponent<Library<T,TEnum>>();
+        }
+
+        foreach (TEnum type in System.Enum.GetValues(typeof(TEnum)))
+        {
+            components[type] = new List<T>();
+        }
+
+        foreach (TEnum type in System.Enum.GetValues(typeof(TEnum)))
+        {
+            for (int i=0; i<nmbPrepared ; i++)
+            {
+                Create(type);
+            }
+        }
+    }
+
+    public void DisableAll()
+    {
+        foreach(List<T> comps in components.Values)
+        {
+            foreach(T comp in comps)
+            {
+                comp.Deactivate();
+            }
         }
     }
 }

@@ -84,6 +84,8 @@ public class StatsNode : Node
 {
     private bool statsToUpdate = false;
 
+    public override bool blocked => true;
+
     public override string Category => "Object";
     public override bool HasExecIn => true;
     public override string[] ExecOutputs => Array.Empty<string>();
@@ -98,6 +100,7 @@ public class StatsNode : Node
     {
         if (statsToUpdate)
         {
+            Debug.Log($"Modifier running on '{c.target.name}'", c.target);
             UpdateStats(c);
             statsToUpdate = false;
         }

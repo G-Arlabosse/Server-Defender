@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.EventSystems;
@@ -9,6 +12,8 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private PlayerCommunicant playerCommunicant;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CameraManager cameraManager;
+
+    
 
     private int money = 100;
 
@@ -29,35 +34,39 @@ public class PlayerCore : MonoBehaviour
     }
 
 
-    public void CreateTower()
+    private Vector3 selectedPosition = Vector3.zero;
+    public bool clickOnTile(Vector3 position)
     {
         if (GraphEditorUI.Instance != null &&
-            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return;
-        if (UIEventMap.Instance != null && UIEventMap.Instance.IsPointerOverUI()) return;
+            GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return false;
+        if (UIEventMap.Instance != null && UIEventMap.Instance.IsPointerOverUI()) return false;
         int towerCost = 5; 
 
-        Vector3 position = cameraManager.GetPositionFromMouse();
 
-        if (position == Vector3.zero) 
-        {
-            Debug.LogWarning("Invalid tower position.");
-            return;
-        }
+        return true;
+    }
 
-        if (money < towerCost) 
-            return;
+    public bool CreateTower(TowerType type)
+    {
+        //TODO à changer pour récupérer le coup de la tour
+        int towerCost = 5;
 
-        bool success = playerCommunicant.CreateTower(position);
-
+        // Check si on peut payer la tour
+        //TODO Mettre l'option pour les tours grisées si on peut pas les acheter
+        bool success = towerCost < money && playerCommunicant.CreateTower(type);;
+        
         if (success)
         {
-            
             money -= towerCost;
             if (PlayerUIManager.instance != null)
                 PlayerUIManager.instance.ChangeMoneyValue(money);
         }
 
+        cameraManager.unlock = true;
+        return success;
     }
+
+    
 
     public void AddMoney(int adding)
     {
@@ -67,4 +76,38 @@ public class PlayerCore : MonoBehaviour
     }
 
 
+    public void WantToCreate()
+    {
+        if (!cameraManager.unlock && cameraManager.MouseInOnRightEdge())
+        {
+            
+            return;
+        }
+    
+        Vector3 position = cameraManager.GetPositionFromMouse();
+
+        if (position == Vector3.zero)
+            return;
+
+
+        if (playerCommunicant.checkTile(position))
+        {
+            cameraManager.MoveHighlight();
+            cameraManager.unlock = false;
+
+            PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, -1}, {TowerType.SHOT, 4}}, this);
+        }
+        else
+        {
+            cameraManager.unlock = true;
+            PlayerUIManager.instance.HideTowerButton();
+        }
+ 
+    }
+
+    public void DontWantToCreate()
+    {
+        cameraManager.unlock = true;
+        PlayerUIManager.instance.HideTowerButton();
+    }
 }

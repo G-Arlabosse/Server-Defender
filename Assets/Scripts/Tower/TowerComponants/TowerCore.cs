@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class TowerCore : MonoBehaviour, IFactoryObject
+public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
 {
     [SerializeField] private CapsuleCollider detectionCollider;
     [SerializeField] private DetectionManager detectionManager;
@@ -29,7 +29,8 @@ public class TowerCore : MonoBehaviour, IFactoryObject
         get {return _range;} 
         set {
             _range = value;
-            detectionCollider.radius = value - 1;}
+            //detectionCollider.radius = value - 1;
+        }
     }
     private bool _flied;
 
@@ -39,7 +40,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject
         set
         {
             detectsAir = value;
-            detectionCollider.height = value ? FLY_HEIGHT : GROUND_HEIGHT;
+            //detectionCollider.height = value ? FLY_HEIGHT : GROUND_HEIGHT;
         }
     }
 

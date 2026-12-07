@@ -3,6 +3,56 @@
     "name": "InputMap",
     "maps": [
         {
+            "name": "TowerControl",
+            "id": "64b7ef67-593f-46e0-be54-fc3d36bc8b85",
+            "actions": [
+                {
+                    "name": "Select",
+                    "type": "Button",
+                    "id": "08d557bf-7bd9-4d8b-857a-bf8e68977e18",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Deselect",
+                    "type": "Button",
+                    "id": "262e1da9-7c5c-4e36-b2a1-fc2764d9a37e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "88a09c78-ce7a-46da-abda-733e86fe28ad",
+                    "path": "<Mouse>/{PrimaryAction}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Select",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d8b6d608-09d1-41b5-acd9-343d44dfdde8",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Deselect",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
             "name": "Camera",
             "id": "2cbbb96a-1bb7-468a-8aee-300cd17b9f41",
             "actions": [
@@ -20,6 +70,16 @@
                     "name": "Rotation",
                     "type": "Value",
                     "id": "3a72b9e5-9a40-4efb-b136-4126ecfce898",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "Zoom",
+                    "type": "Value",
+                    "id": "7be74a09-b3bc-41e3-8674-46b0bd7a73b2",
                     "expectedControlType": "Axis",
                     "processors": "",
                     "interactions": "",
@@ -115,35 +175,39 @@
                     "action": "Rotation",
                     "isComposite": false,
                     "isPartOfComposite": true
-                }
-            ]
-        },
-        {
-            "name": "TowerControl",
-            "id": "64b7ef67-593f-46e0-be54-fc3d36bc8b85",
-            "actions": [
+                },
                 {
-                    "name": "AddTower",
-                    "type": "Button",
-                    "id": "08d557bf-7bd9-4d8b-857a-bf8e68977e18",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                }
-            ],
-            "bindings": [
-                {
-                    "name": "",
-                    "id": "88a09c78-ce7a-46da-abda-733e86fe28ad",
-                    "path": "<Mouse>/{PrimaryAction}",
+                    "name": "1D Axis",
+                    "id": "d93b668b-4154-4883-a6a4-b1987fa00525",
+                    "path": "1DAxis",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AddTower",
-                    "isComposite": false,
+                    "action": "Zoom",
+                    "isComposite": true,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "2d7765f1-b4a7-4555-b835-37b78086e4e5",
+                    "path": "<Mouse>/scroll/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Zoom",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "b1549081-e6a9-43f0-885f-12c0b1a33caf",
+                    "path": "<Mouse>/scroll/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Zoom",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 }
             ]
         }
