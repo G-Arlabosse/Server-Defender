@@ -63,6 +63,7 @@ public class EventMap : MonoBehaviour
             return currentEventNode.childs;
         Debug.Log("generating new event map");
         startEvent = currentEventNode;
+        startEvent.floor = 0;
         eventMap = new List<MapEventNode>();
         GenerateEventMap();
         return currentEventNode.childs;

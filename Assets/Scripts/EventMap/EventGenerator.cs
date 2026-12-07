@@ -19,7 +19,7 @@ public static class EventGenerator
 
     private static BattleEvent GenerateBattleEvent(DifficultyType difficultyType, int levelId)
     {
-        BattleEvent battleEvent = new BattleEvent();
+        BattleEvent battleEvent = (BattleEvent)ScriptableObject.CreateInstance(typeof(BattleEvent));
         battleEvent.difficultyType = difficultyType;
         battleEvent.level = new Wave();
         int nbWaves = 1;
@@ -49,7 +49,7 @@ public static class EventGenerator
         Wave wave = new Wave();
         wave.duration = Random.Range(5f, 10f);
         wave.enemyType = EnemyType.Melee;
-        wave.nbEnemies = Random.Range(20, 60);
+        wave.nbEnemies = Random.Range(10, 30);
         return wave;
     }
 

@@ -108,6 +108,7 @@ public class LevelManager : MonoBehaviour
             }
         }
         enemiesKilled = 0;
+        timePassed = 0;
         StartCoroutine(PlayLevel(currentWaves));
         inLevel = true;
     }
