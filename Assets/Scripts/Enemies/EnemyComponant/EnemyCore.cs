@@ -11,6 +11,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
     private float hpMax = 5;
     public float hp = 5;
     private int money = 1;
+    private float speed;
 
     public EnemyType type = EnemyType.Melee;
 
@@ -63,6 +64,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
 
     public void Deactivate()
     {
+        Debug.Log("Get Deactivated BOZO !");
         OnDeath = null;
         alive = false;
         transform.position = new Vector3(-100,-100,-100);
@@ -117,7 +119,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
         //on va voir plus tard pour un mvt cool
         Vector3 velocity = Vector3.zero;
         //TODO : A changer pour faire un truc plus clean avec maxForce
-        const float speed = 3f;      
+        speed = 3f;      
         //const float maxForce = 10f;  
 
         direction.y = 0f;
@@ -137,6 +139,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
             velocity.y = 0f;
 
             transform.position += velocity * Time.fixedDeltaTime;
+            Debug.Log("Desired Velocity: " + desiredVelocity);
         }
         else
         {
