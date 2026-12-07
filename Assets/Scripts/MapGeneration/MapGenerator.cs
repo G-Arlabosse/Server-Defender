@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static MapGenerator;
 
 
 public class MapGenerator : MonoBehaviour
@@ -62,7 +63,7 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] private int startWidth = 20;
     [SerializeField] private int startHeigth = 20;
     [SerializeField] private int marginIncreaseFull = 15;
-    [SerializeField] private int marginIncreaseSmall = 5;
+    //[SerializeField] private int marginIncreaseSmall = 5;
     [SerializeField] private int minimumUncoverTreshold = 20;
 
     [SerializeField] private int distanceBetweenSpawn = 6;
@@ -92,11 +93,13 @@ public class MapGenerator : MonoBehaviour
     //Mounir addition :3 l'event
     public delegate void BasePlaced(Vector3Int position);
     public static event BasePlaced OnBasePlaced;
+    public delegate void UpdateMapFlow();
+    public static event UpdateMapFlow OnUpdateMapFlow;
 
-    private void Start()
-    {
-        GenerateMap();
-    }
+    //private void Start()
+    //{
+    //    GenerateMap();
+    //}
 
     public Vector2 GetStartPosition()
     {
@@ -207,6 +210,7 @@ public class MapGenerator : MonoBehaviour
     /// </summary>
     public void GenerateMap()
     {
+        Debug.Log("generating map");
         ResetMapData();
         
         while (!SetStartPosition())
@@ -219,8 +223,9 @@ public class MapGenerator : MonoBehaviour
         SetTileMap(currentMapArray);
         AddEnemySpawn();
         //Mounir addition :3 sera remplacé par un event
-        OnBasePlaced?.Invoke((new Vector3Int(startPosition.x, startPosition.y, 0))); 
+        OnBasePlaced?.Invoke((new Vector3Int(startPosition.x, startPosition.y, 0)));
         //Passe la position de la base pour FlowManager
+
     }
 
     /// <summary>
@@ -394,6 +399,7 @@ public class MapGenerator : MonoBehaviour
             }
             securityTimer = 0;
             UpdateTileMap(currentMapArray);
+            OnUpdateMapFlow?.Invoke();
             lvOfExpension++;
             MoveEnemySpawnPoint(enemySpawns.OrderBy(p => Vector2Int.Distance(p,startPosition)).FirstOrDefault());
         }
@@ -503,6 +509,12 @@ public class MapGenerator : MonoBehaviour
             RemoveEnemyTile(spawnToRemove);
             PlaceEnemySpawn();
         }
+    }
+
+    public void RemoveEnemySpawn(Vector2Int spawnToRemove)
+    {
+        enemySpawns.Remove(spawnToRemove);
+        RemoveEnemyTile(spawnToRemove);
     }
 
     private void PlaceEnemySpawn()

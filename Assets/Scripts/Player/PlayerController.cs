@@ -25,4 +25,12 @@ public class PlayerController : MonoBehaviour
     {
         playerCore.DontWantToCreate();
     }
+
+    private void OnExit()
+    {
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #endif
+        Application.Quit();
+    }
 }
