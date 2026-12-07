@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Assertions;
+using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
 
@@ -39,7 +40,9 @@ public class PlayerCore : MonoBehaviour
     {
         if (GraphEditorUI.Instance != null &&
             GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return false;
-        
+        if (UIEventMap.Instance != null && UIEventMap.Instance.IsPointerOverUI()) return false;
+        int towerCost = 5; 
+
 
         return true;
     }
