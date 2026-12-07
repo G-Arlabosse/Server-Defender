@@ -164,6 +164,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SingleTargeting
       objectReference: {fileID: 0}
+    - target: {fileID: 5118262807168986945, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      propertyPath: detectionCollider
+      value: 
+      objectReference: {fileID: 6396157934640365863}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4703209182362425626, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
@@ -210,14 +214,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5084228978821896969}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68fceec0b819df5439ab3c20b89ad644, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShooterManager
   towerCore: {fileID: 5002282357517074425}
   projectile: {fileID: 3157576460989440240, guid: c523ed077280b024ab3dffdece7b72b0, type: 3}
-  head: {fileID: 0}
+  head: {fileID: 8505163764195400043}
 --- !u!114 &-8676870386579486155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233,7 +237,7 @@ MonoBehaviour:
   statsManager: {fileID: 3741936988119694246}
   towerCore: {fileID: 5002282357517074425}
   projectile: {fileID: 3157576460989440240, guid: c523ed077280b024ab3dffdece7b72b0, type: 3}
-  head: {fileID: 0}
+  head: {fileID: 8505163764195400043}
 --- !u!114 &3741936988119694246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,3 +277,8 @@ MonoBehaviour:
   changeStats:
     m_PersistentCalls:
       m_Calls: []
+--- !u!136 &6396157934640365863 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 6534620160889557407, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+  m_PrefabInstance: {fileID: 174538308710600888}
+  m_PrefabAsset: {fileID: 0}

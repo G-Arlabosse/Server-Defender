@@ -35,8 +35,8 @@ public class GraphEditorUI : MonoBehaviour
     public Vector2 basePosition = Vector2.zero;
     private const float minWidth = 200f;
     private const float minHeight = 150f;
-    [Range(minWidth, 1000f)]    public float width = 400f;
-    [Range(minHeight, 1000f)]   public float height = 300f;
+    [Range(minWidth, 1000f)]    public float width = 600f;
+    [Range(minHeight, 1000f)]   public float height = 450f;
     [Range(0.2f, 1f)]           public float opacity = 0.7f;
 
     [Header("Text (optional)")]
@@ -83,6 +83,7 @@ public class GraphEditorUI : MonoBehaviour
         catcher = new VisualElement();
         catcher.StretchToParentSize();
         catcher.RegisterCallback<PointerDownEvent>(OnWorldClick);
+        catcher.pickingMode = PickingMode.Ignore;
         root.Add(catcher);
 
         // 2) Small top bar
@@ -216,8 +217,14 @@ public class GraphEditorUI : MonoBehaviour
         }
         if (go == null) return null;
 
-        var graph = go.GetComponentInParent<BlueprintGraph>();
+        var tower = go.GetComponentInParent<TowerCore>();    // or whatever sits on the tower root
+        if (tower == null) return null;                      // not a tower: not editable
+
+        var graph = tower.GetComponent<BlueprintGraph>();
+        //var graph = go.GetComponentInParent<BlueprintGraph>();
         if (graph == null && autoAddGraph) graph = go.AddComponent<BlueprintGraph>();
+        //Debug.Log($"Click hit '{go.name}' -> graph on '{graph?.name}' (id {graph?.GetInstanceID()})", graph);
+        Debug.Log($"Ray hit '{go.name}' (root '{go.transform.root.name}') -> graph on '{graph?.name}' #{graph?.GetInstanceID()}", go);
         return graph;
     }
 

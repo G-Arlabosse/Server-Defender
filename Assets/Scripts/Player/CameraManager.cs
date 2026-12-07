@@ -70,6 +70,30 @@ public class CameraManager : MonoBehaviour
         return Vector3.zero;
     }
 
+
+    private float screenWidth = Screen.width;
+    public bool MouseInOnRightEdge()
+    {
+        Vector3 mousePosition = Mouse.current.position.ReadValue();
+
+        return mousePosition.x > screenWidth * 0.8f;
+
+    }
+
+    public void MoveHighlight()
+    {
+        if (tileHighlight != null)
+        {
+            Vector3 mouseWorldPos = GetPositionFromMouse();
+
+            if (mouseWorldPos == Vector3.zero) 
+                tileHighlight.transform.position = new Vector3(0, -1f, 0);
+            else
+                tileHighlight.transform.position = TilesManager.GetCenterPosition(mouseWorldPos) + new Vector3(0, 0.6f, 0); 
+        
+        }
+    }
+
     public void Update()
     {
 
@@ -114,12 +138,7 @@ public class CameraManager : MonoBehaviour
         // update the position of the tile highlight to match the mouse position
         if (tileHighlight != null && unlock)
         {
-            Vector3 mouseWorldPos = GetPositionFromMouse();
-
-            if (mouseWorldPos == Vector3.zero) 
-                tileHighlight.transform.position = new Vector3(0, -1f, 0);
-            else
-                tileHighlight.transform.position = TilesManager.GetCenterPosition(mouseWorldPos) + new Vector3(0, 0.6f, 0); 
+            MoveHighlight();
         }
 
     }

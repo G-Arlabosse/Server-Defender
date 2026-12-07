@@ -7,9 +7,19 @@
             "id": "64b7ef67-593f-46e0-be54-fc3d36bc8b85",
             "actions": [
                 {
-                    "name": "AddTower",
+                    "name": "Select",
                     "type": "Button",
                     "id": "08d557bf-7bd9-4d8b-857a-bf8e68977e18",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Deselect",
+                    "type": "Button",
+                    "id": "262e1da9-7c5c-4e36-b2a1-fc2764d9a37e",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -25,7 +35,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AddTower",
+                    "action": "Select",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d8b6d608-09d1-41b5-acd9-343d44dfdde8",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Deselect",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

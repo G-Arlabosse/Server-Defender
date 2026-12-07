@@ -412,29 +412,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6113371178638179699, guid: f4680b887536b45468e3a193b8325feb, type: 3}
-      propertyPath: m_UseColorTemperature
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 9120942776651512912, guid: f4680b887536b45468e3a193b8325feb, type: 3}
       propertyPath: m_Name
       value: HightLight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3959618027619356422, guid: f4680b887536b45468e3a193b8325feb, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f4680b887536b45468e3a193b8325feb, type: 3}

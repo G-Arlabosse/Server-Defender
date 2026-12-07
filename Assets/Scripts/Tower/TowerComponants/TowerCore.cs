@@ -29,7 +29,8 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
         get {return _range;} 
         set {
             _range = value;
-            detectionCollider.radius = value - 1;}
+            //detectionCollider.radius = value - 1;
+        }
     }
     private bool _flied;
 
@@ -39,7 +40,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
         set
         {
             detectsAir = value;
-            detectionCollider.height = value ? FLY_HEIGHT : GROUND_HEIGHT;
+            //detectionCollider.height = value ? FLY_HEIGHT : GROUND_HEIGHT;
         }
     }
 
