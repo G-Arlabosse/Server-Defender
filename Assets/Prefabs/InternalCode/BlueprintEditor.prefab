@@ -64,7 +64,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3827949821844141968}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91ac0f7d7d48cae4b8d470e8e47af5b5, type: 3}
   m_Name: 
@@ -83,14 +83,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GraphEditorUI
   cam: {fileID: 0}
-  autoAddGraph: 1
+  autoAddGraph: 0
   autoLoadOnStart: 1
   autoSaveOnQuit: 1
   autoSaveOnClose: 1
   side: 0
   basePosition: {x: 100, y: 100}
-  width: 300
-  height: 200
+  width: 400
+  height: 300
   opacity: 0.7
   fontAsset: {fileID: 0}
   font: {fileID: 0}

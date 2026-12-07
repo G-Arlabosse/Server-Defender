@@ -4,6 +4,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class PlayerUIManager : MonoBehaviour
 {
@@ -26,18 +27,23 @@ public class PlayerUIManager : MonoBehaviour
         if (playerDocument == null)
         {
             playerDocument = GetComponent<UIDocument>();
-            
+
             //Assert.IsNotNull(playerDocument, "player UI document is null");
         }
 
-        moneyValue = (Label) playerDocument.rootVisualElement.Q("MoneyValue");
-        lifeValue = (Label) playerDocument.rootVisualElement.Q("LifeValue");
+        moneyValue = (Label)playerDocument.rootVisualElement.Q("MoneyValue");
+        lifeValue = (Label)playerDocument.rootVisualElement.Q("LifeValue");
 
         TowerContainer = playerDocument.rootVisualElement.Q("ButtonContainer");
+        TowerContainer.RegisterCallback<PointerDownEvent>(TestFunc);
         TowerContainer.visible = false;
     }
 
-    
+    private void TestFunc(PointerDownEvent evt)
+    {
+        Debug.Log("PointerDownEvent on TowerContainer");
+        //evt.StopPropagation();
+    }
 
     public void ChangeMoneyValue(int newValue)
     { moneyValue.text = newValue.ToString(); }
@@ -51,7 +57,7 @@ public class PlayerUIManager : MonoBehaviour
         TowerContainer.Clear();
         this.player = player;
 
-        foreach(TowerType type in towerList.Keys)
+        foreach (TowerType type in towerList.Keys)
         {
             var button = new Button();
             button.RegisterCallback<ClickEvent>(evt => ReturnType(type));
@@ -60,17 +66,25 @@ public class PlayerUIManager : MonoBehaviour
         }
 
         TowerContainer.visible = true;
+        //TowerContainer.pickingMode = PickingMode.Position;
     }
 
     public void HideTowerButton()
     {
         TowerContainer.visible = false;
+        //TowerContainer.pickingMode = PickingMode.Ignore;
     }
 
 
-    private void ReturnType(TowerType towerType) 
-    { 
+    private void ReturnType(TowerType towerType)
+    {
         TowerContainer.visible = false;
-        player?.CreateTower(towerType); 
+        player?.CreateTower(towerType);
+        ChangeSortingOrder(0);
+    }
+
+    public void ChangeSortingOrder(int newOrder)
+    {
+        playerDocument.sortingOrder = newOrder;
     }
 }

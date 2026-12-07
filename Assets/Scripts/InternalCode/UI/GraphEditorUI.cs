@@ -46,6 +46,8 @@ public class GraphEditorUI : MonoBehaviour
     public Font font;
 
     VisualElement root, panel, viewHost;
+    // Catcher for UI clicks
+    public VisualElement catcher;
     Label title;
     bool isOpen;
     BlueprintGraph current;
@@ -60,8 +62,6 @@ public class GraphEditorUI : MonoBehaviour
     private Vector3 resizeStartPos;
     private Vector2 resizeStartSize;
 
-    // Catcher for UI clicks
-    private VisualElement catcher;
 
 
     private void Awake()
@@ -71,6 +71,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnEnable()
     {
+        Debug.Log("GraphEditorUI OnEnable");
         root = GetComponent<UIDocument>().rootVisualElement;
         root.Clear();
         views.Clear();
@@ -83,7 +84,6 @@ public class GraphEditorUI : MonoBehaviour
         catcher = new VisualElement();
         catcher.StretchToParentSize();
         catcher.RegisterCallback<PointerDownEvent>(OnWorldClick);
-        catcher.pickingMode = PickingMode.Ignore;
         root.Add(catcher);
 
         // 2) Small top bar
@@ -181,6 +181,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnWorldClick(PointerDownEvent e)
     {
+        Debug.Log($"World click at {e.position} (button {e.button})");
         if (e.button != 0) return;
         var graph = PickGraph(e.position);
         if (graph != null) Open(graph); 
@@ -189,6 +190,7 @@ public class GraphEditorUI : MonoBehaviour
 
     public bool IsPointerOverUI(Vector2 screenPos)
     {
+        Debug.Log($"IsPointerOverUI at {screenPos}");
         if (root == null || root.panel == null) return false;
 
         var p = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screenPos.x, Screen.height - screenPos.y));
@@ -232,6 +234,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void Open(BlueprintGraph g)
     {
+        Debug.Log($"Open graph '{g.name}' #{g.GetInstanceID()}");
         // forget views of objects that no longer exist
         foreach (var dead in views.Keys.Where(k => k == null).ToList())
         {
@@ -298,7 +301,7 @@ public class GraphEditorUI : MonoBehaviour
 
     public void OnPointerDown(PointerDownEvent e, Mode newMode)
     {
-        print("Down");
+        print("Pointer Down");
         if (e.button == 0)
         {
             grabOffset = panel.WorldToLocal(e.position);
@@ -313,7 +316,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnPointerMove(PointerMoveEvent e)
     {
-        print("Move");
+        print("Pointer Move");
         if (currentMode == Mode.Dragging)
         {
             Vector3 newPos = e.position - grabOffset;
@@ -329,7 +332,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnPointerUp(PointerUpEvent e)
     {
-        print("Up");
+        print("Pointer Up");
         currentMode = Mode.None;
     }
 }

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3206858840549242780}
   - component: {fileID: 6534620160889557407}
   - component: {fileID: -2497177261666565176}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TowerTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -112,7 +112,7 @@ GameObject:
   - component: {fileID: 3757324446399864249}
   - component: {fileID: 647327269026214063}
   - component: {fileID: 2493672233093693328}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}

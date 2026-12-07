@@ -42,7 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6306375882467635143}
   - component: {fileID: 1818476110772245544}
-  - component: {fileID: 2706741028592642365}
+  - component: {fileID: 6398342492343216508}
   m_Layer: 0
   m_Name: UIPlayer
   m_TagString: Untagged
@@ -88,7 +88,7 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &2706741028592642365
+--- !u!114 &6398342492343216508
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -97,7 +97,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8824437213092609538}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d06ec9e8d2249024088d9621340ae1d5, type: 3}
+  m_Script: {fileID: 11500000, guid: 30c2f2f773ebf3d4fb324d0f80860a82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUIManager
   playerDocument: {fileID: 1818476110772245544}
