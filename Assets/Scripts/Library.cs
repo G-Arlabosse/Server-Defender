@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using UnityEngine;
 
 public class Library<T, TEnum> : MonoBehaviour where T : MonoBehaviour where TEnum : struct, System.Enum
 {
-    public static Dictionary<TEnum, UnitInput> library = new Dictionary<TEnum, UnitInput>();
+    public Dictionary<TEnum, UnitInput> library = new Dictionary<TEnum, UnitInput>();
 
     [Serializable]
     public class UnitInput
@@ -83,14 +84,19 @@ public class Library<T, TEnum> : MonoBehaviour where T : MonoBehaviour where TEn
         UpdateList();
     }
 
-    static public UnitInput getAllInfo(TEnum type)
+    public UnitInput GetAllInfo(TEnum type)
     {
         return library[type];
     }
     
 
-    static public GameObject get(TEnum type)
+    public GameObject Get(TEnum type)
     {
         return library[type].gameObject;
+    }
+
+    public bool Contains(TEnum type)
+    {
+        return library.Keys.Contains(type);
     }
 }

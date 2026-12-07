@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour, IFactoryObject<TEnum> where TEnum : struct, System.Enum
 {
+    [SerializeField] private Library<T, TEnum> library;
     [SerializeField] private int nmbPrepared;
     private Dictionary<TEnum,List<T>> components = new Dictionary<TEnum,List<T>>();
     
@@ -14,11 +16,11 @@ public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour,
 
     private T Create(TEnum type)
     {
-        if (Library<T,TEnum>.library == null) return null;
+        if (library == null) return null;
 
-        if (!Library<T,TEnum>.library.Keys.Contains(type)) return null;
+        if (!library.Contains(type)) return null;
 
-        GameObject gameObject = Instantiate(Library<T,TEnum>.get(type), DEFAULT_POSITION, Quaternion.identity);
+        GameObject gameObject = Instantiate(library.Get(type), DEFAULT_POSITION, Quaternion.identity);
 
         T component = gameObject.GetComponent<T>();
         component.Deactivate();
@@ -30,10 +32,11 @@ public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour,
 
     public virtual T GetOne(TEnum type)
     {
-        int count = components.Count;
+        int count = components[type].Count;
 
         for (int i = 0 ; i < count ; i ++)
         {
+            
             if (!components[type][i].gameObject.activeSelf)
             {
                 return components[type][i];
@@ -51,6 +54,11 @@ public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour,
     private void Start()
     {
         instance = this;
+
+        if (library == null)
+        {
+            library = GetComponent<Library<T,TEnum>>();
+        }
 
         foreach (TEnum type in System.Enum.GetValues(typeof(TEnum)))
         {
