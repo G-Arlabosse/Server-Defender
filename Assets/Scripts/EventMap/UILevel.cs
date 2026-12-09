@@ -9,16 +9,12 @@ public class UILevel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI levelTimer;
     [SerializeField] private TextMeshProUGUI waveTimer;
 
-    private Canvas canvas;
+    [SerializeField] private Canvas canvas;
     private float timer;
     private float timerWave;
     private int nbWave = 0;
 
-    private void Start()
-    {
-        canvas = GetComponent<Canvas>();
-    }
-
+    
     public void HideLevelUI()
     {
         canvas.enabled = false;
@@ -48,6 +44,9 @@ public class UILevel : MonoBehaviour
                 break;
             case DifficultyType.HARD:
                 levelTitle.text = "Hard battle";
+                break;
+            default:
+                levelTitle.text = "Normal battle";
                 break;
         }
         nbWave = 0;
