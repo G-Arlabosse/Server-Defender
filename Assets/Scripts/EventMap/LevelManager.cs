@@ -32,6 +32,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private EnemyManager enemyManager;
     [SerializeField] private UIEventMap uiEventMap;
+    [SerializeReference] private UILevel uiLevel;
     
 
     private Event currentEvent;
@@ -65,6 +66,7 @@ public class LevelManager : MonoBehaviour
                 inLevel = false;
                 enemyManager.DespawnEnemy();
                 uiEventMap.GenerateEventMapInterface(eventMap.GetNextNodes());
+                uiLevel.HideLevelUI();
             }
             else
             {
@@ -97,7 +99,7 @@ public class LevelManager : MonoBehaviour
     private void SetLevel(BattleEvent battleEvent) 
     {
         //Debug.Log("set level");
-        currentLevelDuration = battleEvent.TotalDuration() + 10f;
+        currentLevelDuration = battleEvent.TotalDuration() + 20f;
         currentLevelEnemies = battleEvent.TotalEnemies();
         currentWaves = battleEvent.level.waves;
         while (battleEvent.nbSpawner != mapGenerator.GetEnemySpawns().Count)
@@ -115,6 +117,8 @@ public class LevelManager : MonoBehaviour
         timePassed = 0;
         StartCoroutine(PlayLevel(currentWaves));
         inLevel = true;
+        uiLevel.ShowLevelUI();
+        uiLevel.SetLevelUI(battleEvent);
     }
 
     
@@ -127,6 +131,7 @@ public class LevelManager : MonoBehaviour
             {
                 Debug.Log("nouvelle vague");
                 Debug.Log("durée : " + wave.duration);
+                uiLevel.SetLevelUIWave(wave);
                 enemyManager.SetSpawningRoutine(wave.nbEnemies, wave.duration);
                 yield return new WaitForSeconds(wave.duration);
             } else

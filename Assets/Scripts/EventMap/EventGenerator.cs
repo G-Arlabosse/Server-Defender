@@ -38,8 +38,8 @@ public static class EventGenerator
 
         for (int i=0; i< nbWaves; i++) 
         {
-            battleEvent.level.waves.Add(WaveGeneration());
             battleEvent.level.waves.Add(CreateEmptyWave());
+            battleEvent.level.waves.Add(WaveGeneration());
         }
         return battleEvent;
     }
