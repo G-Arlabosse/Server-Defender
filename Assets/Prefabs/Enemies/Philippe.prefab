@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3957607946690453038}
   - component: {fileID: 8795053204888985278}
   m_Layer: 6
-  m_Name: EnemyTest
+  m_Name: Philippe
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
