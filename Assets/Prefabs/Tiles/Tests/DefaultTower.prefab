@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1398910490574003154}
   - component: {fileID: 2299806843851426141}
   m_Layer: 7
-  m_Name: DefaultTestTile
+  m_Name: DefaultTower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
