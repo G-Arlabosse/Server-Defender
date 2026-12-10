@@ -270,9 +270,10 @@ public class FlowManager : MonoBehaviour
         return moveDir.normalized;
     }
 
-    
     public bool IsTowerLegal()
     {
+        //Convert 2D position to 3D position
+
         //Convert 2D to 3D position
         List<Vector3Int> enemySpawnsList = new List<Vector3Int>();
         //Convert 2D to 3D position
@@ -280,17 +281,27 @@ public class FlowManager : MonoBehaviour
         {
             enemySpawnsList.Add(new Vector3Int(enemySpawn.x, enemySpawn.y, 0));
         }
-
+        foreach(var enemySpawn in enemySpawnsList)
+        {
+            if (!IsTowerLegalLing(enemySpawn))
+            {
+                //Debug.Log("Placement de tour illégal, un spawn d'ennemi ne peut pas atteindre une cible.");
+                return false;
+            }
+        }
+        //Debug.Log("HAPPY, Toutes les targets sont reachable !!!");
+        return true;
+    }
+    private bool IsTowerLegalLing(Vector3Int enemySpawn)
+    {
 
         //Run multi BFS
 
         Dictionary<Vector3Int, int> map = new Dictionary<Vector3Int, int>();
         map.Clear();
         List<Vector3Int> queue = new List<Vector3Int>();
-        foreach (var enemySpawn in enemySpawnsList)
-        {
-            if (!map.ContainsKey(enemySpawn)) { queue.Add(enemySpawn); map[enemySpawn] = 0; }
-        }
+        queue.Add(enemySpawn);
+        map[enemySpawn] = 0;
         gridTilemap.CompressBounds();
         BoundsInt bounds = gridTilemap.cellBounds;
         //Cpabien Djikstra multi source
@@ -340,14 +351,11 @@ public class FlowManager : MonoBehaviour
 
         foreach (var target in targets)
         {
-            Debug.Log("Target " + target);
             if (!map.ContainsKey(target))
             {
-                Debug.Log("Target " + target + " is unreachable from enemy spawns.");
                 return false; // A target is unreachable
             }
         }
-        Debug.Log("HAPPY, Toutes les targets sont reachable !!!");
         return true; // All targets are reachable
     }
 }
