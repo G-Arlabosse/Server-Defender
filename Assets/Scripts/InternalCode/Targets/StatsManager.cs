@@ -75,7 +75,7 @@ public class StatsManager : MonoBehaviour
     [HideInInspector] public float critMultMult = 1;
 
 
-    public UnityEvent changeStats;
+    [HideInInspector] public UnityEvent changeStats;
 
     private void Start()
     {
