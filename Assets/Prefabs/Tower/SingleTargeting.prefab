@@ -175,6 +175,7 @@ MonoBehaviour:
   debug: 0
   projectileType: 0
   head: {fileID: 7806698316592042082}
+  pivotHead: {fileID: 3648060716136632755}
 --- !u!114 &7395932202934861473 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7264223245827141145, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
@@ -281,6 +282,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4758890163281436934}
   m_SourcePrefab: {fileID: 100100000, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
+--- !u!1 &3648060716136632755 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2906256742553614553, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
+  m_PrefabInstance: {fileID: 7280742800996669076}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7097915445870522751 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
