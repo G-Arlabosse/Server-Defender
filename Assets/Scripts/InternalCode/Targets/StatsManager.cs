@@ -116,12 +116,16 @@ public class StatsManager : MonoBehaviour
 
     public void CalcStats()
     {
+        Debug.Log("Calculating stats...");
+        Debug.Log("Base stats: MaxHealthBase=" + maxHealthBase + ", DamageBase=" + damageBase + ", SpeedBase=" + speedBase + ", AttackSpeedBase=" + attackSpeedBase + ", CritChanceBase=" + critChanceBase + ", CritMultBase=" + critMultBase);
         maxHealth = (maxHealthBase + maxHealthAdd) * maxHealthMult;
         damage = (damageBase + damageAdd) * damageMult;
         speed = (speedBase + speedAdd) * speedMult;
         attackSpeed = (attackSpeedBase + attackSpeedAdd) * attackSpeedMult;
         critChance = (critChanceBase + critChanceAdd) * critChanceMult;
         critMult = (critMultBase + critMultAdd) * critMultMult;
+
+        Debug.Log("Calculated stats...");
         changeStats?.Invoke();
     }
 

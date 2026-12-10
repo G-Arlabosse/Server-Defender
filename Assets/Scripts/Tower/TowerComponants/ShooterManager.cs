@@ -33,7 +33,8 @@ public abstract class ShooterManager : BehaviorManager
             Debug.LogError("StatsManager component is missing on " + gameObject.name);
         }
         statsManager.changeStats.AddListener(OnUpdateStats);
-        statsManager.changeStats.Invoke();
+        statsManager.CalcStats(); // Calculate stats on start
+        //statsManager.changeStats.Invoke();
 
         if (towerCore == null)
             towerCore = GetComponent<TowerCore>();

@@ -19,6 +19,7 @@ public class TowerBehaviorManager : BehaviorManager
 
     protected override void Start()
     {
+        Debug.Log("TowerBehaviorManager Start called on " + gameObject.name);
         statsManager = GetComponent<StatsManager>();
         if (statsManager == null)
         {
@@ -26,7 +27,8 @@ public class TowerBehaviorManager : BehaviorManager
         }
 
         statsManager.changeStats.AddListener(OnUpdateStats);
-        statsManager.changeStats.Invoke(); // Initialize stats on start
+        statsManager.CalcStats(); // Calculate stats on start
+        //statsManager.changeStats.Invoke(); // Initialize stats on start
 
         if (towerCore == null)
         {
