@@ -53,6 +53,7 @@ public abstract class ShooterManager : BehaviorManager
 
         if (canShoot)
         {
+            print("shoot");
             #if UNITY_EDITOR
             if (debug)
                 Attack(null);

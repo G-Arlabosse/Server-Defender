@@ -122,7 +122,6 @@ GameObject:
   m_Component:
   - component: {fileID: 344172021139593511}
   - component: {fileID: 5118262807168986945}
-  - component: {fileID: 3206858840549242780}
   - component: {fileID: -2497177261666565176}
   - component: {fileID: 7264223245827141145}
   m_Layer: 8
@@ -146,6 +145,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5279462673558963747}
+  - {fileID: 1899206022613019532}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5118262807168986945
@@ -160,22 +160,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0877b950ddd1cbe4faefdbb078b25704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerCorp
-  detectionCollider: {fileID: 0}
-  detectionManager: {fileID: 3206858840549242780}
+  detectionCollider: {fileID: 4240044110749959135}
+  detectionManager: {fileID: 3434228126558094547}
   targets: []
---- !u!114 &3206858840549242780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4963770512448261041}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c7c2e7f8043edf4ab1010abaf58c381, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tower
-  towerCore: {fileID: 5118262807168986945}
 --- !u!114 &-2497177261666565176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,3 +215,72 @@ MonoBehaviour:
   changeStats:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &7803833801059894589
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1899206022613019532}
+  - component: {fileID: 4240044110749959135}
+  - component: {fileID: 3434228126558094547}
+  m_Layer: 2
+  m_Name: Collision
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1899206022613019532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7803833801059894589}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 344172021139593511}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &4240044110749959135
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7803833801059894589}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3434228126558094547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7803833801059894589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7c2e7f8043edf4ab1010abaf58c381, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tower
+  towerCore: {fileID: 5118262807168986945}

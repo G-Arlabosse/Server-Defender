@@ -1036,7 +1036,7 @@ PrefabInstance:
       objectReference: {fileID: 8204488512836810811, guid: 7516a818082afb1469a10718e9f291ba, type: 3}
     - target: {fileID: 6725844553118609667, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: m_Name
-      value: Grid
+      value: MapManager
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -21,8 +21,6 @@ public class ShooterSingle : ShooterManager
     override protected void Start()
     {
         base.Start();
-
-        //Assert.IsNotNull(projectile);
         projectileFactory = Factory<Projectile, ProjectileType>.instance;
 
         if (head == null)
@@ -38,6 +36,11 @@ public class ShooterSingle : ShooterManager
     override protected void _attack()
     {
         EnemyCore target = towerCore.GetOneTarget();
+
+        if (projectileFactory == null)
+        {
+            projectileFactory = ProjectileFactory.instance;
+        }
 
         Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
 

@@ -91,10 +91,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
-    - target: {fileID: 5118262807168986945, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
-      propertyPath: detectionCollider
-      value: 
-      objectReference: {fileID: 5002675572888742453}
     - target: {fileID: 5279462673558963747, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.125
@@ -284,9 +280,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4758890163281436934}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5002675572888742453}
   m_SourcePrefab: {fileID: 100100000, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
 --- !u!4 &7097915445870522751 stripped
 Transform:
@@ -320,29 +313,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!136 &5002675572888742453
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7623200887224052677}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 2
-  m_Height: 8
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &8856907346948885458 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2296953796956003654, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
