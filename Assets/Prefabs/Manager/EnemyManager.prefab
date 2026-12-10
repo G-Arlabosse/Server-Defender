@@ -64,6 +64,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e043a0b2b5e169541a85eed034fd0ce2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyFactory
+  library: {fileID: 8505563194871088134}
   nmbPrepared: 3
 --- !u!114 &882516787341468835
 MonoBehaviour:
