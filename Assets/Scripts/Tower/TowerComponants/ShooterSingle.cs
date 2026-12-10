@@ -13,10 +13,7 @@ public class ShooterSingle : ShooterManager
     /// Can be null. If it's null, the tower shoots from the center of it gameObject.
     /// </summary>
     [SerializeField] private GameObject head;
-    [SerializeField] private GameObject pivotHead;
-
     private Vector3 shootFrom;
-    private  EnemyCore lastEnemy;
 
 
     private Factory<Projectile, ProjectileType> projectileFactory;
@@ -36,10 +33,8 @@ public class ShooterSingle : ShooterManager
     /// <summary>
     /// Call when need to shoot the next bullet
     /// </summary>
-    override protected void _attack()
+    override protected void _attack(EnemyCore target)
     {
-        lastEnemy = towerCore.GetOneTarget();
-
         if (projectileFactory == null)
         {
             projectileFactory = ProjectileFactory.instance;
@@ -47,19 +42,9 @@ public class ShooterSingle : ShooterManager
 
         Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
 
-        new_proj.Activate(lastEnemy, shootFrom);
+        new_proj.Activate(target, shootFrom);
         
-    }
 
-    private void Update()
-    {
-        if (lastEnemy != null)
-        {
-            if (pivotHead != null)
-            {
-                pivotHead.transform.LookAt(lastEnemy.transform.position);
-            }
-        }
     }
 
 }

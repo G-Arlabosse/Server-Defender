@@ -114,7 +114,7 @@ MonoBehaviour:
   statsManager: {fileID: 8725163309893703306}
   towerCore: {fileID: 6547685920726030290}
   animationTower: {fileID: 6651759199609951168}
-  debug: 1
+  debug: 0
 --- !u!114 &6547685920726030290 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5118262807168986945, guid: 0ab36275084653341a4116d0337e50b0, type: 3}

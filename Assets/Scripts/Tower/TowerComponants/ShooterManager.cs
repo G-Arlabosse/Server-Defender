@@ -8,7 +8,7 @@ public abstract class ShooterManager : BehaviorManager
     [SerializeField] protected TowerCore towerCore;
     [SerializeField] protected Animator animationTower;
 
-    abstract protected void _attack();
+    abstract protected void _attack(EnemyCore target);
 
     #if UNITY_EDITOR
     [SerializeField] protected bool debug = false;
@@ -19,7 +19,7 @@ public abstract class ShooterManager : BehaviorManager
 
     if (animationTower != null)
         animationTower.SetTrigger("Attack");
-        _attack();
+        _attack(target);
     }
 
     override protected void Start()
@@ -53,7 +53,6 @@ public abstract class ShooterManager : BehaviorManager
 
         if (canShoot)
         {
-            print("shoot");
             #if UNITY_EDITOR
             if (debug)
                 Attack(null);
