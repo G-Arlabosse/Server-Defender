@@ -1022,6 +1022,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5888343637973456412, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
+      propertyPath: datas.Array.data[0].gameObject
+      value: 
+      objectReference: {fileID: 4963770512448261041, guid: 7e955a8e2b0116b43b9cfcf5c21bc9e4, type: 3}
     - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: tiles.Array.data[0].gameObject
       value: 
