@@ -70,7 +70,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnEnable()
     {
-        Debug.Log("GraphEditorUI OnEnable");
+        //Debug.Log("GraphEditorUI OnEnable");
         root = GetComponent<UIDocument>().rootVisualElement;
         root.Clear();
         views.Clear();
@@ -189,7 +189,7 @@ public class GraphEditorUI : MonoBehaviour
 
     public bool IsPointerOverUI(Vector2 screenPos)
     {
-        Debug.Log($"IsPointerOverUI at {screenPos}");
+        //Debug.Log($"IsPointerOverUI at {screenPos}");
         if (root == null || root.panel == null) return false;
 
         var p = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screenPos.x, Screen.height - screenPos.y));

@@ -46,6 +46,11 @@ public class PlayerCore : MonoBehaviour
 
         return true;
     }
+    public bool clickOnTile()
+    {
+        cameraManager.GetPositionFromMouse();
+        return clickOnTile(selectedPosition);
+    }
 
     public bool CreateTower(TowerType type)
     {

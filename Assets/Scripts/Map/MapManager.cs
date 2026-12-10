@@ -37,6 +37,7 @@ public class MapManager : MonoBehaviour
         // Can't create a tower if the TilesManager doesn't exist
         if (tilesManager == null) return false;
 
+        print(positionSaved == Vector3.zero);
         if (positionSaved == Vector3.zero) return false;
 
         if (!tilesManager.CanPlaceTowerAndPlace(positionSaved)) return false;

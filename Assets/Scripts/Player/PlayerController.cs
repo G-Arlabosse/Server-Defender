@@ -33,4 +33,11 @@ public class PlayerController : MonoBehaviour
         #endif
         Application.Quit();
     }
+
+    private void OnPlaceWall()
+    {
+        playerCore.WantToCreate();
+        playerCore.CreateTower(TowerType.WALL);
+
+    }
 }
