@@ -5,11 +5,11 @@ public class ShooterArea : ShooterManager
 {
 
 
-    override protected void _attack()
+    override protected void _attack(EnemyCore target)
     {
-        foreach(EnemyCore target in towerCore.targets)
+        foreach(EnemyCore enemy in towerCore.targets)
         {
-            target.TakeDamage(damage);
+            enemy.TakeDamage(damage);
         }
         
     }

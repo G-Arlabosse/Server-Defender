@@ -33,10 +33,8 @@ public class ShooterSingle : ShooterManager
     /// <summary>
     /// Call when need to shoot the next bullet
     /// </summary>
-    override protected void _attack()
+    override protected void _attack(EnemyCore target)
     {
-        EnemyCore target = towerCore.GetOneTarget();
-
         if (projectileFactory == null)
         {
             projectileFactory = ProjectileFactory.instance;
