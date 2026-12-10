@@ -135,6 +135,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4963770512448261041, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       insertIndex: 3
       addedObject: {fileID: 1243548893720233890}
+    - targetCorrespondingSourceObject: {fileID: 4963770512448261041, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3388307133375618393}
   m_SourcePrefab: {fileID: 100100000, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
 --- !u!4 &480384378158172575 stripped
 Transform:
@@ -175,7 +178,20 @@ MonoBehaviour:
   debug: 0
   projectileType: 0
   head: {fileID: 7806698316592042082}
-  pivotHead: {fileID: 3648060716136632755}
+  headRotation: {fileID: 3388307133375618393}
+--- !u!114 &3388307133375618393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5084228978821896969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f72433fd9868574b934f75c9050af0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeadRotation
+  headPivot: {fileID: 3648060716136632755}
 --- !u!114 &7395932202934861473 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7264223245827141145, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
@@ -246,6 +262,22 @@ PrefabInstance:
     - target: {fileID: -3360064308280844044, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3360064308280844044, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -3360064308280844044, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -3360064308280844044, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3360064308280844044, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -593805553369664768, guid: 08c20bff1e9342048b9c74f5465b60a5, type: 3}
       propertyPath: m_Name

@@ -14,6 +14,7 @@ public class ShooterSingle : ShooterManager
     /// </summary>
     [SerializeField] private GameObject head;
     private Vector3 shootFrom;
+    [SerializeField] private HeadRotation headRotation;
 
 
     private Factory<Projectile, ProjectileType> projectileFactory;
@@ -28,6 +29,8 @@ public class ShooterSingle : ShooterManager
         else
             shootFrom = head.transform.position;
 
+        if (headRotation == null)
+            headRotation = GetComponent<HeadRotation>();
     }
 
     /// <summary>
@@ -35,6 +38,7 @@ public class ShooterSingle : ShooterManager
     /// </summary>
     override protected void _attack(EnemyCore target)
     {
+        headRotation.SetLookAt(target);
         if (projectileFactory == null)
         {
             projectileFactory = ProjectileFactory.instance;
@@ -43,8 +47,9 @@ public class ShooterSingle : ShooterManager
         Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
 
         new_proj.Activate(target, shootFrom);
-        
 
     }
+
+
 
 }
