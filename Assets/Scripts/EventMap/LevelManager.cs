@@ -129,8 +129,8 @@ public class LevelManager : MonoBehaviour
         {
             if(wave.waves.Count == 0)
             {
-                Debug.Log("nouvelle vague");
-                Debug.Log("durée : " + wave.duration);
+                //Debug.Log("nouvelle vague");
+                //Debug.Log("durée : " + wave.duration);
                 uiLevel.SetLevelUIWave(wave);
                 enemyManager.SetSpawningRoutine(wave.nbEnemies, wave.duration);
                 yield return new WaitForSeconds(wave.duration);

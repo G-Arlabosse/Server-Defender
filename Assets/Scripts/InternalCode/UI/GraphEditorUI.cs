@@ -180,7 +180,7 @@ public class GraphEditorUI : MonoBehaviour
 
     void OnWorldClick(PointerDownEvent e)
     {
-        Debug.Log($"World click at {e.position} (button {e.button})");
+        //Debug.Log($"World click at {e.position} (button {e.button})");
         if (e.button != 0) return;
         var graph = PickGraph(e.position);
         if (graph != null) Open(graph); 

@@ -29,7 +29,7 @@ public static class BlueprintSaveSystem
         }
 
         Write(file);
-        Debug.Log($"Blueprints: saved {saved} graph(s) to {FilePath}");
+        //Debug.Log($"Blueprints: saved {saved} graph(s) to {FilePath}");
     }
 
     // Restores graphs onto their objects. Objects that don't have a BlueprintGraph yet get one.
@@ -60,7 +60,7 @@ public static class BlueprintSaveSystem
             if (BlueprintSerializer.Load(entry.graph, graph.nodes)) loaded++;
         }
 
-        Debug.Log($"Blueprints: loaded {loaded} graph(s) from {FilePath}");
+        //Debug.Log($"Blueprints: loaded {loaded} graph(s) from {FilePath}");
         return loaded;
     }
 

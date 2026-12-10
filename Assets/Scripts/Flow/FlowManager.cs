@@ -7,6 +7,7 @@ using UnityEngine.Tilemaps;
 public class FlowManager : MonoBehaviour
 {
     [SerializeField] private TilesManager tilesManager;
+    [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private Tilemap gridTilemap;
     private List<Vector3Int> targets = new List<Vector3Int>();
     private Dictionary<Vector3Int, int> distanceMapMelee = new Dictionary<Vector3Int, int>();
@@ -267,5 +268,86 @@ public class FlowManager : MonoBehaviour
         moveDir.y = 0f;
         //Debug.Log($"cell {cellPos} dist {activeMap[cellPos]} -> {bestNeighbor} dist {activeMap[bestNeighbor]}");
         return moveDir.normalized;
+    }
+
+    
+    public bool IsTowerLegal()
+    {
+        //Convert 2D to 3D position
+        List<Vector3Int> enemySpawnsList = new List<Vector3Int>();
+        //Convert 2D to 3D position
+        foreach (var enemySpawn in mapGenerator.GetEnemySpawns())
+        {
+            enemySpawnsList.Add(new Vector3Int(enemySpawn.x, enemySpawn.y, 0));
+        }
+
+
+        //Run multi BFS
+
+        Dictionary<Vector3Int, int> map = new Dictionary<Vector3Int, int>();
+        map.Clear();
+        List<Vector3Int> queue = new List<Vector3Int>();
+        foreach (var enemySpawn in enemySpawnsList)
+        {
+            if (!map.ContainsKey(enemySpawn)) { queue.Add(enemySpawn); map[enemySpawn] = 0; }
+        }
+        gridTilemap.CompressBounds();
+        BoundsInt bounds = gridTilemap.cellBounds;
+        //Cpabien Djikstra multi source
+        while (queue.Count > 0)
+        {
+            bestIndex = 0;
+            for (int i = 1; i < queue.Count; i++)
+            {
+                if (map[queue[i]] < map[queue[bestIndex]])
+                {
+                    bestIndex = i;
+                }
+            }
+            Vector3Int current = queue[bestIndex];
+            queue.RemoveAt(bestIndex);
+            currentDist = map[current];
+            //Check neighbors in all 8 directions
+            foreach (var dir in directions)
+            {
+                Vector3Int neighbor = current + dir;
+                stepCost = (dir.x != 0 && dir.y != 0) ? 14 : 10;
+                if (!bounds.Contains(neighbor)) continue;
+                if (!CanTraverseCell(neighbor, false)) continue;
+                if (!CanStepDiagonally(current, dir, false)) continue;
+                newDist = currentDist + stepCost;
+                if (!map.ContainsKey(neighbor) || newDist < map[neighbor])
+                {
+                    map[neighbor] = newDist;
+                    if (!queue.Contains(neighbor))
+                    {
+                        queue.Add(neighbor); //COME HERE !! crochet de Chopper
+                    }
+                }
+            }
+        }
+
+        //Check if all enemy spawns can reach a target
+
+        /*
+        //check all map keys
+        foreach (var key in map.Keys)
+        {
+            Debug.Log("Key " + key + " has distance " + map[key]);
+        }
+        //End Check
+        */
+
+        foreach (var target in targets)
+        {
+            Debug.Log("Target " + target);
+            if (!map.ContainsKey(target))
+            {
+                Debug.Log("Target " + target + " is unreachable from enemy spawns.");
+                return false; // A target is unreachable
+            }
+        }
+        Debug.Log("HAPPY, Toutes les targets sont reachable !!!");
+        return true; // All targets are reachable
     }
 }

@@ -6,6 +6,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private MapCommunicant mapCommunicant;
     [SerializeField] private TilesManager tilesManager;
     [SerializeField] private TowerManager towerManager;
+    [SerializeField] private FlowManager flowManager;
 
     private Vector3 positionSaved = Vector3.zero;
     public delegate void UpdateTowerFlow();
@@ -45,6 +46,8 @@ public class MapManager : MonoBehaviour
         towerManager.CreateTower(positionSaved, type);
         //Mounir addition :3 l'event update flow
         OnUpdateTowerFlow?.Invoke();
+        //Mounir addition :3 check if the tower placement is legal
+        bool test = flowManager.IsTowerLegal();
         return true;
     }
 

@@ -22,7 +22,7 @@ public class UIPickDebugger : MonoBehaviour
 
     void OnPointerDown(PointerDownEvent evt)
     {
-        Debug.Log($"[PointerDown] target: {Describe(evt.target as VisualElement)}");
+        //Debug.Log($"[PointerDown] target: {Describe(evt.target as VisualElement)}");
         LogStack(evt.position);
 
         var capturing = root.panel.GetCapturingElement(evt.pointerId) as VisualElement;
@@ -37,7 +37,7 @@ public class UIPickDebugger : MonoBehaviour
 
         var screen = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
         var panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, screen);
-        Debug.Log("[Polling click]");
+        //Debug.Log("[Polling click]");
         LogStack(panelPos);
     }
 
@@ -47,9 +47,9 @@ public class UIPickDebugger : MonoBehaviour
         root.panel.PickAll(panelPos, picked);   // all pickable elements under the pointer
         var top = root.panel.Pick(panelPos);
 
-        Debug.Log($"Top element: {Describe(top)}");
+        /*Debug.Log($"Top element: {Describe(top)}");
         foreach (var ve in picked)
-            Debug.Log($"   under pointer: {Describe(ve)}");
+            Debug.Log($"   under pointer: {Describe(ve)}");*/
     }
 
     static string Describe(VisualElement ve)
