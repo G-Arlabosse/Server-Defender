@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class BaseStats
+public class Stats
 {
     public float maxHealth;
     public float damage;
@@ -9,7 +9,7 @@ public class BaseStats
     public float attackSpeed;
     public float critChance;
     public float critMult;
-    public BaseStats(float maxHealth, float damage, float speed, float attackSpeed, float critChance, float critMult)
+    public Stats(float maxHealth, float damage, float speed, float attackSpeed, float critChance, float critMult)
     {
         this.maxHealth = maxHealth;
         this.damage = damage;
@@ -17,6 +17,16 @@ public class BaseStats
         this.attackSpeed = attackSpeed;
         this.critChance = critChance;
         this.critMult = critMult;
+    }
+
+    public Stats(float value)
+    {
+        this.maxHealth = value;
+        this.damage = value;
+        this.speed = value;
+        this.attackSpeed = value;
+        this.critChance = value;
+        this.critMult = value;
     }
 }
 
@@ -43,39 +53,37 @@ public class StatsMod
 
 public class StatsManager : MonoBehaviour
 {
+    public Stats stats = new Stats(0);
+    public Stats baseStats = new Stats(0);
+    public Stats addModStats = new Stats(0);
+    public Stats multModStats = new Stats(1);
 
-    [HideInInspector] public float maxHealth;
-    public float maxHealthBase;
-    [HideInInspector] public float maxHealthAdd = 0;
-    [HideInInspector] public float maxHealthMult = 1;
 
-    [HideInInspector] public float damage;
-    public float damageBase;
-    [HideInInspector] public float damageAdd = 0;
-    [HideInInspector] public float damageMult = 1;
+    [SerializeField] private float maxHealthBase;
 
-    [HideInInspector] public float speed;
-    public float speedBase;
-    [HideInInspector] public float speedAdd = 0;
-    [HideInInspector] public float speedMult = 1;
+    [SerializeField] private float damageBase;
 
-    [HideInInspector] public float attackSpeed;
-    public float attackSpeedBase;
-    [HideInInspector] public float attackSpeedAdd = 0;
-    [HideInInspector] public float attackSpeedMult = 1;
+    [SerializeField] private float speedBase;
 
-    [HideInInspector] public float critChance;
-    public float critChanceBase;
-    [HideInInspector] public float critChanceAdd = 0;
-    [HideInInspector] public float critChanceMult = 1;
+    [SerializeField] private float attackSpeedBase;
 
-    [HideInInspector] public float critMult;
-    public float critMultBase;
-    [HideInInspector] public float critMultAdd = 0;
-    [HideInInspector] public float critMultMult = 1;
+    [SerializeField] private float critChanceBase;
+
+    [SerializeField] private float critMultBase;
 
 
     [HideInInspector] public UnityEvent changeStats;
+
+    private void Awake()
+    {
+        baseStats.maxHealth = maxHealthBase;
+        baseStats.damage = damageBase;
+        baseStats.speed = speedBase;
+        baseStats.attackSpeed = attackSpeedBase;
+        baseStats.critChance = critChanceBase;
+        baseStats.critMult = critMultBase;
+        changeStats?.Invoke();
+    }
 
     private void Start()
     {
@@ -85,83 +93,75 @@ public class StatsManager : MonoBehaviour
         }
     }
 
-    public void SetBaseStats(BaseStats bs)
+    public void SetBaseStats(Stats bs)
     {
-        maxHealthBase = bs.maxHealth;
-        damageBase = bs.damage;
-        speedBase = bs.speed;
-        attackSpeedBase = bs.attackSpeed;
-        critChanceBase = bs.critChance;
-        critMultBase = bs.critMult;
+        baseStats = bs;
 
         changeStats?.Invoke();
     }
 
     public void SetStatMods(StatsMod mods)
     {
-        maxHealthAdd = mods.maxHealthAdd;
-        maxHealthMult = mods.maxHealthMult;
-        damageAdd = mods.damageAdd;
-        damageMult = mods.damageMult;
-        speedAdd = mods.speedAdd;
-        speedMult = mods.speedMult;
-        attackSpeedAdd = mods.attackSpeedAdd;
-        attackSpeedMult = mods.attackSpeedMult;
-        critChanceAdd = mods.critChanceAdd;
-        critChanceMult = mods.critChanceMult;
-        critMultAdd = mods.critMultAdd;
-        critMultMult = mods.critMultMult;
+        addModStats.maxHealth = mods.maxHealthAdd;
+        multModStats.maxHealth = mods.maxHealthMult;
+        addModStats.damage = mods.damageAdd;
+        multModStats.damage = mods.damageMult;
+        addModStats.speed = mods.speedAdd;
+        multModStats.speed = mods.speedMult;
+        addModStats.attackSpeed = mods.attackSpeedAdd;
+        multModStats.attackSpeed = mods.attackSpeedMult;
+        addModStats.critChance = mods.critChanceAdd;
+        multModStats.critChance = mods.critChanceMult;
+        addModStats.critMult = mods.critMultAdd;
+        multModStats.critMult = mods.critMultMult;
         changeStats?.Invoke();
     }
 
     public void CalcStats()
     {
-        Debug.Log("Calculating stats...");
-        Debug.Log("Base stats: MaxHealthBase=" + maxHealthBase + ", DamageBase=" + damageBase + ", SpeedBase=" + speedBase + ", AttackSpeedBase=" + attackSpeedBase + ", CritChanceBase=" + critChanceBase + ", CritMultBase=" + critMultBase);
-        maxHealth = (maxHealthBase + maxHealthAdd) * maxHealthMult;
-        damage = (damageBase + damageAdd) * damageMult;
-        speed = (speedBase + speedAdd) * speedMult;
-        attackSpeed = (attackSpeedBase + attackSpeedAdd) * attackSpeedMult;
-        critChance = (critChanceBase + critChanceAdd) * critChanceMult;
-        critMult = (critMultBase + critMultAdd) * critMultMult;
+        stats.maxHealth = (baseStats.maxHealth + addModStats.maxHealth) * multModStats.maxHealth;
+        stats.damage = (baseStats.damage + addModStats.damage) * multModStats.damage;
+        stats.speed = (baseStats.speed + addModStats.speed) * multModStats.speed;
+        stats.attackSpeed = (baseStats.attackSpeed + addModStats.attackSpeed) * multModStats.attackSpeed;
+        stats.critChance = (baseStats.critChance + addModStats.critChance) * multModStats.critChance;
+        stats.critMult = (baseStats.critMult + addModStats.critMult) * multModStats.critMult;
 
-        Debug.Log("Calculated stats...");
         changeStats?.Invoke();
     }
 
     public void SetMaxHealth(float value)
     {
-        maxHealth = value;
+        stats.maxHealth = value;
         changeStats?.Invoke();
     }
 
     public void SetDamage(float value)
     {
-        damage = value;
+        stats.damage = value;
         changeStats?.Invoke();
     }
 
     public void SetSpeed(float value)
     {
-        speed = value;
+        stats.speed = value;
         changeStats?.Invoke();
     }
 
     public void SetAttackSpeed(float value)
     {
-        attackSpeed = value;
+        stats.attackSpeed = value;
         changeStats?.Invoke();
     }
 
     public void SetCritChance(float value)
     {
-        critChance = value;
+        stats.critChance = value;
         changeStats?.Invoke();
     }
 
     public void SetCritMult(float value)
     {
-        critMult = value;
+        stats.critMult = value;
         changeStats?.Invoke();
     }
 

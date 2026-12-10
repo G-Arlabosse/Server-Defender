@@ -18,14 +18,14 @@ public abstract class BehaviorManager : MonoBehaviour
 
     protected void OnUpdateStats()
     {
-        maxHealth = statsManager.maxHealth;
+        maxHealth = statsManager.stats.maxHealth;
         health = maxHealth;
-        damage = statsManager.damage;
-        speed = statsManager.speed;
-        attackSpeed = statsManager.attackSpeed;
+        damage = statsManager.stats.damage;
+        speed = statsManager.stats.speed;
+        attackSpeed = statsManager.stats.attackSpeed;
         reloadTime = 1f/attackSpeed;
-        critChance = statsManager.critChance;
-        critMult = statsManager.critMult;
+        critChance = statsManager.stats.critChance;
+        critMult = statsManager.stats.critMult;
         Debug.Log($"Stats updated: MaxHealth={maxHealth}, Damage={damage}, Speed={speed}, AttackSpeed={attackSpeed}, CritChance={critChance}, CritMult={critMult}");
     }
 
