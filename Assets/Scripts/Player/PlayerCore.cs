@@ -97,7 +97,7 @@ public class PlayerCore : MonoBehaviour
             cameraManager.MoveHighlight();
             cameraManager.unlock = false;
 
-            PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, -1}, {TowerType.SHOT, 4}}, this);
+            PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, 8}, {TowerType.SHOT, 4}, {TowerType.STOMP, 3}}, this);
         }
         else
         {

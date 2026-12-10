@@ -3,53 +3,69 @@
 using System;
 using UnityEngine;
 
-public abstract class ShooterManager : MonoBehaviour
+public abstract class ShooterManager : BehaviorManager
 {
     [SerializeField] protected TowerCore towerCore;
     [SerializeField] protected Animator animationTower;
-    
-    [SerializeField] protected float fireRate = 1;
-    protected float reloadTime = 0;
-    [SerializeField] protected float dmg = 2;
 
-    abstract protected void _shoot();
+    abstract protected void _attack();
 
     #if UNITY_EDITOR
-    [SerializeField] private bool debug = false;
+    [SerializeField] protected bool debug = false;
     #endif
 
-    public void Shoot()
+    override protected void Attack(EnemyCore target)
     {
 
     if (animationTower != null)
         animationTower.SetTrigger("Attack");
-    _shoot();
+        _attack();
     }
 
-    private void Start()
+    override protected void Start()
     {
+        
+
+        if (statsManager == null)
+        {
+            statsManager = GetComponent<StatsManager>();
+
+            Debug.LogError("StatsManager component is missing on " + gameObject.name);
+        }
+        statsManager.changeStats.AddListener(OnUpdateStats);
+        statsManager.changeStats.Invoke();
+
         if (towerCore == null)
             towerCore = GetComponent<TowerCore>();
+
+        if (statsManager == null)
+            statsManager = GetComponent<StatsManager>();
     }
 
     void Update()
     {
         #if UNITY_EDITOR
-        bool canShoot = (towerCore.GetNmbTarget() != 0 || debug) && reloadTime == 0;
+        bool canShoot = (towerCore.GetNmbTarget() != 0 || debug) && reloadTime <= 0;
         #else
-        bool canShoot = towerCore.GetNmbTarget() != 0 && reloadTime == 0;
+        bool canShoot = towerCore.GetNmbTarget() != 0 && reloadTime <= 0;
         #endif
 
         if (canShoot)
         {
-            print("shoot");
-            Shoot();
-            reloadTime = fireRate;
+            #if UNITY_EDITOR
+            if (debug)
+                Attack(null);
+            else
+                Attack(towerCore.GetOneTarget());
+            #else
+            Attack(towerCore.GetOneTarget());
+            #endif
+            reloadTime += 1f/attackSpeed;
+            print(reloadTime);
         }
-        else if (reloadTime != 0)
+        else if (reloadTime > 0)
         {
             reloadTime -= Time.deltaTime;
-            reloadTime = Mathf.Max(0, reloadTime);
         }
     }
 

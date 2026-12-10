@@ -1,15 +1,15 @@
 using UnityEngine;
 using Unity.Collections;
 
-public class ShooterAreaManager : ShooterManager
+public class ShooterArea : ShooterManager
 {
 
 
-    override protected void _shoot()
+    override protected void _attack()
     {
         foreach(EnemyCore target in towerCore.targets)
         {
-            target.TakeDamage(dmg);
+            target.TakeDamage(damage);
         }
         
     }

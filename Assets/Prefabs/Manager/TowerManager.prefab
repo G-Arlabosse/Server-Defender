@@ -11,6 +11,9 @@ GameObject:
   - component: {fileID: 1843942113781783412}
   - component: {fileID: 6142167732885850478}
   - component: {fileID: 271096808622688555}
+  - component: {fileID: 3056558375627108751}
+  - component: {fileID: 7062842320345545180}
+  - component: {fileID: 4277952308579200204}
   m_Layer: 0
   m_Name: TowerManager
   m_TagString: Untagged
@@ -45,8 +48,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12ee622edac4c41469d73614d27131a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerFactories
-  baseTower: {fileID: 4963770512448261041, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
-  tilesManager: {fileID: 0}
+  library: {fileID: 0}
+  nmbPrepared: 0
 --- !u!114 &271096808622688555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59,3 +62,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d041dd6b2310a045b99a60704e94040, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerManager
+  towerFactory: {fileID: 0}
+--- !u!114 &3056558375627108751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8030374413555774535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ab8654c2e1d1844ba7c1c6a850f39a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileLibrary
+  datas:
+  - id: 0
+    gameObject: {fileID: 3157576460989440240, guid: c523ed077280b024ab3dffdece7b72b0, type: 3}
+--- !u!114 &7062842320345545180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8030374413555774535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00e17fae912839048978758d012ae620, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileFactory
+  library: {fileID: 0}
+  nmbPrepared: 0
+--- !u!114 &4277952308579200204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8030374413555774535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3c79f2bf569c6f439f85e4aad130331, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerLibrary
+  datas:
+  - id: 0
+    gameObject: {fileID: 0}
+  - id: 1
+    gameObject: {fileID: 0}
+  - id: 2
+    gameObject: {fileID: 0}

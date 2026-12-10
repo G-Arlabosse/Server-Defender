@@ -17,6 +17,9 @@ public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
     /// </summary>
     private void Update()
     {
+        if (target == null)
+            return;
+
         if (target.gameObject.activeSelf)
         {
             transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);

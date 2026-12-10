@@ -23,6 +23,7 @@ public abstract class BehaviorManager : MonoBehaviour
         damage = statsManager.damage;
         speed = statsManager.speed;
         attackSpeed = statsManager.attackSpeed;
+        reloadTime = 1f/attackSpeed;
         critChance = statsManager.critChance;
         critMult = statsManager.critMult;
         Debug.Log($"Stats updated: MaxHealth={maxHealth}, Damage={damage}, Speed={speed}, AttackSpeed={attackSpeed}, CritChance={critChance}, CritMult={critMult}");

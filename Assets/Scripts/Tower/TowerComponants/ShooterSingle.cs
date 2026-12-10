@@ -1,0 +1,49 @@
+using System.Collections.Generic;
+using UnityEngine;
+using Unity.Collections;
+
+public class ShooterSingle : ShooterManager
+{
+
+    /// <summary>
+    /// Can't be null !
+    /// </summary>
+    [SerializeField] private ProjectileType projectileType;
+    /// <summary>
+    /// Can be null. If it's null, the tower shoots from the center of it gameObject.
+    /// </summary>
+    [SerializeField] private GameObject head;
+    private Vector3 shootFrom;
+
+
+    private Factory<Projectile, ProjectileType> projectileFactory;
+
+    override protected void Start()
+    {
+        base.Start();
+
+        //Assert.IsNotNull(projectile);
+        projectileFactory = Factory<Projectile, ProjectileType>.instance;
+
+        if (head == null)
+            shootFrom = transform.position;
+        else
+            shootFrom = head.transform.position;
+
+    }
+
+    /// <summary>
+    /// Call when need to shoot the next bullet
+    /// </summary>
+    override protected void _attack()
+    {
+        EnemyCore target = towerCore.GetOneTarget();
+
+        Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
+
+        new_proj.Activate(target, shootFrom);
+        
+
+    }
+
+}

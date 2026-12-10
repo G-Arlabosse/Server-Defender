@@ -5,27 +5,22 @@ public enum TowerType {WALL, SHOT, STOMP}
 public class TowerManager : MonoBehaviour
 {
     
-    [SerializeField] private MapManager mapManager;
+    //[SerializeField] private MapManager mapManager;
 
 
     [SerializeField] private TowerFactory towerFactory;
 
 
-
-
-
     private void Start()
     {
-        if (mapManager == null)
+        /*if (mapManager == null)
         {
             mapManager = GetComponent<MapManager>();
-            Debug.Assert(mapManager != null, "MapManager component is missing from the GameObject.");
-        }
+        }*/
 
         if (towerFactory == null)
         {
             towerFactory = GetComponent<TowerFactory>();
-            Debug.Assert(towerFactory != null, "TowerFactory component is missing from the GameObject.");
         }
     }
 
@@ -33,7 +28,7 @@ public class TowerManager : MonoBehaviour
     {
 
         TowerCore tower = towerFactory.GetOne(type);
-        tower.Activate(position);
+        tower.Activate(position + new Vector3(0,0.5f,0));
         BlueprintGraph bg = tower.gameObject.GetComponent<BlueprintGraph>();
         if (bg != null)
         {

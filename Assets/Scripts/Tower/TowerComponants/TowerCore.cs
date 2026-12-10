@@ -29,7 +29,8 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
         get {return _range;} 
         set {
             _range = value;
-            detectionCollider.radius = value - 1;
+            if (detectionCollider != null)
+                detectionCollider.radius = value - 1;
         }
     }
 
