@@ -4,13 +4,20 @@ using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
 
+public delegate void EventHandle(int data);
+
 public class EnemyManager : MonoBehaviour
 {
     private List<EnemyCore> activeEnemies = new List<EnemyCore>();
+
+    [Header("Manager components")]
     [SerializeField] private FlowManager flowManager;
     [SerializeField] private TilesManager tilesManager;
     [SerializeField] private EnemyFactory enemyFactory;
-    [SerializeField] private EnemiesCommunicant enemiesCommunicant;
+
+    [Space(5)]
+    [Header("Mediator")]
+    [SerializeField] private Mediator mediator;
 
     private Vector3 baseGoal; 
 
@@ -29,12 +36,6 @@ public class EnemyManager : MonoBehaviour
             baseGoal = tilesManager.GetPositionBase();
 
         }
-        else
-        {
-            Debug.LogError("TilesManager is not assigned in EnemyManager.");
-        }
-
-        //SpawnEnemy();
 
     }
 
@@ -45,9 +46,6 @@ public class EnemyManager : MonoBehaviour
             if (enemy != null && enemy.alive)
             {
                 Vector3 moveDir = flowManager.GetMoveDirection(enemy.transform.position, enemy.type);
-                //Debug.Log("Enemy Position: " + enemy.transform.position + ", Move Direction: " + moveDir);
-                //Debug.Log(tilesManager.getPositionBase());
-                //Debug.Log("Movedir" + moveDir);
                 enemy.Move(moveDir);
             }
         }
@@ -69,7 +67,7 @@ public class EnemyManager : MonoBehaviour
             activeEnemies.Add(newEnemy);
         }
 
-        newEnemy.OnDeath += enemiesCommunicant.getPlayerMoneyAdding();
+        mediator.connectEnemyToPlayer(newEnemy);
         newEnemy.OnDeath += LevelManager.Instance.OnEnemyKilled();
         newEnemy.baseLocation = baseGoal;
 
@@ -115,7 +113,6 @@ public class EnemyManager : MonoBehaviour
 
     public void DespawnEnemy()
     {
-
         enemyFactory.DisableAll();
     }
 

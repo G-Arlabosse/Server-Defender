@@ -9,27 +9,35 @@ using UnityEngine.UIElements;
 
 public class PlayerCore : MonoBehaviour
 {
-
-    [SerializeField] private PlayerCommunicant playerCommunicant;
+    
+    [Header("Player components")]
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CameraManager cameraManager;
 
-    
+    [Space(5)]
+    [Header("Mediator")]
+    [SerializeField] private Mediator mediator;
 
     private int money = 100;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (playerCommunicant == null)
-        {
-            playerCommunicant = GetComponent<PlayerCommunicant>();
-            Assert.IsNotNull(playerCommunicant, "PlayerCommunicant component is missing from the GameObject.");
-        }
         if (playerController == null)
         {
             playerController = GetComponent<PlayerController>();
             Assert.IsNotNull(playerController, "PlayerController component is missing from the GameObject.");
+        }
+
+        if (cameraManager == null)
+        {
+            cameraManager = GetComponent<CameraManager>();
+            Assert.IsNotNull(cameraManager, "CameraManager component is missing from the GameObject.");
+        }
+
+        if (mediator == null)
+        {
+            mediator = Mediator.instance;
         }
 
     }
@@ -41,14 +49,12 @@ public class PlayerCore : MonoBehaviour
         if (GraphEditorUI.Instance != null &&
             GraphEditorUI.Instance.IsPointerOverUI(Input.mousePosition)) return false;
         if (UIEventMap.Instance != null && UIEventMap.Instance.IsPointerOverUI()) return false;
-        int towerCost = 5; 
-
 
         return true;
     }
     public bool clickOnTile()
     {
-        cameraManager.GetPositionFromMouse();
+        selectedPosition = cameraManager.GetPositionFromMouse();
         return clickOnTile(selectedPosition);
     }
 
@@ -59,7 +65,7 @@ public class PlayerCore : MonoBehaviour
 
         // Check si on peut payer la tour
         //TODO Mettre l'option pour les tours grisées si on peut pas les acheter
-        bool success = towerCost < money && playerCommunicant.CreateTower(type);;
+        bool success = towerCost < money && mediator.CreateTower(selectedPosition, type);;
         
         if (success)
         {
@@ -97,10 +103,11 @@ public class PlayerCore : MonoBehaviour
             return;
 
 
-        if (playerCommunicant.checkTile(position))
+        if (mediator.CheckTile(position))
         {
             cameraManager.MoveHighlight();
             cameraManager.unlock = false;
+            selectedPosition = position;
 
             PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, 8}, {TowerType.SHOT, 4}, {TowerType.STOMP, 3}}, this);
         }

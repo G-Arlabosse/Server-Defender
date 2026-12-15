@@ -28,7 +28,7 @@ public class TowerManager : MonoBehaviour
     {
 
         TowerCore tower = towerFactory.GetOne(type);
-        tower.Activate(position + new Vector3(0,0.5f,0));
+        tower.Activate(position);
         BlueprintGraph bg = tower.gameObject.GetComponent<BlueprintGraph>();
         if (bg != null)
         {

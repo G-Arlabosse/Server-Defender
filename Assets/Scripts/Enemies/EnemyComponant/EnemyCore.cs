@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public delegate void EventHandle(int data);
+
 public enum EnemyType { Melee, Flying, Ranged }
 public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
 {
