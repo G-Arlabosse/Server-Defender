@@ -12,17 +12,9 @@ public class SerialHandler : MonoBehaviour
     private const float OpenAttemptDelay = 5;
     private float _lastOpenAttemptTime = -OpenAttemptDelay;
 
-    [SerializeField] private Component river;
-    private Rigidbody2D _riverRigidbody2D;
-    private SpriteRenderer _riverSprite;
-
-    //[SerializeField] private LightController lightController;
 
     void Start()
     {
-        _riverRigidbody2D = river.GetComponentInParent<Rigidbody2D>();
-        _riverSprite = river.GetComponentInParent<SpriteRenderer>();
-
         _serial = new SafeSerial(serialPort, baudrate);
         // Guarantee that the newline is common across environments.
         _serial.NewLine = "\n";
@@ -72,10 +64,10 @@ public class SerialHandler : MonoBehaviour
 
         switch (header)
         {
-            case "river":
+            case "StartLevel":
                 if (arguments.Length != 1)
                 {
-                    Debug.LogError($"Expected 1 argument for \"river\", got {arguments.Length}");
+                    Debug.LogError($"Expected 1 argument for \"StartLevel\", got {arguments.Length}");
                     return;
                 }
 
@@ -83,15 +75,11 @@ public class SerialHandler : MonoBehaviour
                 switch (arguments[0])
                 {
                     case "0":
-                        _riverRigidbody2D.simulated = false;
-                        //_riverSprite.color = RiverColors.Dry;
                         break;
                     case "1":
-                        _riverRigidbody2D.simulated = true;
-                        //_riverSprite.color = RiverColors.Wet;
                         break;
                     default:
-                        Debug.LogError($"Unknown argument for \"river\" : {arguments[0]}");
+                        Debug.LogError($"Unknown argument for \"StartLevel\" : {arguments[0]}");
                         return;
                 }
 

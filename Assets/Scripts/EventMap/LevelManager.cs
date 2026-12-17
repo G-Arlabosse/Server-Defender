@@ -48,13 +48,13 @@ public class LevelManager : MonoBehaviour
         mapGenerator.GenerateMap();
         uiEventMap.DisableInterface();
         eventMap.GenerateEventMap();
-        currentEvent = eventMap.GetCurrentEvent();
+        //currentEvent = eventMap.GetCurrentEvent();
         //Debug.Log(currentEvent);
 
-        if (currentEvent.GetType() == typeof(BattleEvent))
-        {
-            SetLevel((BattleEvent)currentEvent);
-        }
+        //if (currentEvent.GetType() == typeof(BattleEvent))
+        //{
+        //    SetLevel((BattleEvent)currentEvent);
+        //}
     }
 
     private void Update()
@@ -94,6 +94,13 @@ public class LevelManager : MonoBehaviour
         uiEventMap.DisableInterface();
         mapGenerator.IncreaseMap();
 
+    }
+
+    public void OnNextEventIoTSelected(BattleEvent battleEvent)
+    {
+        currentEvent = battleEvent;
+        SetLevel((BattleEvent)currentEvent);
+        mapGenerator.IncreaseMap();
     }
 
     private void SetLevel(BattleEvent battleEvent) 
