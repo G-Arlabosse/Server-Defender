@@ -71,17 +71,9 @@ public class SerialHandler : MonoBehaviour
                     return;
                 }
 
-                // Note that this is a switch on the *characters* 0 and 1, not the numbers !
-                switch (arguments[0])
-                {
-                    case "0":
-                        break;
-                    case "1":
-                        break;
-                    default:
-                        Debug.LogError($"Unknown argument for \"StartLevel\" : {arguments[0]}");
-                        return;
-                }
+                int enemy_count = int.Parse(arguments[0], CultureInfo.InvariantCulture);
+
+                LevelManager.Instance.OnNextEventIoTSelected(EventGenerator.CreateIoTEvent(enemy_count));
 
                 break;
             /*
