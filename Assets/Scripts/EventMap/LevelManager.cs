@@ -32,8 +32,9 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private EnemyManager enemyManager;
     [SerializeField] private UIEventMap uiEventMap;
-    [SerializeReference] private UILevel uiLevel;
-    
+    [SerializeField] private UILevel uiLevel;
+
+    [SerializeField] private SerialHandler serialHandler;
 
     private Event currentEvent;
     private float currentLevelDuration;
@@ -157,15 +158,8 @@ public class LevelManager : MonoBehaviour
     private void AddEnemyKilled(int a)
     {
         enemiesKilled++;
+        serialHandler.SetLedInfo(currentLevelEnemies - enemiesKilled);
+
     }
 
-    public int GetNbEnnemies()
-    {
-        return currentLevelEnemies;
-    }
-
-    public int GetCurrentEnnemiesKilled()
-    {
-        return enemiesKilled;
-    }
 }

@@ -91,6 +91,11 @@ public class SerialHandler : MonoBehaviour
         _serial.WriteLine(newState ? "LED ON" : "LED OFF");
     }
 
+    public void SetLedInfo(int nbEnnemyLeft)
+    {
+        _serial.WriteLine("ENEMIES_LEFT " + nbEnnemyLeft.ToString());
+    }
+
     private void OnDestroy()
     {
         _serial.Close();
