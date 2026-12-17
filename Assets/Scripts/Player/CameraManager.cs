@@ -99,6 +99,11 @@ public class CameraManager : MonoBehaviour
         }
     }
 
+    public void SetCameraMouvement(Vector2 movement)
+    {
+        cameraMovement = movement;
+    }
+
     public void Update()
     {
 

@@ -61,7 +61,7 @@ public static class EventGenerator
         return wave;
     }
 
-    public static BattleEvent CreateIoTEvent(int nbEnnemis = 10, float enemySpeedMultiplier = 1f)
+    public static BattleEvent CreateIoTEvent(int nbEnnemis = 10)
     {
         BattleEvent battleEvent = new BattleEvent();
         battleEvent.nbSpawner = 2;
@@ -70,6 +70,7 @@ public static class EventGenerator
         wave.duration = 15f;
         battleEvent.level = new Wave();
         battleEvent.level.waves.Add(wave);
+        battleEvent.difficultyType = DifficultyType.IOT;
         return battleEvent;
     } 
 }

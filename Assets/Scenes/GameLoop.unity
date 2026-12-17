@@ -497,6 +497,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1437252445836389148, guid: aeefebd8337025e4db766b51f1d36771, type: 3}
   m_PrefabInstance: {fileID: 727191264}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &727191269 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1450963608706053069, guid: aeefebd8337025e4db766b51f1d36771, type: 3}
+  m_PrefabInstance: {fileID: 727191264}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a925db1a691457c4097d1d825d8b7794, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
 --- !u!1 &1043751870
 GameObject:
   m_ObjectHideFlags: 0
@@ -1017,6 +1028,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SerialHandler
   serialPort: COM5
   baudrate: 115200
+  cameraManager: {fileID: 727191269}
+  cameraSpeed: 10
 --- !u!4 &1773976498
 Transform:
   m_ObjectHideFlags: 0

@@ -1,5 +1,7 @@
 // Will be used when adding TryParse with invariant culture
+using System;
 using System.Globalization;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SerialHandler : MonoBehaviour
@@ -12,6 +14,8 @@ public class SerialHandler : MonoBehaviour
     private const float OpenAttemptDelay = 5;
     private float _lastOpenAttemptTime = -OpenAttemptDelay;
 
+    [SerializeField] private CameraManager cameraManager;
+    [SerializeField] private float cameraSpeed;
 
     void Start()
     {
@@ -80,6 +84,18 @@ public class SerialHandler : MonoBehaviour
              * FIXME: Partie 1 Question 2.c - ajouter un `case` pour le nouvel en-tête
              * correspondant au message pour changer la vitesse des compte à rebours.
              */
+            case "Move":
+                if (arguments.Length != 2)
+                {
+                    Debug.LogError($"Expected 2 argument for \"Move\", got {arguments.Length}");
+                    return;
+                }
+
+                float moveX = float.Parse(arguments[0], CultureInfo.InvariantCulture);
+                float moveY = float.Parse(arguments[1], CultureInfo.InvariantCulture);
+                Vector2 movement = (new Vector2(moveX, moveY)).normalized * cameraSpeed * Time.deltaTime;
+                cameraManager.SetCameraMouvement(movement);
+                break;
             default:
                 Debug.Log($"Unknown message: {message}");
                 break;

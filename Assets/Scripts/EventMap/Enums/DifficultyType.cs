@@ -3,5 +3,6 @@ public enum DifficultyType
 {
     NORMAL,
     HARD,
-    BOSS
+    BOSS,
+    IOT
 }

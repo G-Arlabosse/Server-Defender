@@ -45,6 +45,9 @@ public class UILevel : MonoBehaviour
             case DifficultyType.HARD:
                 levelTitle.text = "Hard battle";
                 break;
+            case DifficultyType.IOT:
+                levelTitle.text = "Custom IoT battle";
+                break;
             default:
                 levelTitle.text = "Normal battle";
                 break;
