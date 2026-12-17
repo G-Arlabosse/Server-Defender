@@ -4,6 +4,7 @@ static bool button_flag = false;
 
 static int wave_enemy_count = 1;
 static bool can_start_wave = true;
+static int enemies_left = 0;
 
 static int buttonPin = 2;
 static int potPin = A2;
@@ -52,15 +53,6 @@ void setup() {
 
 void loop() {
 
-  lcd.clear();
-
-  int potentiometre = analogRead(potPin);
-  wave_enemy_count = 1 + (potentiometre * 49) / 1023;
-
-  lcd.setCursor(0,0);
-  lcd.print("Next wave:");
-  lcd.setCursor(0, 1);
-  lcd.print((String)wave_enemy_count + " enemies");
 
   //Processes joystick
   delay(10);
@@ -78,11 +70,21 @@ void loop() {
   if (can_start_wave) {
     // Slows reaction down a bit but prevents _most_ button press misdetections.
     delay(200);
+
+    int potentiometre = analogRead(potPin);
+    wave_enemy_count = 1 + (potentiometre * 49) / 1023;
+
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print("Next wave:");
+    lcd.setCursor(0, 1);
+    lcd.print((String)wave_enemy_count + " enemies");
     
     if (button_flag) {
 
       short potentiometre = analogRead(potPin);
       wave_enemy_count = 1 + (potentiometre * 49) / 1023;
+      enemies_left = wave_enemy_count;
 
       // Use print to add another part before the new line ; note the space !
       Serial.print("StartLevel ");
@@ -95,6 +97,11 @@ void loop() {
       can_start_wave = false;
     }
   }
+  else{
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Enemies left: " + (String)enemies_left);
+  }
 }
 
 // Handles incoming messages
@@ -104,8 +111,8 @@ void serialEvent()
   String message = Serial.readStringUntil('\n');
   String command = getValue(message, ' ', 0);
   if (command == "ENEMIES_LEFT") {
-    String enemies_left = getValue(message, ' ', 1);
-    int intensity = max_led_intensity * (enemies_left.toFloat() / wave_enemy_count);
+    enemies_left = getValue(message, ' ', 1).toInt();
+    int intensity = max_led_intensity * ((float)enemies_left / wave_enemy_count);
     analogWrite(10,intensity);
   } 
   
