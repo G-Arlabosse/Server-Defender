@@ -3,14 +3,17 @@ static bool button_flag = false;
 // Remember the state the river in the Unity program is in
 static bool river_state = true;
 
+static bool can_start_wave = true;
+
+static int buttonPin = 2;
+static int potPin = A2;
+
 // Interrupt handler, sets the flag for later processing
 void buttonPress() {
   button_flag = true;
 }
 
 void setup() {
-  int buttonPin = 2;
-  int potPin = A2;
   
   pinMode(LED_BUILTIN, OUTPUT);
   // Internal pullup, no external resistor necessary
@@ -36,27 +39,19 @@ void loop() {
   // Slows reaction down a bit but prevents _most_ button press misdetections.
   delay(200);
   
-  if (button_flag) {
-    // Use print to add another part before the new line ; note the space !
-    Serial.print("river ");
-    bool unity_river_arg;
-    if (river_state) {
-      unity_river_arg = 0;
-    } else {
-      unity_river_arg = 1;
-    }
-    // Complete the message with the value and a new line.
-    Serial.println(unity_river_arg);
+  if (button_flag && can_start_wave) {
 
-    river_state = !river_state;
+    short potentiometre = analogRead(potPin);
+    int enemy_count = 1 + (potentiometre * 49) / 1023;
+
+    // Use print to add another part before the new line ; note the space !
+    Serial.print("StartLevel ");
+    // Complete the message with the value and a new line.
+    Serial.println(enemy_count);
+
     // Clear the interrupt flag so we don't re-do the change.
     button_flag = false;
   }
-
-  // Serial.print("timeMult ");
-  // short pot = analogRead(A2);
-  // Serial.write((uint8_t*)&pot, sizeof(short));
-  // Serial.println();
 }
 
 // Handles incoming messages
