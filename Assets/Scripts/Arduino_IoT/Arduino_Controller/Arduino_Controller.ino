@@ -58,8 +58,9 @@ void loop() {
 void serialEvent()
 {
   String message = Serial.readStringUntil('\n');
-  if (message == "ENEMIES LEFT") {
-    String enemies_left = Serial.readStringUntil('\n');
+  String command = getValue(message, ' ', 0);
+  if (command == "ENEMIES_LEFT") {
+    String enemies_left = getValue(message, ' ', 1);
     int intensity = 255 * (enemies_left.toFloat() / wave_enemy_count);
     analogWrite(10,intensity);
   } 
