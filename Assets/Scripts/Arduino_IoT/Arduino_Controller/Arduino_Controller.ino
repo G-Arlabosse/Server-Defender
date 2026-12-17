@@ -1,3 +1,4 @@
+#include <LiquidCrystal.h>
 // The flag signals to the rest of the program an interrupt occured
 static bool button_flag = false;
 
@@ -8,6 +9,9 @@ static int buttonPin = 2;
 static int potPin = A2;
 static int enemyCountPin = 10;
 static int max_led_intensity = 150;
+
+const int rs = 12, en = 11, d4 = 6, d5 = 5, d6 = 4, d7 = 3;
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
 // Interrupt handler, sets the flag for later processing
 void buttonPress() {
@@ -35,10 +39,23 @@ void setup() {
   Serial.flush();
   // In case the Unity project isn't synced with the boolean.
   Serial.println("river 1");
+
+  // set up the LCD's number of columns and rows:
+  lcd.begin(16, 2);
+  // Print a message to the LCD.
+  lcd.print("hello, world!");
 }
 
 // Processes button input
 void loop() {
+  // set the cursor to column 0, line 1
+  // (note: line 1 is the second row, since counting begins with 0):
+  lcd.setCursor(0, 1);
+  // print the number of seconds since reset:
+  lcd.print(millis() / 1000);
+
+
+  
   // Slows reaction down a bit but prevents _most_ button press misdetections.
   delay(200);
   
@@ -55,6 +72,7 @@ void loop() {
 
     // Clear the interrupt flag so we don't re-do the change.
     button_flag = false;
+    can_start_wave = false;
   }
 }
 
@@ -70,8 +88,8 @@ void serialEvent()
     analogWrite(10,intensity);
   } 
   
-  else if (message == "LED OFF") {
-    digitalWrite(13,LOW);
+  else if (message == "WAVE_OVER") {
+    can_start_wave = true;
   }
 }
 
