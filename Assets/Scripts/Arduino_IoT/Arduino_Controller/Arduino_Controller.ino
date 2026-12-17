@@ -12,7 +12,7 @@ static int max_led_intensity = 150;
 
 static int joycon_x = A1;
 static int joycon_y = A0;
-
+static float joycon_margin = 0.01;
 const int rs = 12, en = 11, d4 = 6, d5 = 5, d6 = 4, d7 = 3;
 LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
@@ -68,6 +68,11 @@ void loop() {
   int vry = analogRead(joycon_y);
   float x_value = vrx /1024.0 - 0.5;
   float y_value = vry /1024.0 - 0.5;
+  if (abs(x_value) > joycon_margin || abs(y_value) > joycon_margin) {
+    Serial.print("Move ");
+    Serial.print(String(x_value)+" ");
+    Serial.println(String(y_value));
+  }
 
 
   if (can_start_wave) {
