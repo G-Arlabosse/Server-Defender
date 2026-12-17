@@ -46,18 +46,17 @@ void loop() {
       unity_river_arg = 1;
     }
     // Complete the message with the value and a new line.
-    Serial.write((uint8_t*)&unity_river_arg, sizeof(unity_river_arg));
-    Serial.println();
+    Serial.println(unity_river_arg);
 
     river_state = !river_state;
     // Clear the interrupt flag so we don't re-do the change.
     button_flag = false;
   }
 
-  Serial.print("timeMult ");
-  short pot = analogRead(A2);
-  Serial.write((uint8_t*)&pot, sizeof(short));
-  Serial.println();
+  // Serial.print("timeMult ");
+  // short pot = analogRead(A2);
+  // Serial.write((uint8_t*)&pot, sizeof(short));
+  // Serial.println();
 }
 
 // Handles incoming messages
