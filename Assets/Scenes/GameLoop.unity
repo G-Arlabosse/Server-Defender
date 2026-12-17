@@ -885,6 +885,10 @@ PrefabInstance:
       propertyPath: mapGenerator
       value: 
       objectReference: {fileID: 1948479882}
+    - target: {fileID: 5688071768860822089, guid: c9e8bb96813e58b4182a6249d66a6c45, type: 3}
+      propertyPath: serialHandler
+      value: 
+      objectReference: {fileID: 1773976497}
     - target: {fileID: 5714755615402056375, guid: c9e8bb96813e58b4182a6249d66a6c45, type: 3}
       propertyPath: canvas
       value: 
@@ -1011,7 +1015,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22b50dd309690414dbdecd3472a29056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SerialHandler
-  serialPort: COM4
+  serialPort: COM5
   baudrate: 115200
 --- !u!4 &1773976498
 Transform:

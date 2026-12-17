@@ -6,6 +6,8 @@ static bool can_start_wave = true;
 
 static int buttonPin = 2;
 static int potPin = A2;
+static int enemyCountPin = 10;
+static int max_led_intensity = 150;
 
 // Interrupt handler, sets the flag for later processing
 void buttonPress() {
@@ -17,6 +19,8 @@ void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
   // Internal pullup, no external resistor necessary
   pinMode(buttonPin,INPUT_PULLUP);
+  pinMode(enemyCountPin, OUTPUT);
+  analogWrite(enemyCountPin, 0);
 
   pinMode(potPin, INPUT);
   // 115200 is a common baudrate : fast without being overwhelming
@@ -47,6 +51,7 @@ void loop() {
     Serial.print("StartLevel ");
     // Complete the message with the value and a new line.
     Serial.println(wave_enemy_count);
+    analogWrite(enemyCountPin, max_led_intensity);
 
     // Clear the interrupt flag so we don't re-do the change.
     button_flag = false;
@@ -61,11 +66,27 @@ void serialEvent()
   String command = getValue(message, ' ', 0);
   if (command == "ENEMIES_LEFT") {
     String enemies_left = getValue(message, ' ', 1);
-    int intensity = 255 * (enemies_left.toFloat() / wave_enemy_count);
+    int intensity = max_led_intensity * (enemies_left.toFloat() / wave_enemy_count);
     analogWrite(10,intensity);
   } 
   
   else if (message == "LED OFF") {
     digitalWrite(13,LOW);
   }
+}
+
+String getValue(String data, char separator, int index)
+{
+    int found = 0;
+    int strIndex[] = { 0, -1 };
+    int maxIndex = data.length() - 1;
+
+    for (int i = 0; i <= maxIndex && found <= index; i++) {
+        if (data.charAt(i) == separator || i == maxIndex) {
+            found++;
+            strIndex[0] = strIndex[1] + 1;
+            strIndex[1] = (i == maxIndex) ? i+1 : i;
+        }
+    }
+    return found > index ? data.substring(strIndex[0], strIndex[1]) : "";
 }
