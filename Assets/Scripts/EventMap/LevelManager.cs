@@ -124,8 +124,8 @@ public class LevelManager : MonoBehaviour
         timePassed = 0;
         StartCoroutine(PlayLevel(currentWaves));
         inLevel = true;
-        uiLevel.ShowLevelUI();
-        uiLevel.SetLevelUI(battleEvent);
+        //uiLevel.ShowLevelUI();
+        //uiLevel.SetLevelUI(battleEvent);
     }
 
     
@@ -157,5 +157,15 @@ public class LevelManager : MonoBehaviour
     private void AddEnemyKilled(int a)
     {
         enemiesKilled++;
+    }
+
+    public int GetNbEnnemies()
+    {
+        return currentLevelEnemies;
+    }
+
+    public int GetCurrentEnnemiesKilled()
+    {
+        return enemiesKilled;
     }
 }
