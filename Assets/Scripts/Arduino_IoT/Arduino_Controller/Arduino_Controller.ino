@@ -10,6 +10,9 @@ static int potPin = A2;
 static int enemyCountPin = 10;
 static int max_led_intensity = 150;
 
+static int joycon_x = A1;
+static int joycon_y = A0;
+
 const int rs = 12, en = 11, d4 = 6, d5 = 5, d6 = 4, d7 = 3;
 LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
@@ -25,6 +28,9 @@ void setup() {
   pinMode(buttonPin,INPUT_PULLUP);
   pinMode(enemyCountPin, OUTPUT);
   analogWrite(enemyCountPin, 0);
+
+  pinMode(joycon_x, INPUT);
+  pinMode(joycon_y, INPUT);
 
   pinMode(potPin, INPUT);
   // 115200 is a common baudrate : fast without being overwhelming
@@ -46,7 +52,6 @@ void setup() {
   lcd.print("hello, world!");
 }
 
-// Processes button input
 void loop() {
   // set the cursor to column 0, line 1
   // (note: line 1 is the second row, since counting begins with 0):
@@ -54,25 +59,33 @@ void loop() {
   // print the number of seconds since reset:
   lcd.print(millis() / 1000);
 
+  //Processes joystick
+  delay(10);
+  int vrx = analogRead(joycon_x);
+  int vry = analogRead(joycon_y);
+  float x_value = vrx /1024.0 - 0.5;
+  float y_value = vry /1024.0 - 0.5;
 
-  
-  // Slows reaction down a bit but prevents _most_ button press misdetections.
-  delay(200);
-  
-  if (button_flag && can_start_wave) {
 
-    short potentiometre = analogRead(potPin);
-    wave_enemy_count = 1 + (potentiometre * 49) / 1023;
+  if (can_start_wave) {
+    // Slows reaction down a bit but prevents _most_ button press misdetections.
+    delay(200);
+    
+    if (button_flag) {
 
-    // Use print to add another part before the new line ; note the space !
-    Serial.print("StartLevel ");
-    // Complete the message with the value and a new line.
-    Serial.println(wave_enemy_count);
-    analogWrite(enemyCountPin, max_led_intensity);
+      short potentiometre = analogRead(potPin);
+      wave_enemy_count = 1 + (potentiometre * 49) / 1023;
 
-    // Clear the interrupt flag so we don't re-do the change.
-    button_flag = false;
-    can_start_wave = false;
+      // Use print to add another part before the new line ; note the space !
+      Serial.print("StartLevel ");
+      // Complete the message with the value and a new line.
+      Serial.println(wave_enemy_count);
+      analogWrite(enemyCountPin, max_led_intensity);
+
+      // Clear the interrupt flag so we don't re-do the change.
+      button_flag = false;
+      can_start_wave = false;
+    }
   }
 }
 
