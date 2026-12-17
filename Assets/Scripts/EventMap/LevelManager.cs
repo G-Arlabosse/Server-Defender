@@ -67,7 +67,7 @@ public class LevelManager : MonoBehaviour
             {
                 inLevel = false;
                 enemyManager.DespawnEnemy();
-                uiEventMap.GenerateEventMapInterface(eventMap.GetNextNodes());
+                //uiEventMap.GenerateEventMapInterface(eventMap.GetNextNodes());
                 uiLevel.HideLevelUI();
                 serialHandler.SetLevelFinished();
             }
@@ -104,6 +104,8 @@ public class LevelManager : MonoBehaviour
         currentEvent = battleEvent;
         SetLevel((BattleEvent)currentEvent);
         mapGenerator.IncreaseMap();
+        uiLevel.ShowLevelUI();
+
     }
 
     private void SetLevel(BattleEvent battleEvent) 
@@ -127,8 +129,8 @@ public class LevelManager : MonoBehaviour
         timePassed = 0;
         StartCoroutine(PlayLevel(currentWaves));
         inLevel = true;
-        //uiLevel.ShowLevelUI();
-        //uiLevel.SetLevelUI(battleEvent);
+        uiLevel.ShowLevelUI();
+        uiLevel.SetLevelUI(battleEvent);
     }
 
     
