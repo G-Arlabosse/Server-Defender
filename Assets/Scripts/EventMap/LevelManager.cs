@@ -56,6 +56,7 @@ public class LevelManager : MonoBehaviour
         //{
         //    SetLevel((BattleEvent)currentEvent);
         //}
+        uiLevel.HideLevelUI();
     }
 
     private void Update()
@@ -68,6 +69,7 @@ public class LevelManager : MonoBehaviour
                 enemyManager.DespawnEnemy();
                 uiEventMap.GenerateEventMapInterface(eventMap.GetNextNodes());
                 uiLevel.HideLevelUI();
+                serialHandler.SetLevelFinished();
             }
             else
             {

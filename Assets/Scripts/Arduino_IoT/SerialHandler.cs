@@ -96,6 +96,11 @@ public class SerialHandler : MonoBehaviour
         _serial.WriteLine("ENEMIES_LEFT " + nbEnnemyLeft.ToString());
     }
 
+    public void SetLevelFinished()
+    {
+        _serial.WriteLine("WAVE_OVER");
+    }
+
     private void OnDestroy()
     {
         _serial.Close();
