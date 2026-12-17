@@ -1,8 +1,7 @@
 // The flag signals to the rest of the program an interrupt occured
 static bool button_flag = false;
-// Remember the state the river in the Unity program is in
-static bool river_state = true;
 
+static int wave_enemy_count = 1;
 static bool can_start_wave = true;
 
 static int buttonPin = 2;
@@ -42,12 +41,12 @@ void loop() {
   if (button_flag && can_start_wave) {
 
     short potentiometre = analogRead(potPin);
-    int enemy_count = 1 + (potentiometre * 49) / 1023;
+    wave_enemy_count = 1 + (potentiometre * 49) / 1023;
 
     // Use print to add another part before the new line ; note the space !
     Serial.print("StartLevel ");
     // Complete the message with the value and a new line.
-    Serial.println(enemy_count);
+    Serial.println(wave_enemy_count);
 
     // Clear the interrupt flag so we don't re-do the change.
     button_flag = false;
@@ -59,9 +58,13 @@ void loop() {
 void serialEvent()
 {
   String message = Serial.readStringUntil('\n');
-  if (message == "LED ON") {
-    digitalWrite(13,HIGH);
-  } else if (message == "LED OFF") {
+  if (message == "ENEMIES LEFT") {
+    String enemies_left = Serial.readStringUntil('\n');
+    int intensity = 255 * (enemies_left.toFloat() / wave_enemy_count);
+    analogWrite(10,intensity);
+  } 
+  
+  else if (message == "LED OFF") {
     digitalWrite(13,LOW);
   }
 }
