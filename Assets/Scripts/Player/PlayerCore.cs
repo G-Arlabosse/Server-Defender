@@ -18,11 +18,21 @@ public class PlayerCore : MonoBehaviour
     [Header("Mediator")]
     [SerializeField] private Mediator mediator;
 
+    private Inventory<TowerType> inventory = new Inventory<TowerType>(
+        new Dictionary<TowerType, int>
+        {
+            { TowerType.WALL, 8 },
+            { TowerType.SHOT, 4 },
+            { TowerType.STOMP, 3 }
+        });
+
     private int money = 100;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
+        
+
         if (playerController == null)
         {
             playerController = GetComponent<PlayerController>();
@@ -70,6 +80,7 @@ public class PlayerCore : MonoBehaviour
         if (success)
         {
             money -= towerCost;
+            inventory.RemoveItem(type);
             if (PlayerUIManager.instance != null)
                 PlayerUIManager.instance.ChangeMoneyValue(money);
         }
@@ -109,7 +120,7 @@ public class PlayerCore : MonoBehaviour
             cameraManager.unlock = false;
             selectedPosition = position;
 
-            PlayerUIManager.instance.ShowTowerButton(new Dictionary<TowerType,int> {{TowerType.WALL, 8}, {TowerType.SHOT, 4}, {TowerType.STOMP, 3}}, this);
+            PlayerUIManager.instance.ShowTowerButton(inventory.items, this);
         }
         else
         {

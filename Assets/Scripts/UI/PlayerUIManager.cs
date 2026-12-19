@@ -60,6 +60,11 @@ public class PlayerUIManager : MonoBehaviour
         foreach (TowerType type in towerList.Keys)
         {
             var button = new Button();
+            if (towerList[type] <= 0)
+            {
+                button.SetEnabled(false);
+            }
+
             button.RegisterCallback<ClickEvent>(evt => ReturnType(type));
             button.text = type.ToString() + " - " + towerList[type];
             TowerContainer.Add(button);
