@@ -174,7 +174,35 @@ PrefabInstance:
     - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
       propertyPath: library
       value: 
-      objectReference: {fileID: 286733798}
+      objectReference: {fileID: 0}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[2].id
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[3].id
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[0].gameObject
+      value: 
+      objectReference: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[1].gameObject
+      value: 
+      objectReference: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[2].gameObject
+      value: 
+      objectReference: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
+    - target: {fileID: 4083804073155219540, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[3].gameObject
+      value: 
+      objectReference: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
     - target: {fileID: 4706457545471856867, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
       propertyPath: m_Name
       value: EnemyManager
@@ -197,6 +225,7 @@ PrefabInstance:
       objectReference: {fileID: 1948479881}
     m_RemovedComponents:
     - {fileID: 882516787341468835, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+    - {fileID: 8505563194871088134, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -206,17 +235,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3054190104993686182, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
   m_PrefabInstance: {fileID: 286733796}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &286733798 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8505563194871088134, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
-  m_PrefabInstance: {fileID: 286733796}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0b36d6d45be71b45b1b3591811b9fa6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyLibrary
 --- !u!114 &286733799 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6315722214657099748, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
@@ -1123,9 +1141,7 @@ GameObject:
   - component: {fileID: 2048546566}
   - component: {fileID: 2048546561}
   - component: {fileID: 2048546565}
-  - component: {fileID: 2048546564}
   - component: {fileID: 2048546563}
-  - component: {fileID: 2048546562}
   m_Layer: 0
   m_Name: TowerManager
   m_TagString: Untagged
@@ -1146,21 +1162,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerManager
   towerFactory: {fileID: 0}
---- !u!114 &2048546562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2048546560}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06ab8654c2e1d1844ba7c1c6a850f39a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectileLibrary
-  datas:
-  - id: 0
-    gameObject: {fileID: 3157576460989440240, guid: c523ed077280b024ab3dffdece7b72b0, type: 3}
 --- !u!114 &2048546563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1173,27 +1174,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00e17fae912839048978758d012ae620, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileFactory
-  library: {fileID: 2048546562}
+  library:
+    datas:
+    - id: 0
+      gameObject: {fileID: 3157576460989440240, guid: c523ed077280b024ab3dffdece7b72b0, type: 3}
   nmbPrepared: 10
---- !u!114 &2048546564
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2048546560}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3c79f2bf569c6f439f85e4aad130331, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerLibrary
-  datas:
-  - id: 0
-    gameObject: {fileID: 4963770512448261041, guid: 7e955a8e2b0116b43b9cfcf5c21bc9e4, type: 3}
-  - id: 1
-    gameObject: {fileID: 5084228978821896969, guid: bc3b0ba9ec6ea0345896968b1a6a84b0, type: 3}
-  - id: 2
-    gameObject: {fileID: 6429855745320989474, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
 --- !u!114 &2048546565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1206,7 +1191,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12ee622edac4c41469d73614d27131a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerFactory
-  library: {fileID: 2048546564}
+  library:
+    datas:
+    - id: 0
+      gameObject: {fileID: 4963770512448261041, guid: 7e955a8e2b0116b43b9cfcf5c21bc9e4, type: 3}
+    - id: 1
+      gameObject: {fileID: 5084228978821896969, guid: bc3b0ba9ec6ea0345896968b1a6a84b0, type: 3}
+    - id: 2
+      gameObject: {fileID: 6429855745320989474, guid: db06f4a9bf79f1d47805c0e5676666c8, type: 3}
   nmbPrepared: 3
 --- !u!4 &2048546566
 Transform:

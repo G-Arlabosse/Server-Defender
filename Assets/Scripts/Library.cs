@@ -1,102 +1,140 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using UnityEngine;
 
-public class Library<T, TEnum> : MonoBehaviour where T : MonoBehaviour where TEnum : struct, System.Enum
+[Serializable]
+public class UnitInput<TEnum> where TEnum : struct, Enum
 {
-    public Dictionary<TEnum, UnitInput> library = new Dictionary<TEnum, UnitInput>();
+    public TEnum id;
+    public GameObject gameObject;
 
-    [Serializable]
-    public class UnitInput
+    public UnitInput(TEnum id, GameObject gameObject)
     {
-        public TEnum id;
-        public GameObject gameObject;
-
-        public UnitInput(TEnum id, GameObject gameObject)
-        {
-            this.id = id;
-            this.gameObject = gameObject;
-        }
+        this.id = id;
+        this.gameObject = gameObject;
     }
+}
 
-    [SerializeField] private List<UnitInput> datas = new List<UnitInput>();
+[Serializable]
+public class Library<T, TEnum> : ISerializationCallbackReceiver
+    where T : MonoBehaviour
+    where TEnum : struct, Enum
+{
+    // Seule donnée réellement sérialisée par Unity.
+    [SerializeField] private List<UnitInput<TEnum>> datas = new List<UnitInput<TEnum>>();
 
-    private void ClearList()
+    // Unity ne sérialise pas les Dictionary : on le reconstruit à la demande.
+    [NonSerialized] private Dictionary<TEnum, UnitInput<TEnum>> library;
+
+    // ---------- Accès ----------
+
+    public UnitInput<TEnum> GetAllInfo(TEnum type)
     {
-        datas.Clear();
-
-        foreach (TEnum type in Enum.GetValues(typeof(TEnum)))
-        {
-            datas.Add(new UnitInput(type, null));
-        }
+        return Dict[type];
     }
-
-    private void UpdateList()
-    {
-        ClearList();
-
-        foreach(UnitInput data in datas)
-        {
-            if (library.Keys.Contains(data.id))
-                data.gameObject = library[data.id].gameObject;
-        }
-    }
-
-    private void CheckList()
-    {
-        foreach(UnitInput data in datas)
-        {
-            if (library.Keys.Contains(data.id) && 
-                library[data.id].gameObject != null && 
-                library[data.id].gameObject.GetComponent<T>() == null)
-            {
-                library[data.id].gameObject = null;
-            }
-        }
-    }
-
-    private void UpdateDict()
-    {
-        library.Clear();
-        foreach (UnitInput data in datas)
-        {
-            if (!library.Keys.Contains(data.id))
-                library[data.id] = data;
-            else if (library[data.id].gameObject != null)
-                library[data.id] = data;
-        }
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        CheckList();
-        UpdateDict();
-        UpdateList();
-    }
-
-    private void OnValidate()
-    {  
-        CheckList();
-        UpdateDict();
-        UpdateList();
-    }
-
-    public UnitInput GetAllInfo(TEnum type)
-    {
-        return library[type];
-    }
-    
 
     public GameObject Get(TEnum type)
     {
-        return library[type].gameObject;
+        return Dict[type].gameObject;
     }
 
     public bool Contains(TEnum type)
     {
-        return library.Keys.Contains(type);
+        return Dict.ContainsKey(type);
+    }
+
+    // ---------- Dictionnaire (lazy) ----------
+
+    private Dictionary<TEnum, UnitInput<TEnum>> Dict
+    {
+        get
+        {
+            if (library == null)
+                RebuildDict();
+            return library;
+        }
+    }
+
+    private void RebuildDict()
+    {
+        library = new Dictionary<TEnum, UnitInput<TEnum>>();
+
+        foreach (UnitInput<TEnum> data in datas)
+        {
+            if (data == null) continue;
+
+            // En cas de doublon, on garde l'entrée qui a un GameObject assigné.
+            if (!library.ContainsKey(data.id) || library[data.id].gameObject == null)
+                library[data.id] = data;
+        }
+    }
+
+    // ---------- Liste (une entrée par valeur de l'enum) ----------
+
+    // Garde les GameObjects déjà assignés, ajoute les valeurs manquantes,
+    // retire les valeurs d'enum qui n'existent plus et les doublons.
+    private void SyncList()
+    {
+        var existing = new Dictionary<TEnum, UnitInput<TEnum>>();
+        foreach (UnitInput<TEnum> data in datas)
+        {
+            if (data == null) continue;
+            if (!existing.ContainsKey(data.id) || existing[data.id].gameObject == null)
+                existing[data.id] = data;
+        }
+
+        datas.Clear();
+        foreach (TEnum value in Enum.GetValues(typeof(TEnum)).Cast<TEnum>().Distinct())
+        {
+            datas.Add(existing.TryGetValue(value, out UnitInput<TEnum> entry)
+                ? entry
+                : new UnitInput<TEnum>(value, null));
+        }
+    }
+
+    // Retire les GameObjects qui n'ont pas le composant T.
+    private void CheckList()
+    {
+        foreach (UnitInput<TEnum> data in datas)
+        {
+            if (data.gameObject != null && data.gameObject.GetComponent<T>() == null)
+            {
+                Debug.LogWarning($"[Library] {data.gameObject.name} n'a pas de composant {typeof(T).Name} (entrée {data.id}).");
+                data.gameObject = null;
+            }
+        }
+    }
+
+    // ---------- À appeler depuis le MonoBehaviour propriétaire ----------
+
+    public void OnValidate()
+    {
+        SyncList();
+        CheckList();
+        library = null; // sera reconstruit au prochain accès
+    }
+
+    // Remplace ton ancien OnGUI (qui ne peut pas être appelé sur une classe simple).
+    public void WarnMissing()
+    {
+        foreach (UnitInput<TEnum> data in datas)
+        {
+            if (data.gameObject == null)
+                Debug.LogWarning($"[Library] Missing prefab for {data.id}");
+        }
+    }
+
+    // ---------- ISerializationCallbackReceiver ----------
+    // N'appelle pas d'API Unity ici : ces callbacks peuvent s'exécuter hors du thread principal.
+
+    public void OnBeforeSerialize()
+    {
+        SyncList();
+    }
+
+    public void OnAfterDeserialize()
+    {
+        library = null; // reconstruit à la demande
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour, IFactoryObject<TEnum> where TEnum : struct, System.Enum
 {
-    [SerializeField] private Library<T, TEnum> library;
+    [SerializeField] private Library<T, TEnum> library = new Library<T, TEnum>();
     [SerializeField] private int nmbPrepared;
     private Dictionary<TEnum,List<T>> components = new Dictionary<TEnum,List<T>>();
     
@@ -13,6 +13,13 @@ public abstract class Factory<T, TEnum> : MonoBehaviour where T : MonoBehaviour,
 
     private static readonly Vector3 DEFAULT_POSITION = new Vector3(-100, -100, -100);
 
+    private void OnValidate()
+    {
+        if (library == null)
+        {
+            library.OnValidate();
+        }
+    }
 
     private T Create(TEnum type)
     {
