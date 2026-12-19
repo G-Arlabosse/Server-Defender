@@ -21,8 +21,6 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
     //[SerializeField] private MovementManager movementManager;
     [SerializeField] 
     private AttackManager attackManager;
-    [SerializeField]
-    private EnemyVisualManager visualManager;
 
     [HideInInspector]
     public Vector3 baseLocation;
@@ -53,13 +51,6 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
             //Assert.IsNotNull(attackManager);
         }
 
-        if (visualManager == null)
-        {
-            visualManager = GetComponent<EnemyVisualManager>();
-        }
-
-        if (visualManager != null)
-            visualManager.UpdateColor(hp,hpMax);
     }
 
     public void Deactivate()
@@ -78,8 +69,6 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
         hp = hpMax;
         transform.position = position;
 
-        if (visualManager != null)
-            visualManager.UpdateColor(hp,hpMax);
 
     }
 
@@ -102,8 +91,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
     {
         
         hp -= dmg;
-        if (visualManager != null)
-            visualManager.UpdateColor(hp,hpMax);
+
 
         if (hp <= 0)
         {

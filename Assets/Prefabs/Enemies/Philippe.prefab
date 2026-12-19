@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 2564638559217664854}
   - component: {fileID: 3983246039210676083}
   - component: {fileID: 2863322604382032851}
-  - component: {fileID: 3957607946690453038}
   - component: {fileID: 8795053204888985278}
   m_Layer: 6
   m_Name: Philippe
@@ -80,8 +79,7 @@ MonoBehaviour:
   hpMax: 5
   hp: 5
   type: 0
-  attackManager: {fileID: 0}
-  visualManager: {fileID: 0}
+  attackManager: {fileID: 2863322604382032851}
   baseLocation: {x: 0, y: 0, z: 0}
   alive: 0
 --- !u!114 &3983246039210676083
@@ -111,21 +109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eccb9997ca322341beb807ec522c773, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackManager
---- !u!114 &3957607946690453038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2014885500257711029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a8dc0cfe03175f459edae73759b01ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisualManager
-  baseColor: {r: 0, g: 0.3921569, b: 0, a: 1}
-  deathColor: {r: 0.5450981, g: 0, b: 0, a: 1}
-  meshRenderer: {fileID: 0}
 --- !u!136 &8795053204888985278
 CapsuleCollider:
   m_ObjectHideFlags: 0
