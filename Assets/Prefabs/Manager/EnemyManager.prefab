@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3054190104993686182}
   - component: {fileID: 6315722214657099748}
-  - component: {fileID: 4083804073155219540}
   - component: {fileID: 7733211506869117408}
+  - component: {fileID: 6206603835453027233}
   m_Layer: 0
   m_Name: EnemyManager
   m_TagString: Untagged
@@ -48,9 +48,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   flowManager: {fileID: 7733211506869117408}
   tilesManager: {fileID: 0}
-  enemyFactory: {fileID: 4083804073155219540}
+  enemyFactory: {fileID: 0}
   mediator: {fileID: 0}
---- !u!114 &4083804073155219540
+--- !u!114 &7733211506869117408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4706457545471856867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bf8a58339cf0648a4934b830c072ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlowManager
+  tilesManager: {fileID: 0}
+  gridTilemap: {fileID: 0}
+  rangedTileRange: 1
+--- !u!114 &6206603835453027233
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -70,19 +85,4 @@ MonoBehaviour:
       gameObject: {fileID: 0}
     - id: 2
       gameObject: {fileID: 0}
-  nmbPrepared: 3
---- !u!114 &7733211506869117408
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4706457545471856867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9bf8a58339cf0648a4934b830c072ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlowManager
-  tilesManager: {fileID: 0}
-  gridTilemap: {fileID: 0}
-  rangedTileRange: 1
+  nmbPrepared: 0

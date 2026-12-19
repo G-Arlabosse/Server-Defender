@@ -21,13 +21,10 @@ public class Library<T, TEnum> : ISerializationCallbackReceiver
     where T : MonoBehaviour
     where TEnum : struct, Enum
 {
-    // Seule donnée réellement sérialisée par Unity.
     [SerializeField] private List<UnitInput<TEnum>> datas = new List<UnitInput<TEnum>>();
-
-    // Unity ne sérialise pas les Dictionary : on le reconstruit à la demande.
     [NonSerialized] private Dictionary<TEnum, UnitInput<TEnum>> library;
 
-    // ---------- Accès ----------
+    // ---------- Access ----------
 
     public UnitInput<TEnum> GetAllInfo(TEnum type)
     {
@@ -44,7 +41,7 @@ public class Library<T, TEnum> : ISerializationCallbackReceiver
         return Dict.ContainsKey(type);
     }
 
-    // ---------- Dictionnaire (lazy) ----------
+    // ---------- Dictionary (lazy) ----------
 
     private Dictionary<TEnum, UnitInput<TEnum>> Dict
     {
@@ -64,16 +61,14 @@ public class Library<T, TEnum> : ISerializationCallbackReceiver
         {
             if (data == null) continue;
 
-            // En cas de doublon, on garde l'entrée qui a un GameObject assigné.
+            // if library already contains the key, we check if the existing entry's GameObject is null before replacing it
             if (!library.ContainsKey(data.id) || library[data.id].gameObject == null)
                 library[data.id] = data;
         }
     }
 
-    // ---------- Liste (une entrée par valeur de l'enum) ----------
 
-    // Garde les GameObjects déjà assignés, ajoute les valeurs manquantes,
-    // retire les valeurs d'enum qui n'existent plus et les doublons.
+    // Adds or updates the list of UnitInput<TEnum> based on the current enum values.
     private void SyncList()
     {
         var existing = new Dictionary<TEnum, UnitInput<TEnum>>();
@@ -93,7 +88,7 @@ public class Library<T, TEnum> : ISerializationCallbackReceiver
         }
     }
 
-    // Retire les GameObjects qui n'ont pas le composant T.
+    // Remove entries from the list where the GameObject does not have the required component T.
     private void CheckList()
     {
         foreach (UnitInput<TEnum> data in datas)
@@ -106,27 +101,15 @@ public class Library<T, TEnum> : ISerializationCallbackReceiver
         }
     }
 
-    // ---------- À appeler depuis le MonoBehaviour propriétaire ----------
+    // ---------- call from the MonoBehaviour parent ----------
 
     public void OnValidate()
     {
         SyncList();
         CheckList();
-        library = null; // sera reconstruit au prochain accès
+        library = null;
     }
 
-    // Remplace ton ancien OnGUI (qui ne peut pas être appelé sur une classe simple).
-    public void WarnMissing()
-    {
-        foreach (UnitInput<TEnum> data in datas)
-        {
-            if (data.gameObject == null)
-                Debug.LogWarning($"[Library] Missing prefab for {data.id}");
-        }
-    }
-
-    // ---------- ISerializationCallbackReceiver ----------
-    // N'appelle pas d'API Unity ici : ces callbacks peuvent s'exécuter hors du thread principal.
 
     public void OnBeforeSerialize()
     {
@@ -135,6 +118,6 @@ public class Library<T, TEnum> : ISerializationCallbackReceiver
 
     public void OnAfterDeserialize()
     {
-        library = null; // reconstruit à la demande
+        library = null;
     }
 }

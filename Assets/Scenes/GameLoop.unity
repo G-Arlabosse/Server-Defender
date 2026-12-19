@@ -207,6 +207,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6206603835453027233, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[0].gameObject
+      value: 
+      objectReference: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
+    - target: {fileID: 6206603835453027233, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[1].gameObject
+      value: 
+      objectReference: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
+    - target: {fileID: 6206603835453027233, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
+      propertyPath: library.datas.Array.data[2].gameObject
+      value: 
+      objectReference: {fileID: 2014885500257711029, guid: ec13dd48901b7ae4f93f940a52fcf191, type: 3}
     - target: {fileID: 6315722214657099748, guid: 0daf20eb9a551be4e825b26ab41913ea, type: 3}
       propertyPath: mediator
       value: 
