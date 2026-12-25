@@ -70,11 +70,8 @@ public class PlayerCore : MonoBehaviour
 
     public bool CreateTower(TowerType type)
     {
-        //TODO à changer pour récupérer le coup de la tour
-        int towerCost = 5;
+        int towerCost = TowerFactory.GetTowerCost(type);
 
-        // Check si on peut payer la tour
-        //TODO Mettre l'option pour les tours grisées si on peut pas les acheter
         bool success = towerCost < money && mediator.CreateTower(selectedPosition, type);;
         
         if (success)
