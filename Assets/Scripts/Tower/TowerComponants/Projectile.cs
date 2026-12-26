@@ -4,12 +4,13 @@ public enum ProjectileType {DEFAULT}
 
 public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
 {
-    private float speed = 24;
+    private float speed = 48;
     private float damage = 1;
     private bool isCrit = false;
 
     [HideInInspector]
     public EnemyCore target;
+    private Vector3 normalDirection;
 
 
     /// <summary>
@@ -18,16 +19,25 @@ public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
     private void Update()
     {
         if (target == null)
-            return;
-
-        if (target.gameObject.activeSelf)
         {
-            transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);
+            Deactivate();
+            return;
+        }
+        else if (target.gameObject.activeSelf)
+        {
+            transform.Translate(normalDirection * speed * Time.deltaTime);
+
+            if (transform.position.y < -5 || transform.position.y > 20)
+            {
+                Deactivate();
+            }
         }
         else
         {
             Deactivate();
         }
+
+        
 
     }
 
@@ -51,6 +61,7 @@ public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
     {
         target = newTarget;
         transform.position = position;
+        normalDirection = (newTarget.transform.position - position ).normalized;
         gameObject.SetActive(true);
     }
 
