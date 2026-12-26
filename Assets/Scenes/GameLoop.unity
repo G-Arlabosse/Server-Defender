@@ -1173,7 +1173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d041dd6b2310a045b99a60704e94040, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerManager
-  towerFactory: {fileID: 0}
+  towerFactory: {fileID: 2048546565}
 --- !u!114 &2048546563
 MonoBehaviour:
   m_ObjectHideFlags: 0
