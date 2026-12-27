@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 1014098057139284401}
   - component: {fileID: 6819251307926892281}
   - component: {fileID: 2564638559217664854}
-  - component: {fileID: 3983246039210676083}
   - component: {fileID: 2863322604382032851}
+  - component: {fileID: -5430071713905014875}
   m_Layer: 6
   m_Name: EnemyBase
   m_TagString: Enemy
@@ -60,7 +60,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &2564638559217664854
 MonoBehaviour:
@@ -78,23 +78,9 @@ MonoBehaviour:
   hp: 5
   type: 0
   attackManager: {fileID: 2863322604382032851}
+  hitManager: {fileID: -5430071713905014875}
   baseLocation: {x: 0, y: 0, z: 0}
   alive: 0
---- !u!114 &3983246039210676083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2014885500257711029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a67430d94d9d89d40933061d0a6e4a98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovementManager
-  rigidBody: {fileID: 6819251307926892281}
-  enemyCorp: {fileID: 2564638559217664854}
-  destination: {x: 0, y: 0, z: 0}
 --- !u!114 &2863322604382032851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,3 +93,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eccb9997ca322341beb807ec522c773, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackManager
+--- !u!114 &-5430071713905014875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2014885500257711029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cfd6e4d5e9bca440b7925f313eba227, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  rigidBody: {fileID: 6819251307926892281}
+  enemyCorp: {fileID: 2564638559217664854}

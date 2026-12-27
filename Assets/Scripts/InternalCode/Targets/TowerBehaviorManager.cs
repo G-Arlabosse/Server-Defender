@@ -53,7 +53,7 @@ public class TowerBehaviorManager : BehaviorManager
         Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
         new_proj.Activate(target, shootFrom);
         bool isCrit = Random.Range(0f, 1f) < critChance;
-        new_proj.Init(damage, isCrit);
+        new_proj.Init(damage, isCrit, 1f);
     }
 
     void Update()

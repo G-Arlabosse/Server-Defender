@@ -6,6 +6,7 @@ public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
 {
     private float speed = 48;
     private float damage = 1;
+    private float force = 4f;
     private bool isCrit = false;
 
     [HideInInspector]
@@ -52,7 +53,16 @@ public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
         if (other.gameObject.GetComponent<EnemyCore>().Equals(target))
             {
                 if (target != null)
-                    target.TakeDamage(damage);
+                {
+                    if (force > 0)
+                    {
+                        target.TakeDamage(damage, normalDirection, force);
+                    }
+                    else
+                    {
+                        target.TakeDamage(damage);
+                    }
+                }
                 Deactivate();
             }
     }
@@ -73,9 +83,10 @@ public class Projectile : MonoBehaviour, IFactoryObject<ProjectileType>
         gameObject.SetActive(false);
     }
 
-    public void Init(float damage, bool isCrit)
+    public void Init(float damage, bool isCrit, float force)
     {
         this.damage = damage;
         this.isCrit = isCrit;
+        this.force = force;
     }
 }
