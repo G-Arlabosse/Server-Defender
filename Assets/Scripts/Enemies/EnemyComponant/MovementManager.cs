@@ -10,6 +10,7 @@ public class MovementManager : MonoBehaviour
 
 
     private List<Vector3> destinations = new List<Vector3>();
+    [HideInInspector]
     public Vector3 destination;
     private bool isMoving = false;
 
