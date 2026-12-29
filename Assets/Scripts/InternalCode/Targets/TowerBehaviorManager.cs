@@ -1,43 +1,43 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Assertions;
 
 public class TowerBehaviorManager : BehaviorManager
 {
     [SerializeField] private TowerCore towerCore;
+    [SerializeField] protected Animator towerAnimation; // Can be null
 
     /// <summary>
     /// Can't be null !
     /// </summary>
     [SerializeField] private GameObject projectile;
+
     /// <summary>
     /// Can be null. If it's null, the tower shoots from the center of it gameObject.
     /// </summary>
     [SerializeField] private GameObject head;
     private Vector3 shootFrom;
 
+    [SerializeField] private HeadRotation headRotation; // Can be null
+
+    [SerializeField] private BlueprintGraph blueprintGraph; // The tower's blueprint graph. Cannot be null.
+
     private Factory<Projectile, ProjectileType> projectileFactory;
+
 
     protected override void Start()
     {
         Debug.Log("TowerBehaviorManager Start called on " + gameObject.name);
         statsManager = GetComponent<StatsManager>();
         if (statsManager == null)
-        {
             Debug.LogError("StatsManager component is missing on " + gameObject.name);
-        }
 
         statsManager.changeStats.AddListener(OnUpdateStats);
         statsManager.CalcStats(); // Calculate stats on start
-        //statsManager.changeStats.Invoke(); // Initialize stats on start
 
         if (towerCore == null)
-        {
             towerCore = GetComponent<TowerCore>();
 
-            Assert.IsNotNull(towerCore);
-        }
-
-        Assert.IsNotNull(projectile);
         projectileFactory = Factory<Projectile, ProjectileType>.instance;
 
         if (head == null)
@@ -45,15 +45,13 @@ public class TowerBehaviorManager : BehaviorManager
         else
             shootFrom = head.transform.position;
 
-    }
+        if (headRotation == null)
+             TryGetComponent<HeadRotation>(out headRotation);
 
-    protected override void Attack(EnemyCore target)
-    {
-        reloadTime += 1f/attackSpeed;
-        Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
-        new_proj.Activate(target, shootFrom);
-        bool isCrit = Random.Range(0f, 1f) < critChance;
-        new_proj.Init(damage, isCrit);
+        if (blueprintGraph == null)
+            blueprintGraph = GetComponent<BlueprintGraph>();
+        if (blueprintGraph == null)
+            Debug.LogError("BlueprintGraph component is missing on " + gameObject.name);
     }
 
     void Update()
@@ -63,10 +61,46 @@ public class TowerBehaviorManager : BehaviorManager
         if (target != null && reloadTime <= 0)
         {
             Attack(target);
+            Context ctx = new Context();
+            ctx.target = gameObject;
+            ctx.stats = statsManager;
+            ctx.behaviorManager = this;
+            blueprintGraph.FireWithGameObject("On Attack", ctx, target.gameObject);
+            reloadTime -= Time.deltaTime;
         }
         else if (reloadTime > 0)
         {
             reloadTime -= Time.deltaTime;
+        }
+    }
+
+    protected override void Attack(EnemyCore target)
+    {
+        ProjectileAttack(target);
+        if (towerAnimation != null)
+            towerAnimation.SetTrigger("Attack");
+    }
+
+    protected void ProjectileAttack(EnemyCore target)
+    {
+        if (headRotation != null)
+            headRotation.SetLookAt(target);
+
+        reloadTime += 1f / attackSpeed;
+        Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
+        new_proj.Activate(target, shootFrom);
+        bool isCrit = Random.Range(0f, 1f) < critChance;
+        float projDamage = isCrit ? damage * critMult : damage;
+        new_proj.Init(projDamage, isCrit);
+    }
+
+    protected IEnumerator AreaAttack(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        foreach (EnemyCore enemy in towerCore.targets)
+        {
+            enemy.TakeDamage(damage);
         }
     }
 }

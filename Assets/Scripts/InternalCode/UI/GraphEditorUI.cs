@@ -33,10 +33,10 @@ public class GraphEditorUI : MonoBehaviour
     //[Range(0.25f, 0.9f)] public float width = 0.4f;
     //[Range(0.25f, 0.9f)] public float height = 0.75f;
     public Vector2 basePosition = Vector2.zero;
-    private const float minWidth = 200f;
-    private const float minHeight = 150f;
-    [Range(minWidth, 1000f)]    public float width = 600f;
-    [Range(minHeight, 1000f)]   public float height = 450f;
+    private const float minWidth = 320f;
+    private const float minHeight = 240f;
+    [Range(minWidth, 1000f)]    public float width = 800f;
+    [Range(minHeight, 1000f)]   public float height = 600f;
     [Range(0.2f, 1f)]           public float opacity = 0.7f;
 
     [Header("Text (optional)")]
@@ -46,9 +46,11 @@ public class GraphEditorUI : MonoBehaviour
     public Font font;
 
     VisualElement root, panel, viewHost;
-    // Catcher for UI clicks
-    public VisualElement catcher;
-    Label title;
+    public VisualElement catcher;           // Catcher for UI clicks
+    Label title;                            // Title for the window
+
+    StatsManager currentStats;              // The set of stats that should currently be displayed  
+    Dictionary<string, Label> statsLabels;  // Labels for displaying stats. They need to be accessible from the outside so they are public
     bool isOpen;
     BlueprintGraph current;
     readonly Dictionary<BlueprintGraph, BlueprintView> views = new();
@@ -121,6 +123,8 @@ public class GraphEditorUI : MonoBehaviour
         header.style.justifyContent = Justify.SpaceBetween;
         header.style.alignItems = Align.Center;
         header.style.backgroundColor = new Color(0f, 0f, 0f, 0.35f);
+        header.style.borderBottomWidth = 3;
+        header.style.borderBottomColor = new Color(0.0f, 0.0f, 0.0f, 0.8f);
         UIUtil.Pad(header, 10, 6);
         // Callback for dragging the panel
         header.RegisterCallback<PointerDownEvent>(e => OnPointerDown(e, Mode.Dragging));
@@ -130,10 +134,43 @@ public class GraphEditorUI : MonoBehaviour
         title.style.unityFontStyleAndWeight = FontStyle.Bold;
         header.Add(title);
         header.Add(new Button(Close) { text = "X" });
+        panel.Add(header);
+
+        var panelSplitter = new VisualElement();
+        panelSplitter.style.flexDirection = FlexDirection.Row;
+        panelSplitter.style.flexGrow = 1;
+        panelSplitter.style.minHeight = 0;
+
+        // The side section of the code window that shows statistics
+        var statSection = new VisualElement();
+        statSection.style.flexDirection = FlexDirection.Column;
+        statSection.style.justifyContent = Justify.SpaceBetween;
+        statSection.style.alignItems = Align.Center;
+        statSection.style.flexGrow = 0.3f;
+        statSection.style.maxWidth = 200f;
+        statSection.style.minHeight = 100f;
+        statSection.style.borderRightWidth = 3;
+        statSection.style.borderRightColor = new Color(0.0f, 0.0f, 0.0f, 0.8f);
+        UIUtil.Pad(statSection, 10, 6);
+
+        statsLabels = new Dictionary<string, Label>();
+        string[] shownStats = {"damage", "attack_speed", "crit", "range"};
+        foreach (string s in shownStats)
+        {
+            statsLabels[s] = new Label(s+" = ...");
+            statsLabels[s].style.color = Color.white;
+            statsLabels[s].style.fontSize = 12;
+            statSection.Add(statsLabels[s]);
+        }
+
+        panelSplitter.Add(statSection);
 
         viewHost = new VisualElement();
         viewHost.style.flexGrow = 1;
         viewHost.style.minHeight = 0;
+        panelSplitter.Add(viewHost);
+
+        panel.Add(panelSplitter);
 
         var resizeGrab = new VisualElement();
         resizeGrab.style.bottom = 0;
@@ -143,11 +180,9 @@ public class GraphEditorUI : MonoBehaviour
         resizeGrab.style.position = Position.Absolute;
         resizeGrab.style.backgroundColor = new Color(1f, 1f, 1f, 0.15f);
         resizeGrab.RegisterCallback<PointerDownEvent>(e => OnPointerDown(e, Mode.Resizing));
-
-
-        panel.Add(header);
-        panel.Add(viewHost);
         panel.Add(resizeGrab);
+
+
         root.Add(panel);
 
         // Callbacks for dragging the panel
@@ -174,6 +209,16 @@ public class GraphEditorUI : MonoBehaviour
     {
         // the selected object was destroyed while its panel was open
         if (isOpen && current == null) Close();
+    }
+
+    void UpdateStatLabels()
+    {
+        if (currentStats == null) return;
+
+        statsLabels["damage"].text = "damage = " + currentStats.stats.damage.ToString();
+        statsLabels["attack_speed"].text = "attack_speed = " + currentStats.stats.attackSpeed.ToString();
+        statsLabels["crit"].text = "crit = " + (currentStats.stats.critChance * 100).ToString() + "% | x" + currentStats.stats.critMult.ToString();
+        statsLabels["range"].text = "range = " + currentStats.stats.damage.ToString();
     }
 
     // ---------- selection ----------
@@ -220,6 +265,14 @@ public class GraphEditorUI : MonoBehaviour
 
         var tower = go.GetComponentInParent<TowerCore>();    // or whatever sits on the tower root
         if (tower == null) return null;                      // not a tower: not editable
+        currentStats = go.GetComponentInParent<StatsManager>();
+        if (currentStats == null)
+        {
+            Debug.Log("no stats manager");
+            return null;
+        }
+        currentStats.changeStats.AddListener(UpdateStatLabels);
+        UpdateStatLabels();
 
         var graph = tower.GetComponent<BlueprintGraph>();
         //var graph = go.GetComponentInParent<BlueprintGraph>();

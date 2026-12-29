@@ -1,0 +1,79 @@
+using System;
+using System.Collections;
+using System.Globalization;
+using UnityEngine;
+
+
+// ==========================================================
+// EVENT NODES
+// ==========================================================
+
+public class StartEventNode : EventNode
+{
+    public override bool HasExecIn => false;
+    public override string Title => "On Start";
+
+    public override string EventName => "On Start";
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
+    public override string Category => "Events";
+}
+
+public class TickEventNode : EventNode
+{
+    public override bool HasExecIn => false;
+    public override string Title => "On Tick";
+
+    public override string EventName => "On Tick";
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
+    public override string Category => "Events";
+}
+
+public class OnAttackEventNode : EventNode
+{
+    public override bool HasExecIn => false;
+    public override string Title => "On Attack";
+
+    public override string EventName => "On Attack";
+    public override bool hideDataInputs => true;
+
+    public override (string name, Type type)[] DataOutputs => new[] { ("target", typeof(GameObject)) };
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
+    public override string Category => "Events";
+
+    public override object Evaluate(string output, Context c)
+        => inputs["target"].Get<GameObject>(c);
+
+    public OnAttackEventNode()
+    {
+        In("target", new GameObject());
+    }
+
+}
+
+public class OnHitTargetEventNode : EventNode
+{
+    public override bool HasExecIn => false;
+    public override string Title => "On Hit Target";
+
+    public override string EventName => "On Hit Target";
+
+    public override (string name, Type type)[] DataOutputs => new[] { ("target", typeof(GameObject)) };
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
+    public override string Category => "Events";
+}
+public class OnHitReceivedEventNode : EventNode
+{
+    public override bool HasExecIn => false;
+    public override string Title => "On Hit Received";
+
+    public override string EventName => "On Hit Received";
+
+    public override (string name, Type type)[] DataOutputs => new[] { ("from", typeof(GameObject)) };
+
+    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
+    public override string Category => "Events";
+}

@@ -62,7 +62,6 @@ public abstract class ShooterManager : BehaviorManager
             Attack(towerCore.GetOneTarget());
             #endif
             reloadTime += 1f/attackSpeed;
-            print(reloadTime);
         }
         else if (reloadTime > 0)
         {

@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7572754729909519776, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      propertyPath: towerAnimation
+      value: 
+      objectReference: {fileID: 6651759199609951168}
     - target: {fileID: 344172021139593511, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -66,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7264223245827141145, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: critChanceBase
-      value: 1
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 7264223245827141145, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: attackSpeedBase
@@ -106,7 +110,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6429855745320989474}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4b1ed43b699ac7408a97265ef45a55c, type: 3}
   m_Name: 

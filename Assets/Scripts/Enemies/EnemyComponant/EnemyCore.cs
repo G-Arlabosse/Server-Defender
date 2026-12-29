@@ -126,7 +126,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
             velocity.y = 0f;
 
             transform.position += velocity * Time.fixedDeltaTime;
-            Debug.Log("Desired Velocity: " + desiredVelocity);
+            //Debug.Log("Desired Velocity: " + desiredVelocity);
         }
         else
         {

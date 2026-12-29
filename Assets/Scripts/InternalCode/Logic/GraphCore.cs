@@ -37,10 +37,15 @@ public abstract class Node
     public Vector2 position;                          // where the UI draws this node
     public Node next;                                 // default exec wire
     public Dictionary<string, Pin> inputs = new();    // data input pins
+    public bool isHidden = false;
 
-    public virtual bool blocked => false;                              // if true, this node can't be changed or deleted in the UI
+    public virtual bool isUnique => false;        // If true, this node must be a unique instance,
+                                                  // and therefore cannot be added or removed
 
     // ---- What the UI needs to know to draw this node ----
+    public virtual bool hideExecIn => false; // Hide execution input for specific nodes
+    public virtual bool showFieldNames => false; // Hide field names that look bad
+    public virtual bool hideDataInputs => false; // Hide data input that need hiding (used mostly for event nodes)
     public virtual string Title =>
         Regex.Replace(GetType().Name.Replace("Node", ""), "(?<!^)([A-Z])", " $1");
     public virtual Color HeaderColor => Color.gray;

@@ -3,34 +3,21 @@ using System.Collections;
 using System.Globalization;
 using UnityEngine;
 
+// ==========================================================
+// NODE TYPES
+// ==========================================================
+
+public abstract class UniqueNode : Node
+{
+    public override bool isUnique => true;
+}
+
 // Entry point: no exec input, the runner starts from its .next
-public abstract class EventNode : Node
+public abstract class EventNode : UniqueNode
 {
     public override bool HasExecIn => false;
     public abstract string EventName { get; }
     public override string Title => "On Start";
-
-    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
-    public override string Category => "Events";
-}
-
-public class StartEventNode : EventNode
-{
-    public override bool HasExecIn => false;
-    public override string Title => "On Start";
-
-    public override string EventName => "On Start";
-
-    public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
-    public override string Category => "Events";
-}
-
-public class TickEventNode : EventNode
-{
-    public override bool HasExecIn => false;
-    public override string Title => "On Tick";
-
-    public override string EventName => "On Tick";
 
     public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
     public override string Category => "Events";
@@ -46,57 +33,24 @@ public abstract class ValueNode : Node
     public override string[] ExecOutputs => Array.Empty<string>();
 }
 
-public abstract class StatModNode : ValueNode
-{
-    public override string Category => "Stats";
-
-    public override Color HeaderColor => new Color(0.15f, 0.60f, 0.60f);
-
-    public override (string name, Type type)[] DataOutputs => new[] { ("", typeof(string)) };
-}
-
-public class BigShot_StatModNode : StatModNode
-{
-    public override string Title => "Big Shot";
-    public override object Evaluate(string output, Context c)
-    {
-        return "damage_Mult_5|attackSpeed_Mult_0.3";
-    }
-}
-public class Gatling_StatModNode : StatModNode
-{
-    public override string Title => "Gatling";
-    public override object Evaluate(string output, Context c)
-    {
-        return "damage_Mult_0.4|attackSpeed_Mult_3";
-    }
-}
-public class PlusEverything_StatModNode : StatModNode
-{
-    public override string Title => "Plus Everything";
-    public override object Evaluate(string output, Context c)
-    {
-        return "damage_Add_1|attackSpeed_Add_1|critChance_Add_10|critMult_Add_0.5";
-    }
-}
-
-public class StatsNode : Node
+public class StatsNode : UniqueNode
 {
     private bool statsToUpdate = false;
 
-    public override bool blocked => true;
-
+    public override string Title => "Tower Statistics";
+    public override bool hideExecIn => true;
     public override string Category => "Object";
     public override bool HasExecIn => true;
     public override string[] ExecOutputs => Array.Empty<string>();
     public override Color HeaderColor => new Color(0.15f, 0.60f, 0.30f);
-    public StatsNode() { 
+    public StatsNode()
+    {
         In("modifier1", "");
         In("modifier2", "");
         In("modifier3", "");
     }
 
-    public override IEnumerator Execute(Context c) 
+    public override IEnumerator Execute(Context c)
     {
         if (statsToUpdate)
         {
@@ -104,7 +58,7 @@ public class StatsNode : Node
             UpdateStats(c);
             statsToUpdate = false;
         }
-        yield break; 
+        yield break;
     }
 
     private static StatsManager GetStatsManager(Context c)
@@ -183,6 +137,20 @@ public class StatsNode : Node
         statsToUpdate = true;
     }
 }
+
+public abstract class StatModNode : ValueNode
+{
+    public override string Category => "Stats";
+    public override Color HeaderColor => new Color(0.15f, 0.60f, 0.60f);
+    public override (string name, Type type)[] DataOutputs => new[] { ("", typeof(string)) };
+}
+
+public abstract class AddOnNode : Node
+{
+    public override string Category => "Add-On";
+    public override Color HeaderColor => new Color(0.60f, 0.15f, 0.40f);
+}
+
 
 
 //// ---------- ACTION NODES ----------

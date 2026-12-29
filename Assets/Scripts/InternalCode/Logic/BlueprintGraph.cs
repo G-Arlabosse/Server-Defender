@@ -46,8 +46,10 @@ public class BlueprintGraph : MonoBehaviour
     {
         startPos = transform.position;
         startRot = transform.rotation;
-        nodes.Add(new TickEventNode { position = new Vector2(0, 0) });   // every new graph starts with an entry point
-        nodes.Add(new StatsNode { position = new Vector2(240, 0) });   // and a stats node for convenience
+        nodes.Add(new TickEventNode { position = new Vector2(0, 0), isHidden = true });   // every new graph starts with an entry point
+        nodes.Add(new StatsNode { position = new Vector2(120, 20) });   // and a stats node for convenience
+        nodes.Add(new OnAttackEventNode { position = new Vector2(300, 20) });
+        nodes.Add(new OnHitTargetEventNode { position = new Vector2(120, 120) });
         // Link the tick node to the stats node so the graph doesn't just sit there doing nothing
         nodes[0].next = nodes[1];
     }
@@ -68,7 +70,7 @@ public class BlueprintGraph : MonoBehaviour
 
     private void Update()
     {
-        var ctx = new Context { target = gameObject };
+        var ctx = new Context        { target = gameObject };
         foreach (var tick in nodes.OfType<TickEventNode>())
             StartCoroutine(GraphRunner.RunChain(tick.next, ctx));
     }
@@ -83,6 +85,21 @@ public class BlueprintGraph : MonoBehaviour
         foreach (var n in nodes)
             if (n is EventNode e && e.EventName == eventName && !running.ContainsKey(n))
                 running[n] = StartCoroutine(RunEvent(e, ctx));
+    }
+
+    public void FireWithGameObject(string eventName, Context ctx, GameObject target)
+    {
+        foreach (var n in nodes)
+            if (n is EventNode e && e.EventName == eventName && !running.ContainsKey(n))
+            {
+                // Check for an Output pin with GameObject type and set it to the target GameObject
+                if (e.inputs.TryGetValue("target", out var pin) && pin.type == typeof(GameObject))
+                {
+                    pin.defaultValue = target;
+                }
+
+                running[n] = StartCoroutine(RunEvent(e, ctx));
+            }
     }
 
     // Run an event node, then remove it from the running list when done

@@ -124,6 +124,7 @@ GameObject:
   - component: {fileID: 5118262807168986945}
   - component: {fileID: -2497177261666565176}
   - component: {fileID: 7264223245827141145}
+  - component: {fileID: -7572754729909519776}
   m_Layer: 8
   m_Name: TowerTest
   m_TagString: Untagged
@@ -188,33 +189,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05445c65a3e55ab42a56c0bca34b98de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
-  maxHealth: 0
   maxHealthBase: 0
-  maxHealthAdd: 0
-  maxHealthMult: 1
-  damage: 0
   damageBase: 0
-  damageAdd: 0
-  damageMult: 1
-  speed: 0
   speedBase: 0
-  speedAdd: 0
-  speedMult: 1
-  attackSpeed: 0
   attackSpeedBase: 0
-  attackSpeedAdd: 0
-  attackSpeedMult: 1
-  critChance: 0
   critChanceBase: 0
-  critChanceAdd: 0
-  critChanceMult: 1
-  critMult: 0
   critMultBase: 0
-  critMultAdd: 0
-  critMultMult: 1
   changeStats:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-7572754729909519776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4963770512448261041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdc6ee45c7661224e8c4909928e828d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerBehaviorManager
+  statsManager: {fileID: 7264223245827141145}
+  towerCore: {fileID: 5118262807168986945}
+  towerAnimation: {fileID: 0}
+  projectile: {fileID: 3157576460989440240, guid: c523ed077280b024ab3dffdece7b72b0, type: 3}
+  head: {fileID: 0}
+  headRotation: {fileID: 0}
+  blueprintGraph: {fileID: -2497177261666565176}
 --- !u!1 &7803833801059894589
 GameObject:
   m_ObjectHideFlags: 0

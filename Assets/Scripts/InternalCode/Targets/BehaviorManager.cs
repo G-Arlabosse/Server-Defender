@@ -26,7 +26,7 @@ public abstract class BehaviorManager : MonoBehaviour
         reloadTime = 1f/attackSpeed;
         critChance = statsManager.stats.critChance;
         critMult = statsManager.stats.critMult;
-        Debug.Log($"Stats updated: MaxHealth={maxHealth}, Damage={damage}, Speed={speed}, AttackSpeed={attackSpeed}, CritChance={critChance}, CritMult={critMult}");
+        //Debug.Log($"Stats updated: MaxHealth={maxHealth}, Damage={damage}, Speed={speed}, AttackSpeed={attackSpeed}, CritChance={critChance}, CritMult={critMult}");
     }
 
     protected abstract void Attack(EnemyCore target);

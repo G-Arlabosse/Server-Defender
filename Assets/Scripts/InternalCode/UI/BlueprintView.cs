@@ -175,6 +175,8 @@ public class NodeView : VisualElement
 
     public NodeView(BlueprintView graph, Node node)
     {
+        if (node.isHidden) return; 
+
         this.graph = graph;
         this.node = node;
 
@@ -183,8 +185,11 @@ public class NodeView : VisualElement
         style.top = node.position.y;
         style.minWidth = 180;
 
-        style.backgroundColor = node.blocked ? new Color(0.35f, 0.35f, 0.35f, 0.97f) : new Color(0.14f, 0.14f, 0.17f, 0.97f);
-        UIUtil.Border(this, 1, new Color(0.35f, 0.35f, 0.40f), 6);
+        //style.backgroundColor = node.removable ? new Color(0.35f, 0.35f, 0.35f, 0.97f) : new Color(0.14f, 0.14f, 0.17f, 0.97f);
+        style.backgroundColor = new Color(0.14f, 0.14f, 0.17f, 0.97f);
+        Color borderColor = node.isUnique ? new Color(0.95f, 0.95f, 0.95f) : new Color(0.35f, 0.35f, 0.40f);
+        int borderWidth = node.isUnique ? 2 : 1;
+        UIUtil.Border(this, borderWidth, borderColor, 6);
 
         // --- title bar (drag handle) ---
         Color headerColor = node.HeaderColor;
@@ -214,7 +219,7 @@ public class NodeView : VisualElement
         body.Add(left);
         body.Add(right);
 
-        if (node.HasExecIn)
+        if (node.HasExecIn && !node.hideExecIn) // Hide exec if needed
         {
             var row = Row(false);
             execIn = MakePin(PinKind.ExecIn, "in", null);
@@ -222,16 +227,20 @@ public class NodeView : VisualElement
             left.Add(row);
         }
 
-        foreach (var kv in node.inputs)
+        if (!node.hideDataInputs)
         {
-            var row = Row(false);
-            var pv = MakePin(PinKind.DataIn, kv.Key, kv.Value.type);
-            dataIns[kv.Key] = pv;
-            row.Add(pv.element);
-            row.Add(MakeLabel(kv.Key));
-            //var field = UIUtil.MakeField(kv.Value);
-            //if (field != null) { row.Add(field); fields[kv.Key] = field; }
-            left.Add(row);
+            foreach (var kv in node.inputs)
+            {
+                var row = Row(false);
+                var pv = MakePin(PinKind.DataIn, kv.Key, kv.Value.type);
+                dataIns[kv.Key] = pv;
+                row.Add(pv.element);
+                if (node.showFieldNames)           // Only show field names if we want them
+                    row.Add(MakeLabel(kv.Key));
+                //var field = UIUtil.MakeField(kv.Value);
+                //if (field != null) { row.Add(field); fields[kv.Key] = field; }
+                left.Add(row);
+            }
         }
 
         foreach (var name in node.ExecOutputs)
@@ -252,6 +261,11 @@ public class NodeView : VisualElement
             row.Add(MakeLabel(o.name));
             row.Add(pv.element);
             right.Add(row);
+        }
+
+        if (node.Title == "Tower Statistics")   // A view of tower statistics, only used for StatsNode 
+        {
+            var row = Row(true);
         }
 
         RefreshFields();
@@ -495,7 +509,6 @@ public class BlueprintView : VisualElement
 
         if (e.button == 0)
         {
-            if (v.node.blocked) return;
             mode = Mode.DragNode;
             dragNode = v;
             grabOffset = content.WorldToLocal(e.position) - v.node.position;
@@ -504,6 +517,7 @@ public class BlueprintView : VisualElement
         }
         else if (e.button == 1)
         {
+            if (v.node.isUnique) return;
             ShowMenu(e.position, new List<(string label, Action action)>
             {
                 ("Delete node", () => DeleteNode(v))
@@ -776,6 +790,7 @@ public class BlueprintView : VisualElement
         string current = null;
         foreach (var entry in Catalog)
         {
+            if (typeof(UniqueNode).IsAssignableFrom(entry.type)) continue; // Unique nodes don't show for adding
             if (entry.category != current)           // Catalog is sorted, so categories come in runs
             {
                 current = entry.category;
