@@ -77,3 +77,37 @@ public class OnHitReceivedEventNode : EventNode
     public override Color HeaderColor => new Color(0.65f, 0.15f, 0.15f);
     public override string Category => "Events";
 }
+
+
+// ==========================================================
+// BEHAVIOR NODES
+// ==========================================================
+
+public class SingleShotBehaviorNode : UniqueNode
+{
+    public override bool HasExecIn => true;
+    public override string Title => "Single Shot";
+
+    public override Color HeaderColor => new Color(0.65f, 0.65f, 0.15f);
+    public override string Category => "Behaviors";
+
+    public override object Evaluate(string output, Context c)
+        => inputs["target"].Get<GameObject>(c);
+
+    public override IEnumerator Execute(Context c)
+    {
+        if (c.behaviorManager is TowerBehaviorManager tbm)
+        {
+            GameObject target = inputs["target"].Get<GameObject>(c);
+            if (target.TryGetComponent(out EnemyCore enemyCore))
+                tbm.ProjectileAttack(enemyCore);
+            yield break;
+        }
+    }
+
+    public SingleShotBehaviorNode()
+    {
+        In("target", new GameObject());
+    }
+
+}

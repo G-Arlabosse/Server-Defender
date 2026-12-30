@@ -61,11 +61,6 @@ public class TowerBehaviorManager : BehaviorManager
         if (target != null && reloadTime <= 0)
         {
             Attack(target);
-            Context ctx = new Context();
-            ctx.target = gameObject;
-            ctx.stats = statsManager;
-            ctx.behaviorManager = this;
-            blueprintGraph.FireWithGameObject("On Attack", ctx, target.gameObject);
             reloadTime -= Time.deltaTime;
         }
         else if (reloadTime > 0)
@@ -76,12 +71,18 @@ public class TowerBehaviorManager : BehaviorManager
 
     protected override void Attack(EnemyCore target)
     {
-        ProjectileAttack(target);
+        Context ctx = new Context();
+        ctx.target = gameObject;
+        ctx.stats = statsManager;
+        ctx.behaviorManager = this;
+        blueprintGraph.FireWithGameObject("On Attack", ctx, target.gameObject);
+
+        //ProjectileAttack(target);
         if (towerAnimation != null)
             towerAnimation.SetTrigger("Attack");
     }
 
-    protected void ProjectileAttack(EnemyCore target)
+    public void ProjectileAttack(EnemyCore target)
     {
         if (headRotation != null)
             headRotation.SetLookAt(target);
@@ -94,7 +95,7 @@ public class TowerBehaviorManager : BehaviorManager
         new_proj.Init(projDamage, isCrit);
     }
 
-    protected IEnumerator AreaAttack(float delay)
+    public IEnumerator AreaAttack(float delay)
     {
         yield return new WaitForSeconds(delay);
 

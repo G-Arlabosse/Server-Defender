@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using static Unity.VisualScripting.Member;
+using static UnityEditor.Rendering.CameraUI;
 
 // Put this on any object that should have its own blueprint.
 // (GraphEditorUI can add it automatically the first time you click an object.)
@@ -48,10 +50,14 @@ public class BlueprintGraph : MonoBehaviour
         startRot = transform.rotation;
         nodes.Add(new TickEventNode { position = new Vector2(0, 0), isHidden = true });   // every new graph starts with an entry point
         nodes.Add(new StatsNode { position = new Vector2(120, 20) });   // and a stats node for convenience
-        nodes.Add(new OnAttackEventNode { position = new Vector2(300, 20) });
-        nodes.Add(new OnHitTargetEventNode { position = new Vector2(120, 120) });
+        nodes.Add(new OnAttackEventNode { position = new Vector2(120, 120) });
+        nodes.Add(new OnHitTargetEventNode { position = new Vector2(300, 20) });
+        nodes.Add(new SingleShotBehaviorNode { position = new Vector2(300, 120) });
         // Link the tick node to the stats node so the graph doesn't just sit there doing nothing
-        nodes[0].next = nodes[1];
+        nodes[0].next = nodes[1]; // Link the tick event to stats for auto-updates
+        nodes[2].next = nodes[4];
+        nodes[4].inputs["target"].sourceNode = nodes[2];
+        nodes[4].inputs["target"].sourceOutput = "target";
     }
 
     void OnEnable()  => All.Add(this);
