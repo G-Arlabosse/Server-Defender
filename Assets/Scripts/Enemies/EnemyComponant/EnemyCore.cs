@@ -15,12 +15,10 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
 
     public EnemyType type = EnemyType.Melee;
 
-    private Vector3 velocity;
 
-
-    //[SerializeField] private MovementManager movementManager;
     [SerializeField] 
     private AttackManager attackManager;
+    [SerializeField] private HitManager hitManager;
 
     [HideInInspector]
     public Vector3 baseLocation;
@@ -35,18 +33,11 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
 
     private void Start()
     {
-        /*
-        if (movementManager == null)
-        {
-            movementManager = GetComponent<MovementManager>();
-
-            Assert.IsNotNull(movementManager);
-        }
-        */
 
         if (attackManager == null)
         {
             attackManager = GetComponent<AttackManager>();
+            hitManager = GetComponent<HitManager>();
 
             //Assert.IsNotNull(attackManager);
         }
@@ -56,9 +47,7 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
     public void Deactivate()
     {
         OnDeath = null;
-        alive = false;
         transform.position = new Vector3(-100,-100,-100);
-        //movementManager.Clear();
         gameObject.SetActive(false);
     }
 
@@ -72,32 +61,30 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
 
     }
 
-    //public void GoTo(Vector3 destination) {movementManager.GoTo(destination); }
-
-
     private void FixedUpdate()
     {
-        /*
-        if (TilesManager.distanceInInt(transform.position, baseLocation) > 1)
-            movementManager.FixedMovement();
-        else
-            attackManager.FixedAttack();
-        */
         attackManager.FixedAttack();
     }
 
     public EventHandle OnDeath;
-    public void TakeDamage(float dmg)
+    public void TakeDamage(float dmg, Vector3 direction, float force = 0f)
     {
-        
         hp -= dmg;
-
+        if (force > 0)
+        {
+            hitManager.Push(direction, force);
+        }
 
         if (hp <= 0)
         {
+            alive = false;
             OnDeath?.Invoke(money);
             Deactivate();
         }
+    }
+    public void TakeDamage(float dmg) 
+    { 
+        TakeDamage(dmg, Vector3.zero, 0f); 
     }
 
     //Silly Silly Mounir. A RETIRER APRES QUE CA MARCHE !!!
@@ -126,6 +113,8 @@ public class EnemyCore : MonoBehaviour, IFactoryObject<EnemyType>
             velocity.y = 0f;
 
             transform.position += velocity * Time.fixedDeltaTime;
+            transform.rotation = Quaternion.LookRotation(velocity) * Quaternion.Euler(0f, -90f, 0f);
+            
             //Debug.Log("Desired Velocity: " + desiredVelocity);
         }
         else

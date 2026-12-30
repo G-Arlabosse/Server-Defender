@@ -67,6 +67,7 @@ public class PlayerUIManager : MonoBehaviour
 
             button.RegisterCallback<ClickEvent>(evt => ReturnType(type));
             button.text = type.ToString() + " - " + towerList[type];
+            button.text += "\ncost : " + TowerFactory.GetTowerCost(type).ToString();
             TowerContainer.Add(button);
         }
 
