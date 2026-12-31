@@ -15,7 +15,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
     public List<EnemyCore> targets = new List<EnemyCore>();
     public void RemoveCloseTargets()
     {
-        targets.RemoveAll(x => distanceWithEnemy(x) > range);
+        targets.RemoveAll(x => DistanceWithEnemy(x) > (range + 1f));
 
     }
 
@@ -30,7 +30,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
         set {
             _range = value;
             if (detectionCollider != null)
-                detectionCollider.radius = value - 1;
+                detectionCollider.radius = value + 0.5f;
         }
     }
 
@@ -59,7 +59,6 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
         transform.position = position;
         position2D = new Vector2(position.x, position.z);
         gameObject.SetActive(true);
-        range = 8;
     }
 
     public void Deactivate()
@@ -67,7 +66,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
         gameObject.SetActive(false);
     }
 
-    private float distanceWithEnemy(EnemyCore target)
+    private float DistanceWithEnemy(EnemyCore target)
     {
         Vector2 position2DTarget = new Vector2(target.transform.position.x, target.transform.position.z);
         return Vector2.Distance(position2D, position2DTarget);
@@ -85,7 +84,7 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
     public EnemyCore GetOneTarget()
     {
         RemoveCloseTargets();
-        
+
 
         if (targets.Count > 0)
         {
@@ -104,5 +103,13 @@ public class TowerCore : MonoBehaviour, IFactoryObject<TowerType>
         SortTargets();
     }
 
+    public void RemoveTarget(EnemyCore target)
+    {
+        targets.Remove(target);
+    }
 
+    public void ChangeRange(float new_range)
+    {
+        range = new_range;
+    }
 }

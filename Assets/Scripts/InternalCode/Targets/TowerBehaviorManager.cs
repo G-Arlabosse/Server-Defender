@@ -69,6 +69,22 @@ public class TowerBehaviorManager : BehaviorManager
         }
     }
 
+    protected override void OnUpdateStats()
+    {
+        maxHealth = statsManager.stats.maxHealth;
+        health = maxHealth;
+        damage = statsManager.stats.damage;
+        speed = statsManager.stats.speed;
+        attackSpeed = statsManager.stats.attackSpeed;
+        reloadTime = 1f / attackSpeed;
+        critChance = statsManager.stats.critChance;
+        critMult = statsManager.stats.critMult;
+        range = statsManager.stats.range;
+
+        towerCore.range = range;
+        //towerCore.ChangeRange(range);
+    }
+
     protected override void Attack(EnemyCore target)
     {
         Context ctx = new Context();
@@ -92,7 +108,7 @@ public class TowerBehaviorManager : BehaviorManager
         new_proj.Activate(target, shootFrom);
         bool isCrit = Random.Range(0f, 1f) < critChance;
         float projDamage = isCrit ? damage * critMult : damage;
-        new_proj.Init(projDamage, isCrit);
+        new_proj.Init(projDamage, isCrit, projDamage*4);
     }
 
     public IEnumerator AreaAttack(float delay)

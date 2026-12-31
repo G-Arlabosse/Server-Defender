@@ -25,4 +25,14 @@ public class DetectionManager : MonoBehaviour
         }
     }
 
+    private void OnTriggerExit(Collider other)
+    {
+        GameObject body = other.gameObject;
+
+        if (body.tag == "Enemy")
+        {
+            towerCore.RemoveTarget(body.GetComponent<EnemyCore>());
+        }
+    }
+
 }

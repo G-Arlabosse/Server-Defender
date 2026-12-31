@@ -117,6 +117,10 @@ public class StatsNode : UniqueNode
                         if (operation == "Add") smod.critMultAdd += value;
                         else if (operation == "Mult") smod.critMultMult *= value;
                         break;
+                    case "range":
+                        if (operation == "Add") smod.rangeAdd += value;
+                        else if (operation == "Mult") smod.rangeMult *= value;
+                        break;
                 }
             }
         }

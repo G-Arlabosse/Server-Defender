@@ -29,7 +29,7 @@ public class PlusEverything_StatModNode : StatModNode
     public override string Title => "Plus Everything";
     public override object Evaluate(string output, Context c)
     {
-        return "damage_Add_1|attackSpeed_Add_1|critChance_Add_0.1|critMult_Add_0.5";
+        return "damage_Add_1|attackSpeed_Add_1|critChance_Add_0.1|critMult_Add_0.5|range_Add_1";
     }
 }
 

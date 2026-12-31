@@ -112,6 +112,10 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7264223245827141145, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      propertyPath: rangeBase
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7264223245827141145, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: speedBase
       value: 2
       objectReference: {fileID: 0}

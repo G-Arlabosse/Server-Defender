@@ -218,7 +218,7 @@ public class GraphEditorUI : MonoBehaviour
         statsLabels["damage"].text = "damage = " + currentStats.stats.damage.ToString();
         statsLabels["attack_speed"].text = "attack_speed = " + currentStats.stats.attackSpeed.ToString();
         statsLabels["crit"].text = "crit = " + (currentStats.stats.critChance * 100).ToString() + "% | x" + currentStats.stats.critMult.ToString();
-        statsLabels["range"].text = "range = " + currentStats.stats.damage.ToString();
+        statsLabels["range"].text = "range = " + currentStats.stats.range.ToString();
     }
 
     // ---------- selection ----------

@@ -9,7 +9,9 @@ public class Stats
     public float attackSpeed;
     public float critChance;
     public float critMult;
-    public Stats(float maxHealth, float damage, float speed, float attackSpeed, float critChance, float critMult)
+    public float range;
+
+    public Stats(float maxHealth, float damage, float speed, float attackSpeed, float critChance, float critMult, float range)
     {
         this.maxHealth = maxHealth;
         this.damage = damage;
@@ -17,6 +19,7 @@ public class Stats
         this.attackSpeed = attackSpeed;
         this.critChance = critChance;
         this.critMult = critMult;
+        this.range = range;
     }
 
     public Stats(float value)
@@ -27,6 +30,7 @@ public class Stats
         this.attackSpeed = value;
         this.critChance = value;
         this.critMult = value;
+        this.range = value;
     }
 }
 
@@ -49,6 +53,9 @@ public class StatsMod
 
     public float critMultAdd = 0;
     public float critMultMult = 1;
+
+    public float rangeAdd = 0;
+    public float rangeMult = 1;
 }
 
 public class StatsManager : MonoBehaviour
@@ -71,6 +78,8 @@ public class StatsManager : MonoBehaviour
 
     [SerializeField] private float critMultBase;
 
+    [SerializeField] private float rangeBase;
+
 
     [HideInInspector] public UnityEvent changeStats;
 
@@ -82,6 +91,7 @@ public class StatsManager : MonoBehaviour
         baseStats.attackSpeed = attackSpeedBase;
         baseStats.critChance = critChanceBase;
         baseStats.critMult = critMultBase;
+        baseStats.range = rangeBase;
         changeStats?.Invoke();
     }
 
@@ -114,6 +124,8 @@ public class StatsManager : MonoBehaviour
         multModStats.critChance = mods.critChanceMult;
         addModStats.critMult = mods.critMultAdd;
         multModStats.critMult = mods.critMultMult;
+        addModStats.range = mods.rangeAdd;
+        multModStats.range = mods.rangeMult;
         changeStats?.Invoke();
     }
 
@@ -125,6 +137,7 @@ public class StatsManager : MonoBehaviour
         stats.attackSpeed = (baseStats.attackSpeed + addModStats.attackSpeed) * multModStats.attackSpeed;
         stats.critChance = (baseStats.critChance + addModStats.critChance) * multModStats.critChance;
         stats.critMult = (baseStats.critMult + addModStats.critMult) * multModStats.critMult;
+        stats.range = (baseStats.range + addModStats.range) * multModStats.range;
 
         changeStats?.Invoke();
     }
@@ -162,6 +175,12 @@ public class StatsManager : MonoBehaviour
     public void SetCritMult(float value)
     {
         stats.critMult = value;
+        changeStats?.Invoke();
+    }
+
+    public void SetRange(float value)
+    {
+        stats.range = value;
         changeStats?.Invoke();
     }
 
