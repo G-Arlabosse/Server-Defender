@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: towerAnimation
       value: 
       objectReference: {fileID: 6651759199609951168}
+    - target: {fileID: -2497177261666565176, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
+      propertyPath: towerType
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 344172021139593511, guid: 0ab36275084653341a4116d0337e50b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

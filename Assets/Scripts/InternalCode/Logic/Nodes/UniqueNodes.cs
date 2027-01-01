@@ -86,13 +86,13 @@ public class OnHitReceivedEventNode : EventNode
 public class SingleShotBehaviorNode : UniqueNode
 {
     public override bool HasExecIn => true;
-    public override string Title => "Single Shot";
+    public override string Title => "Fire Bullet";
 
     public override Color HeaderColor => new Color(0.65f, 0.65f, 0.15f);
     public override string Category => "Behaviors";
 
-    public override object Evaluate(string output, Context c)
-        => inputs["target"].Get<GameObject>(c);
+    //public override object Evaluate(string output, Context c)
+    //    => inputs["target"].Get<GameObject>(c);
 
     public override IEnumerator Execute(Context c)
     {
@@ -108,6 +108,31 @@ public class SingleShotBehaviorNode : UniqueNode
     public SingleShotBehaviorNode()
     {
         In("target", new GameObject());
+    }
+
+}
+
+public class AreaAttackBehaviorNode : UniqueNode
+{
+    public override bool HasExecIn => true;
+    public override string Title => "Damage Area";
+
+    public override Color HeaderColor => new Color(0.65f, 0.65f, 0.15f);
+    public override string Category => "Behaviors";
+
+    //public override object Evaluate(string output, Context c)
+    //    => inputs["target"].Get<GameObject>(c);
+
+    public override IEnumerator Execute(Context c)
+    {
+        Debug.Log("Executing Area Attack Behavior Node");
+        if (c.behaviorManager is TowerBehaviorManager tbm)
+        {
+            Debug.Log("TowerBehaviorManager found, executing AreaAttack");
+            //GameObject target = inputs["target"].Get<GameObject>(c);
+            tbm.AreaAttackStart();
+            yield break;
+        }
     }
 
 }

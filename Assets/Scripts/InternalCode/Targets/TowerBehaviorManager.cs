@@ -93,7 +93,8 @@ public class TowerBehaviorManager : BehaviorManager
         ctx.behaviorManager = this;
         blueprintGraph.FireWithGameObject("On Attack", ctx, target.gameObject);
 
-        //ProjectileAttack(target);
+        reloadTime += 1f / attackSpeed;
+
         if (towerAnimation != null)
             towerAnimation.SetTrigger("Attack");
     }
@@ -103,7 +104,6 @@ public class TowerBehaviorManager : BehaviorManager
         if (headRotation != null)
             headRotation.SetLookAt(target);
 
-        reloadTime += 1f / attackSpeed;
         Projectile new_proj = projectileFactory.GetOne(ProjectileType.DEFAULT);
         new_proj.Activate(target, shootFrom);
         bool isCrit = Random.Range(0f, 1f) < critChance;
@@ -111,13 +111,26 @@ public class TowerBehaviorManager : BehaviorManager
         new_proj.Init(projDamage, isCrit, projDamage*4);
     }
 
-    public IEnumerator AreaAttack(float delay)
+    public void AreaAttackStart()
     {
-        yield return new WaitForSeconds(delay);
+        StartCoroutine(AreaAttackCoroutine());
+        
+    }
+
+    private IEnumerator AreaAttackCoroutine()
+    {
+        Debug.Log("Number of enemies before: " + towerCore.targets.Count.ToString());
+        yield return new WaitForSeconds(0.8f);
+        Debug.Log("Number of enemies after: " + towerCore.targets.Count.ToString());
+
+        bool isCrit = Random.Range(0f, 1f) < critChance;
+        float hitDamage = isCrit ? damage * critMult : damage;
 
         foreach (EnemyCore enemy in towerCore.targets)
         {
-            enemy.TakeDamage(damage);
+            print($"Tower {gameObject.name} is attacking enemy {enemy.gameObject.name} with damage {hitDamage}");
+            enemy.TakeDamage(hitDamage);
         }
     }
 }
+

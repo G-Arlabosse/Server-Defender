@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
-using static Unity.VisualScripting.Member;
-using static UnityEditor.Rendering.CameraUI;
 
 // Put this on any object that should have its own blueprint.
 // (GraphEditorUI can add it automatically the first time you click an object.)
@@ -22,6 +20,8 @@ public class BlueprintGraph : MonoBehaviour
     [Tooltip("Stable ID used in the save file. Generated when you add the component in the editor. " +
              "Empty (e.g. added at runtime) = the object's hierarchy path is used instead.")]
     public string saveId;
+
+    public TowerType towerType; // The type of tower this graph is associated with (if applicable)
 
     public string SaveKey => string.IsNullOrEmpty(saveId) ? ObjectPath.Of(gameObject) : saveId;
 
@@ -49,15 +49,25 @@ public class BlueprintGraph : MonoBehaviour
         startPos = transform.position;
         startRot = transform.rotation;
         nodes.Add(new TickEventNode { position = new Vector2(0, 0), isHidden = true });   // every new graph starts with an entry point
-        nodes.Add(new StatsNode { position = new Vector2(120, 20) });   // and a stats node for convenience
-        nodes.Add(new OnAttackEventNode { position = new Vector2(120, 120) });
-        nodes.Add(new OnHitTargetEventNode { position = new Vector2(300, 20) });
-        nodes.Add(new SingleShotBehaviorNode { position = new Vector2(300, 120) });
-        // Link the tick node to the stats node so the graph doesn't just sit there doing nothing
+        nodes.Add(new StatsNode { position = new Vector2(180, 20) });   // and a stats node for convenience
         nodes[0].next = nodes[1]; // Link the tick event to stats for auto-updates
-        nodes[2].next = nodes[4];
-        nodes[4].inputs["target"].sourceNode = nodes[2];
-        nodes[4].inputs["target"].sourceOutput = "target";
+        nodes.Add(new OnAttackEventNode { position = new Vector2(180, 140) });
+        nodes.Add(new OnHitTargetEventNode { position = new Vector2(420, 20) });
+        
+        switch (towerType)
+        {
+            case TowerType.SHOT:
+                nodes.Add(new SingleShotBehaviorNode { position = new Vector2(420, 140) });
+                nodes[2].next = nodes[4];
+                nodes[4].inputs["target"].sourceNode = nodes[2];
+                nodes[4].inputs["target"].sourceOutput = "target";
+                break;
+            case TowerType.STOMP:
+                nodes.Add(new AreaAttackBehaviorNode { position = new Vector2(420, 140) });
+                nodes[2].next = nodes[4];
+                break;
+        }
+        
     }
 
     void OnEnable()  => All.Add(this);

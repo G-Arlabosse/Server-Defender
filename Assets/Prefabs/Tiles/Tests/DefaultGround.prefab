@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: f128f41ce29948f49ae3941ef88a256b, type: 2}
     - target: {fileID: 5497987287217121847, guid: 0977545ce2371a54786279c3485aa417, type: 3}
       propertyPath: m_Name
-      value: GreenVariant
+      value: DefaultGround
       objectReference: {fileID: 0}
     - target: {fileID: 7815379301259024968, guid: 0977545ce2371a54786279c3485aa417, type: 3}
       propertyPath: m_LocalPosition.x

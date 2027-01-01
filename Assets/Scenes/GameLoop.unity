@@ -727,14 +727,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 727191267}
     - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
-      propertyPath: width
-      value: 400
-      objectReference: {fileID: 0}
-    - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
-      propertyPath: height
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 7341215187640583575, guid: 9f23a2595adb8904d94171826f4e7bdd, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
@@ -1075,7 +1067,7 @@ PrefabInstance:
     - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: tiles.Array.data[0].gameObject
       value: 
-      objectReference: {fileID: 7248018535574421559, guid: eb181a05fc92da44bb2bc20ceb113c5f, type: 3}
+      objectReference: {fileID: 1950656061796284178, guid: f04ddf4d1e2e43b4184d935fa6c53ba5, type: 3}
     - target: {fileID: 6167636459897330148, guid: 28d6200aa3361a34b810bb7d131ed015, type: 3}
       propertyPath: tiles.Array.data[1].gameObject
       value: 

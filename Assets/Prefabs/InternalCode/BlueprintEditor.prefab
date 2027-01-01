@@ -89,8 +89,8 @@ MonoBehaviour:
   autoSaveOnClose: 1
   side: 0
   basePosition: {x: 100, y: 100}
-  width: 400
-  height: 300
+  width: 700
+  height: 350
   opacity: 0.7
   fontAsset: {fileID: 0}
   font: {fileID: 0}
